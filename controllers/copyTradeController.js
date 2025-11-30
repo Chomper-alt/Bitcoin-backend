@@ -1,4 +1,4 @@
-import * as svc from "../services/copyTradeService.js";
+import * as svc from "../services/CopyTradeService.js";
 import User from "../models/User.js";
 import CopyTrade from "../models/CopyTrade.js";
 import VipHistory from "../models/VipHistory.js";
