@@ -1,0 +1,124 @@
+import express from "express";
+import dotenv from "dotenv";
+import helmet from "helmet";
+import morgan from "morgan";
+import rateLimit from "express-rate-limit";
+import cors from "cors";
+import connectDB from "./config/db.js";
+
+import referralRoutes from "./routes/referralRoutes.js";
+import vipRoutes from "./routes/vipRoutes.js";
+import ticketRoutes from "./routes/ticketRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import userRoutes from "./routes/UserRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
+import cookieParser from "cookie-parser";
+import walletRoutes from "./routes/walletRoutes.js";
+
+import liveTradeRoutes from "./routes/liveTradeRoutes.js";
+import mockMarketRoutes from "./routes/mockMarketRoutes.js";
+
+import copyTradeRoutes from "./routes/copyTradeRoutes.js";
+import adminSignalRoutes from "./routes/adminSignalRoutes.js";
+import signalRequestRoutes from "./routes/signalRequestRoutes.js";
+
+import path from "path";
+import { fileURLToPath } from "url";
+
+import "./schedulers/autoCloseTrades.js";
+
+dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+
+// ---------------------------
+// DATABASE
+// ---------------------------
+connectDB();
+
+// ---------------------------
+// MIDDLEWARE
+// ---------------------------
+app.use(express.json());
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  })
+);
+app.use(helmet());
+app.use(cookieParser());
+app.use(morgan("dev"));
+
+// ---------------------------
+// STATIC UPLOADS
+// ---------------------------
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"), {
+    setHeaders: (res) => {
+      res.set("Access-Control-Allow-Origin", "http://localhost:5173");
+      res.set("Access-Control-Allow-Credentials", "true");
+      res.set("Cross-Origin-Resource-Policy", "cross-origin");
+    },
+  })
+);
+
+// ---------------------------
+// RATE LIMIT (AUTH ONLY)
+// ---------------------------
+const authLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 5,
+  message: { message: "Too many attempts, try again in 1 minute." },
+});
+
+// Apply ONLY to login + register
+app.use("/api/auth/login", authLimiter);
+app.use("/api/auth/register", authLimiter);
+
+// ❗ DO NOT rate-limit anything else (trading, wallet, VIP, referrals, signals)
+
+// ---------------------------
+// ROUTES
+// ---------------------------
+app.use("/api/auth", authRoutes);
+app.use("/api/referrals", referralRoutes);
+app.use("/api/tickets", ticketRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/vip", vipRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/wallet", walletRoutes);
+app.use("/api/livetrading", liveTradeRoutes);
+app.use("/api/mock", mockMarketRoutes);
+app.use("/api/copytrading", copyTradeRoutes);
+app.use("/api/admin/signal", adminSignalRoutes);
+app.use("/api/signals", signalRequestRoutes);
+
+// ---------------------------
+// 404 HANDLER
+// ---------------------------
+app.use((req, res) => {
+  res.status(404).json({ message: "Route not found" });
+});
+
+// ---------------------------
+// ERROR HANDLER
+// ---------------------------
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(err.status || 500).json({
+    message: err.message || "Internal Server Error",
+  });
+});
+
+// ---------------------------
+// SERVER
+// ---------------------------
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () =>
+  console.log(`🔥 Server running on port ${PORT}`)
+);

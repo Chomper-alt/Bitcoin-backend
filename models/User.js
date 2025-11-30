@@ -1,0 +1,85 @@
+import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
+
+const userSchema = new mongoose.Schema(
+  {
+    username: { type: String, required: true, unique: true },
+    firstName: { type: String, required: true },
+    lastName: { type: String, required: true },
+    phone: { type: String, required: true },
+
+    country: {
+      name: { type: String, required: true },
+      code: { type: String, required: true },
+    },
+
+    email: { type: String, required: true, unique: true },
+    password: { type: String, required: true },
+
+    role: { type: String, enum: ["user", "admin"], default: "user" },
+
+    profileImage: {
+      type: String,
+      default: function () {
+        const baseUrl = process.env.BASE_URL || "http://localhost:5000";
+        return `${baseUrl}/uploads/default-avatar.png`;
+      },
+    },
+
+
+
+    vipLevel: { type: Number, default: 0 },   // permanent saved level
+    vipPoints: { type: Number, default: 0 },  // points earned
+
+    // ✅ Single-use signal redemption
+    redeemedSignal: {
+      code: { type: String },
+      level: { type: String },
+      expiresAt: { type: Date },
+      expectedProfit: { type: mongoose.Schema.Types.Mixed },
+      commissionRate: { type: Number },
+      redeemedAt: { type: Date },
+    },
+
+    // ✅ Auto-generate referral code if none provided
+    referralCode: {
+      type: String,
+      required: true,
+      default: function () {
+        return Math.random().toString(36).substring(2, 8).toUpperCase();
+      },
+    },
+    
+    referredBy: { type: String }, // referralCode of inviter
+    referralCount: { type: Number, default: 0 },
+    referralEarnings: { type: Number, default: 0 },
+    referralPoints: { type: Number, default: 0 },
+
+
+    resetPasswordToken: { type: String },
+    resetPasswordExpire: { type: Date },
+
+    copyTradeFailedAttempts: { type: Number, default: 0 },
+    copyTradeLockedUntil: { type: Date },
+
+    isActive: { type: Boolean, default: true },
+    isSuspended: { type: Boolean, default: false },
+  },
+  { timestamps: true }
+);
+
+// ✅ Hash password before saving
+userSchema.pre("save", async function (next) {
+  if (!this.isModified("password")) return next();
+  try {
+    this.password = await bcrypt.hash(this.password, 10);
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ✅ Prevent OverwriteModelError
+const User = mongoose.models.User || mongoose.model("User", userSchema);
+
+export default User;
