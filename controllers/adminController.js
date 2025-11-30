@@ -1,4 +1,4 @@
-import User from "../models/User .js";
+import User from "../models/User.js";
 import Transaction from "../models/Transaction.js";
 import SignalCode from "../models/SignalCode.js";
 import Wallet from "../models/wallet.js"
