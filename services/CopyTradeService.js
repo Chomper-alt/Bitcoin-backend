@@ -1,5 +1,5 @@
 // services/copyTradeService.js
-import Wallet from "../models/Wallet.js";
+import Wallet from "../models/wallet.js";
 import Transaction from "../models/Transaction.js";
 import CopyTrade from "../models/CopyTrade.js";
 import SignalCode from "../models/SignalCode.js";
