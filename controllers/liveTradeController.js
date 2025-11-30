@@ -1,4 +1,4 @@
-import LiveTrade from "../models/liveTrade.js";
+import LiveTrade from "../models/LiveTrade.js";
 import Wallet from "../models/wallet.js";
 import User from "../models/User.js";
 import VipHistory from "../models/VipHistory.js";
