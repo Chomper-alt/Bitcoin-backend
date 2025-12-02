@@ -43,12 +43,20 @@ connectDB();
 // MIDDLEWARE
 // ---------------------------
 app.use(express.json());
-app.use(
-  cors({
-    origin: "http://localhost:5173",
-    credentials: true,
-  })
-);
+app.set("trust proxy", 1);
+
+app.use(cors({
+  origin: [
+    "https://metaxtrader.com",
+    "https://www.metaxtrader.com"
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true
+}));
+
+// ✅ This line is VERY IMPORTANT for preflight
+app.options("*", cors());
 app.use(helmet());
 app.use(cookieParser());
 app.use(morgan("dev"));
@@ -60,7 +68,7 @@ app.use(
   "/uploads",
   express.static(path.join(__dirname, "uploads"), {
     setHeaders: (res) => {
-      res.set("Access-Control-Allow-Origin", "http://localhost:5173");
+      res.set("Access-Control-Allow-Origin", "https://metaxtrader.com");
       res.set("Access-Control-Allow-Credentials", "true");
       res.set("Cross-Origin-Resource-Policy", "cross-origin");
     },
