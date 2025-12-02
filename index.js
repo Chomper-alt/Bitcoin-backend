@@ -52,11 +52,17 @@ app.use(cors({
   ],
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
-  credentials: true
+  credentials: true,
 }));
 
 // ✅ This line is VERY IMPORTANT for preflight
-app.options("*", cors());
+app.use((req, res, next) => {
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+  next();
+}),
+
 app.use(helmet());
 app.use(cookieParser());
 app.use(morgan("dev"));
