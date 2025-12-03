@@ -50,18 +50,14 @@ app.use(cors({
     "https://metaxtrader.com",
     "https://www.metaxtrader.com"
   ],
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"], // ✅ PATCH ADDED
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
 }));
 
-// ✅ This line is VERY IMPORTANT for preflight
-app.use((req, res, next) => {
-  if (req.method === "OPTIONS") {
-    return res.sendStatus(204);
-  }
-  next();
-}),
+// ✅ Proper preflight handling (no manual override needed)
+app.options("*", cors());
+
 
 app.use(helmet());
 app.use(cookieParser());
