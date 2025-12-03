@@ -55,9 +55,6 @@ app.use(cors({
   credentials: true,
 }));
 
-// ✅ Proper preflight handling (no manual override needed)
-app.options("/*", cors());
-
 
 app.use(helmet());
 app.use(cookieParser());
