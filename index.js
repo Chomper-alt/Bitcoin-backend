@@ -56,7 +56,7 @@ app.use(cors({
 }));
 
 // ✅ Proper preflight handling (no manual override needed)
-app.options("*", cors());
+app.options("/*", cors());
 
 
 app.use(helmet());
