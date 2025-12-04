@@ -58,7 +58,7 @@ export const getAllTransactions = async (req, res) => {
       .populate("user", "username email walletBalance")
       .sort({ createdAt: -1 });
 
-    res.json(transactions);
+    res.json({ transactions });
   } catch (err) {
     res.status(500).json({ message: "Failed to fetch transactions" });
   }
