@@ -68,7 +68,6 @@ app.use(
   express.static(path.join(__dirname, "uploads"), {
     setHeaders: (res) => {
       res.set("Access-Control-Allow-Origin", "https://metaxtrader.com");
-      res.set("Access-Control-Allow-Credentials", "true");
       res.set("Cross-Origin-Resource-Policy", "cross-origin");
     },
   })
