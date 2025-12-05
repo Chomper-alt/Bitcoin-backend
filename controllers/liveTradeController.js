@@ -158,17 +158,19 @@ export const closeLiveTrade = async (req, res) => {
       vipPoints = getVipPointsForLiveTrade(capital);
 
       const user = await User.findById(trade.user);
-      if (user) {
-        user.vipPoints = Number(user.vipPoints || 0) + vipPoints;
-        await user.save();
-      }
+if (user) {
+  addVipPoints(user, vipPoints); // ✅ THIS UPDATES vipLevel PROPERLY
+  await user.save();
 
-      await VipHistory.create({
-        user: trade.user,
-        source: "livetrade",
-        points: vipPoints,
-        details: `Live trade on BTCUSDT - capital: $${capital}`,
-      });
+  await VipHistory.create({
+    user: trade.user,
+    source: "livetrade",
+    points: vipPoints,
+    details: `Live trade on ${trade.pair} - capital: $${capital}`,
+    newVipLevel: user.vipLevel,
+  });
+}
+
     } catch (vipErr) {
       console.warn("⚠ VIP update failed but trade closed:", vipErr.message);
     }
