@@ -45,12 +45,38 @@ connectDB();
 app.use(express.json());
 app.set("trust proxy", 1);
 
+const allowedOrigins = [
+  "https://metaxtrader.com",
+  "https://www.metaxtrader.com",
+  "http://localhost",
+  "https://localhost",
+  "capacitor://localhost",
+  "ionic://localhost",
+];
+
 app.use(cors({
-  origin: [
-    "https://metaxtrader.com",
-    "https://www.metaxtrader.com"
-  ],
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"], // ✅ PATCH ADDED
+  origin(origin, callback) {
+    // Allow server-to-server/mobile requests that do not send an Origin header,
+    // plus the production site and Capacitor Android WebView origins.
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error(`CORS blocked origin: ${origin}`));
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true,
+}));
+
+app.options(/.*/, cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked origin: ${origin}`));
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
 }));
@@ -66,8 +92,11 @@ app.use(morgan("dev"));
 app.use(
   "/uploads",
   express.static(path.join(__dirname, "uploads"), {
-    setHeaders: (res) => {
-      res.set("Access-Control-Allow-Origin", "https://metaxtrader.com");
+    setHeaders: (res, req) => {
+      const origin = req.headers.origin;
+      if (!origin || allowedOrigins.includes(origin)) {
+        res.set("Access-Control-Allow-Origin", origin || "https://metaxtrader.com");
+      }
       res.set("Cross-Origin-Resource-Policy", "cross-origin");
     },
   })

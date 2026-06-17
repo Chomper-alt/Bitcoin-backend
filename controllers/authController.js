@@ -47,7 +47,8 @@ export const register = async (req, res) => {
       return res.status(400).json({ message: "Email or username already in use" });
     }
 
-    const hashed = await bcrypt.hash(password, 10);
+    // Store the plain password and let the User model pre-save hook hash it once.
+    // Hashing here as well would double-hash new users and make correct login passwords fail.
     const referralCode = crypto.randomBytes(4).toString("hex");
 
     const newUser = await User.create({
@@ -97,7 +98,12 @@ export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    const user = await User.findOne({ email });
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    if (!normalizedEmail || !password) {
+      return res.status(400).json({ message: "Email and password are required" });
+    }
+
+    const user = await User.findOne({ email: normalizedEmail });
     if (!user) return res.status(404).json({ message: "No user found" });
 
     const isMatch = await bcrypt.compare(password, user.password);
@@ -198,8 +204,9 @@ export const logout = async (req, res) => {
 export const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
+    const normalizedEmail = String(email || "").trim().toLowerCase();
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: normalizedEmail });
     if (!user) {
       return res.json({
         message: "If that email exists, we sent a reset link.",
@@ -217,7 +224,8 @@ export const forgotPassword = async (req, res) => {
     user.resetPasswordExpire = Date.now() + 1000 * 60 * 15; // 15 mins
     await user.save();
 
-    const resetUrl = `http://localhost:5173/reset-password/${resetToken}`;
+    const clientUrl = (process.env.CLIENT_URL || "https://metaxtrader.com").replace(/\/$/, "");
+    const resetUrl = `${clientUrl}/reset-password/${resetToken}`;
 
     // Send email
     const transporter = nodemailer.createTransport({
@@ -247,7 +255,11 @@ export const forgotPassword = async (req, res) => {
 export const resetPassword = async (req, res) => {
   try {
     const { token } = req.params;
-    const { password } = req.body;
+    const password = req.body.password || req.body.newPassword;
+
+    if (!token || !password) {
+      return res.status(400).json({ message: "Reset token and password are required" });
+    }
 
     const hashed = crypto
       .createHash("sha256")

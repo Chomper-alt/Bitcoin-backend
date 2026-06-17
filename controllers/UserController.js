@@ -250,11 +250,17 @@ export const requestPasswordReset = async (req, res) => {
     if (!user) return res.status(404).json({ msg: "User not found" });
 
     const resetToken = crypto.randomBytes(32).toString("hex");
-    user.resetPasswordToken = resetToken;
-    user.resetPasswordExpires = Date.now() + 60 * 60 * 1000; // 1 hour
+    const resetTokenHash = crypto
+      .createHash("sha256")
+      .update(resetToken)
+      .digest("hex");
+
+    user.resetPasswordToken = resetTokenHash;
+    user.resetPasswordExpire = Date.now() + 60 * 60 * 1000; // 1 hour
     await user.save();
 
-    const resetLink = `${req.protocol}://${req.get("host")}/reset-password/${resetToken}`;
+    const clientUrl = (process.env.CLIENT_URL || "https://metaxtrader.com").replace(/\/$/, "");
+    const resetLink = `${clientUrl}/reset-password/${resetToken}`;
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
@@ -279,19 +285,26 @@ export const requestPasswordReset = async (req, res) => {
 export const resetPasswordWithToken = async (req, res) => {
   try {
     const { token } = req.params;
-    const { newPassword } = req.body;
+    const newPassword = req.body.newPassword || req.body.password;
+
+    const resetTokenHash = crypto
+      .createHash("sha256")
+      .update(token)
+      .digest("hex");
 
     const user = await User.findOne({
-      resetPasswordToken: token,
-      resetPasswordExpires: { $gt: Date.now() },
+      resetPasswordToken: resetTokenHash,
+      resetPasswordExpire: { $gt: Date.now() },
     });
 
     if (!user) return res.status(400).json({ msg: "Invalid or expired token" });
 
-    const salt = await bcrypt.genSalt(10);
-    user.password = await bcrypt.hash(newPassword, salt);
+    if (!newPassword) return res.status(400).json({ msg: "New password is required" });
+
+    // Assign plain password; User model pre-save hook hashes it once.
+    user.password = newPassword;
     user.resetPasswordToken = undefined;
-    user.resetPasswordExpires = undefined;
+    user.resetPasswordExpire = undefined;
     await user.save();
 
     res.json({ msg: "Password reset successful" });
