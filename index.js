@@ -89,18 +89,21 @@ app.use(morgan("dev"));
 // ---------------------------
 // STATIC UPLOADS
 // ---------------------------
-app.use(
-  "/uploads",
-  express.static(path.join(__dirname, "uploads"), {
-    setHeaders: (res, req) => {
-      const origin = req.headers.origin;
-      if (!origin || allowedOrigins.includes(origin)) {
-        res.set("Access-Control-Allow-Origin", origin || "https://metaxtrader.com");
-      }
-      res.set("Cross-Origin-Resource-Policy", "cross-origin");
-    },
-  })
-);
+app.use("/uploads", (req, res, next) => {
+  const origin = req.headers.origin;
+
+  if (!origin || allowedOrigins.includes(origin)) {
+    res.setHeader(
+      "Access-Control-Allow-Origin",
+      origin || "https://metaxtrader.com"
+    );
+  }
+
+  res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+  next();
+});
+
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // ---------------------------
 // RATE LIMIT (AUTH ONLY)
