@@ -82,7 +82,13 @@ app.options(/.*/, cors({
 }));
 
 
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: false,
+    crossOriginEmbedderPolicy: false,
+  })
+);
+
 app.use(cookieParser());
 app.use(morgan("dev"));
 
@@ -93,13 +99,13 @@ app.use("/uploads", (req, res, next) => {
   const origin = req.headers.origin;
 
   if (!origin || allowedOrigins.includes(origin)) {
-    res.setHeader(
-      "Access-Control-Allow-Origin",
-      origin || "https://metaxtrader.com"
-    );
+    res.setHeader("Access-Control-Allow-Origin", origin || "https://metaxtrader.com");
+    res.setHeader("Vary", "Origin");
   }
 
   res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+  res.setHeader("Cross-Origin-Embedder-Policy", "unsafe-none");
+
   next();
 });
 
