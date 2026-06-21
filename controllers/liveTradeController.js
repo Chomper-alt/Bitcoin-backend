@@ -5,21 +5,48 @@ import VipHistory from "../models/VipHistory.js";
 import { addVipPoints, getVipPointsForLiveTrade } from "../utils/vipHelper.js";
 import { handleReferralEvent } from "../utils/referralHelper.js";
 
+const isFiniteNumber = (value) => Number.isFinite(Number(value));
+const toFiniteNumber = (value, fallback = null) => {
+  const next = Number(value);
+  return Number.isFinite(next) ? next : fallback;
+};
+const isPositiveNumber = (value) => {
+  const next = Number(value);
+  return Number.isFinite(next) && next > 0;
+};
+
+const buildInvalidTradeResponse = (res, message, values = {}) => {
+  return res.status(400).json({
+    message,
+    ...values,
+  });
+};
 
 // Helper: close trade and update wallet
 const closeTradeAndUpdateWallet = async (trade, profitLoss, closePrice) => {
   const wallet = await Wallet.findOne({ user: trade.user });
   if (!wallet) throw new Error("Wallet not found for user.");
 
-  // Return funds and PnL: add back capital + profitLoss (profitLoss may be negative)
-  const capital = Number(trade.capital || trade.amount || 0);
-  wallet.balance = Number(wallet.balance || 0) + capital + Number(profitLoss || 0);
+  const capital = toFiniteNumber(trade.capital ?? trade.amount, null);
+  const currentBalance = toFiniteNumber(wallet.balance, null);
+  const safeProfitLoss = toFiniteNumber(profitLoss, null);
+  const safeClosePrice = toFiniteNumber(closePrice, null);
+
+  if (capital === null || capital <= 0) throw new Error("Invalid trade capital");
+  if (currentBalance === null) throw new Error("Invalid wallet balance");
+  if (safeProfitLoss === null) throw new Error("Invalid profit/loss value");
+  if (safeClosePrice === null || safeClosePrice <= 0) throw new Error("Invalid close price");
+
+  const nextBalance = currentBalance + capital + safeProfitLoss;
+  if (!Number.isFinite(nextBalance)) throw new Error("Invalid next wallet balance");
+
+  wallet.balance = nextBalance;
   await wallet.save();
 
   trade.status = "closed";
-  trade.closePrice = closePrice ?? trade.closePrice;
-  trade.profitLoss = profitLoss;
-  trade.result = profitLoss >= 0 ? "WIN" : "LOSS";
+  trade.closePrice = safeClosePrice;
+  trade.profitLoss = safeProfitLoss;
+  trade.result = safeProfitLoss >= 0 ? "WIN" : "LOSS";
   trade.closedAt = new Date();
   await trade.save();
 
@@ -48,8 +75,8 @@ export const startLiveTrade = async (req, res) => {
       return res.status(400).json({ message: "Pair and direction are required" });
     }
 
-    if (openPrice === undefined || openPrice === null || isNaN(Number(openPrice))) {
-      return res.status(400).json({ message: "openPrice is required and must be numeric" });
+    if (!isPositiveNumber(openPrice)) {
+      return res.status(400).json({ message: "openPrice is required and must be a positive number" });
     }
 
     // Check user & wallet
@@ -59,15 +86,19 @@ export const startLiveTrade = async (req, res) => {
     const wallet = await Wallet.findOne({ user: userId });
     if (!wallet) return res.status(404).json({ message: "Wallet not found" });
 
-    const currentBalance = Number(wallet.balance || 0);
+    const currentBalance = toFiniteNumber(wallet.balance, null);
+    if (currentBalance === null) {
+      return res.status(400).json({ message: "Invalid wallet balance" });
+    }
+
     if (currentBalance < capitalNum) {
       return res.status(400).json({ message: "Insufficient wallet balance" });
     }
 
     // Deduct capital and persist
     wallet.balance = currentBalance - capitalNum;
-    if (isNaN(wallet.balance)) {
-      console.error("❌ Wallet balance calculation produced NaN");
+    if (!Number.isFinite(wallet.balance)) {
+      console.error("❌ Wallet balance calculation produced invalid number");
       return res.status(500).json({ message: "Invalid wallet balance calculation" });
     }
     await wallet.save();
@@ -118,13 +149,26 @@ export const closeLiveTrade = async (req, res) => {
     }
 
     let { closePrice } = req.body;
-    if (closePrice === undefined || closePrice === null || isNaN(Number(closePrice))) {
-      return res.status(400).json({ message: "closePrice required" });
+    closePrice = toFiniteNumber(closePrice, null);
+
+    const openPrice = toFiniteNumber(trade.openPrice, null);
+    const capital = toFiniteNumber(trade.capital, null);
+
+    if (closePrice === null || closePrice <= 0) {
+      return buildInvalidTradeResponse(res, "Invalid closePrice; trade was not closed", {
+        closePrice: req.body.closePrice,
+        tradeId: trade._id,
+      });
     }
 
-    closePrice = Number(closePrice);
-    const openPrice = Number(trade.openPrice);
-    const capital = Number(trade.capital);
+    if (openPrice === null || openPrice <= 0 || capital === null || capital <= 0) {
+      return buildInvalidTradeResponse(res, "Invalid stored trade values; trade was not closed", {
+        closePrice,
+        openPrice: trade.openPrice,
+        capital: trade.capital,
+        tradeId: trade._id,
+      });
+    }
 
     const priceDiff =
       trade.direction === "buy"
@@ -133,14 +177,37 @@ export const closeLiveTrade = async (req, res) => {
 
     const profitLoss = (priceDiff / openPrice) * capital;
 
+    if (!Number.isFinite(profitLoss)) {
+      return buildInvalidTradeResponse(res, "Invalid profit calculation; trade was not closed", {
+        closePrice,
+        openPrice,
+        capital,
+        tradeId: trade._id,
+      });
+    }
+
     const wallet = await Wallet.findOne({ user: trade.user });
     if (!wallet) return res.status(404).json({ message: "Wallet not found" });
 
-    wallet.balance =
-      Number(wallet.balance) +
-      capital +
-      profitLoss;
+    const currentBalance = toFiniteNumber(wallet.balance, null);
+    if (currentBalance === null) {
+      return buildInvalidTradeResponse(res, "Invalid current wallet balance; trade was not closed", {
+        walletBalance: wallet.balance,
+        tradeId: trade._id,
+      });
+    }
 
+    const nextBalance = currentBalance + capital + profitLoss;
+    if (!Number.isFinite(nextBalance)) {
+      return buildInvalidTradeResponse(res, "Invalid next wallet balance; trade was not closed", {
+        currentBalance,
+        capital,
+        profitLoss,
+        tradeId: trade._id,
+      });
+    }
+
+    wallet.balance = nextBalance;
     await wallet.save();
 
     // ----- SAVE TRADE FIRST -----
@@ -200,6 +267,70 @@ if (user) {
 
 
 
+// Emergency repair: safely close broken current-user trades created with closePrice 0/invalid.
+// It returns capital with zero PnL by closing at openPrice.
+export const repairBrokenLiveTrades = async (req, res) => {
+  try {
+    const userId = req.user._id;
+
+    const brokenTrades = await LiveTrade.find({
+      user: userId,
+      status: "open",
+      $or: [
+        { closePrice: 0 },
+        { closePrice: { $lt: 0 } },
+        { closePrice: null },
+      ],
+    });
+
+    const repaired = [];
+    const skipped = [];
+
+    for (const trade of brokenTrades) {
+      const openPrice = toFiniteNumber(trade.openPrice, null);
+      const capital = toFiniteNumber(trade.capital ?? trade.amount, null);
+
+      // Only repair trades that were corrupted by invalid stored/requested prices.
+      // Valid active trades with no closePrice should be left alone unless they already expired.
+      const createdAt = trade.createdAt ? new Date(trade.createdAt).getTime() : null;
+      const durationMs = Number(trade.duration || 0) * 1000;
+      const expired = createdAt && durationMs > 0 ? Date.now() >= createdAt + durationMs : true;
+      const hasBadClosePrice = Number(trade.closePrice) <= 0;
+
+      if (!hasBadClosePrice && !expired) {
+        skipped.push({ tradeId: trade._id, reason: "active trade not expired" });
+        continue;
+      }
+
+      if (openPrice === null || openPrice <= 0 || capital === null || capital <= 0) {
+        skipped.push({ tradeId: trade._id, reason: "invalid openPrice/capital" });
+        continue;
+      }
+
+      const { wallet } = await closeTradeAndUpdateWallet(trade, 0, openPrice);
+      repaired.push({
+        tradeId: trade._id,
+        pair: trade.pair,
+        capital,
+        closePrice: openPrice,
+        profitLoss: 0,
+        walletBalance: wallet.balance,
+      });
+    }
+
+    return res.json({
+      message: "Broken live trades repair completed",
+      repairedCount: repaired.length,
+      skippedCount: skipped.length,
+      repaired,
+      skipped,
+    });
+  } catch (err) {
+    console.error("❌ repairBrokenLiveTrades error:", err);
+    return res.status(500).json({ message: "Failed to repair broken live trades", error: err.message });
+  }
+};
+
 // Get all trades for current user
 export const getMyTrades = async (req, res) => {
   try {
@@ -246,12 +377,29 @@ export const autoCloseExpiredTrades = async () => {
     }
 
     for (const trade of expired) {
-      const closePrice = Number(trade.openPrice) * (1 + (Math.random() - 0.5) * 0.02);
-      const openPrice = Number(trade.openPrice);
-      const capital = Number(trade.capital || trade.amount || 0);
-      const priceDiff = trade.direction === "buy" ? closePrice - openPrice : openPrice - closePrice;
-      const profitLoss = (priceDiff / openPrice) * capital;
-      await closeTradeAndUpdateWallet(trade, profitLoss, closePrice);
+      try {
+        const openPrice = toFiniteNumber(trade.openPrice, null);
+        const capital = toFiniteNumber(trade.capital ?? trade.amount, null);
+
+        if (openPrice === null || openPrice <= 0 || capital === null || capital <= 0) {
+          console.warn(`[AutoClose] Skipping invalid trade ${trade._id}`);
+          continue;
+        }
+
+        // Safe fallback: if market pricing is unavailable, close around entry price.
+        const closePrice = openPrice * (1 + (Math.random() - 0.5) * 0.02);
+        const priceDiff = trade.direction === "buy" ? closePrice - openPrice : openPrice - closePrice;
+        const profitLoss = (priceDiff / openPrice) * capital;
+
+        if (!Number.isFinite(profitLoss)) {
+          console.warn(`[AutoClose] Skipping trade ${trade._id} due to invalid PnL`);
+          continue;
+        }
+
+        await closeTradeAndUpdateWallet(trade, profitLoss, closePrice);
+      } catch (tradeErr) {
+        console.error(`[AutoClose] Failed to close trade ${trade._id}:`, tradeErr.message);
+      }
     }
 
     console.log(`[AutoClose] Closed ${expired.length} expired trades.`);
