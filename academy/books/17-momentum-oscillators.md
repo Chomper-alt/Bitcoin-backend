@@ -256,7 +256,7 @@ In a healthy uptrend:
 
 Warning signs include:
 
-- New price highs with lower oscillator peaks (divergence, covered in depth in Book 21).
+- New price highs with lower oscillator peaks (divergence, covered in depth in Book 22).
 - Pullbacks pushing RSI lower each time: 50, then 42, then 33.
 - MACD histogram bars getting smaller on each new push.
 - MACD drifting back toward zero while price still rises.

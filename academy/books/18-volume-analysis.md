@@ -125,7 +125,7 @@ Volume is perhaps most useful at breakouts, where it helps separate real moves f
 
 ### Breakouts and stop runs
 
-Many false breakouts are stop runs: price pushes just beyond an obvious level, triggers the stops clustered there (which creates a burst of volume), then reverses. A volume spike with a long wick and a close back inside the range is a classic sign. This is covered more deeply in Book 22 on liquidity.
+Many false breakouts are stop runs: price pushes just beyond an obvious level, triggers the stops clustered there (which creates a burst of volume), then reverses. A volume spike with a long wick and a close back inside the range is a classic sign. This is covered more deeply in Book 21 on liquidity.
 
 ### A breakout trade with volume
 
