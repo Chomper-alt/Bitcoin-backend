@@ -21,11 +21,13 @@ import mockMarketRoutes from "./routes/mockMarketRoutes.js";
 import copyTradeRoutes from "./routes/copyTradeRoutes.js";
 import adminSignalRoutes from "./routes/adminSignalRoutes.js";
 import signalRequestRoutes from "./routes/signalRequestRoutes.js";
+import academyRoutes from "./routes/academyRoutes.js";
 
 import path from "path";
 import { fileURLToPath } from "url";
 
 import "./schedulers/autoCloseTrades.js";
+import "./schedulers/academyPayments.js";
 
 dotenv.config();
 
@@ -141,6 +143,7 @@ app.use("/api/mock", mockMarketRoutes);
 app.use("/api/copytrading", copyTradeRoutes);
 app.use("/api/admin/signal", adminSignalRoutes);
 app.use("/api/signals", signalRequestRoutes);
+app.use("/api/academy", academyRoutes);
 
 // ---------------------------
 // 404 HANDLER

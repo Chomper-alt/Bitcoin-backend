@@ -1,0 +1,81 @@
+// config/academyConfig.js
+// Trading Academy plans and Bitcoin payment settings.
+//
+// Environment variables (set in the hosting provider, not committed to git):
+//   ACADEMY_BTC_XPUB            Fee wallet's extended PUBLIC key (xpub/zpub, or tpub/vpub for testing). Required.
+//   ACADEMY_BTC_CHAIN           mainnet | signet | testnet4 | testnet. Default: mainnet for xpub/zpub, testnet for tpub/vpub.
+//   ACADEMY_BTC_API             Override the block explorer API base URL(s), comma-separated, tried in order.
+//   ACADEMY_BTC_CONFIRMATIONS   Confirmations required before access unlocks. Default: 2 on mainnet, 1 on test networks.
+//   ACADEMY_CHECK_MINUTES       How often the payment checker runs. Default: 10.
+//   ACADEMY_TEST_AMOUNT_SCALE   Test networks only: multiply invoice amounts (e.g. 0.01) so faucet coins are enough.
+//
+// With a test key (tpub/vpub) the site is in TEST MODE: only admin accounts can buy plans, and
+// access paid with test coins only counts while the site is on that same test network.
+import { parseExtendedKey } from "../utils/btcAddress.js";
+
+export const ACADEMY_PLANS = {
+  monthly: { id: "monthly", label: "1 month", priceUsd: 100, days: 30 },
+  halfyear: { id: "halfyear", label: "6 months", priceUsd: 500, days: 182 },
+  yearly: { id: "yearly", label: "1 year", priceUsd: 1000, days: 365 },
+};
+
+// Shown at checkout and recorded with each invoice when accepted.
+export const ACADEMY_TERMS = {
+  version: "2026-12-01",
+  points: [
+    "The fee buys access to the Trading Academy (all current and future books, online and as PDFs) for the plan period.",
+    "Access starts automatically once the Bitcoin payment has the required confirmations on the blockchain.",
+    "Fees are non-refundable once access has started.",
+    "Send the exact amount shown to the address shown, before the invoice expires. Payments sent elsewhere or to an old invoice may be lost.",
+    "This is an educational product. It is not an investment, does not pay returns, and does not credit any trading balance.",
+  ],
+};
+
+// The free preview: the first chapter of the first book.
+export const FREE_PREVIEW = { bookId: "markets", chapterIndex: 0 };
+
+// Block explorers with the same (Esplora) API, tried in order: if one is down or blocked,
+// the next is used.
+const API_BASES = {
+  mainnet: ["https://mempool.space/api", "https://blockstream.info/api"],
+  signet: ["https://mempool.space/signet/api", "https://blockstream.info/signet/api"],
+  testnet4: ["https://mempool.space/testnet4/api"],
+  testnet: ["https://mempool.space/testnet/api", "https://blockstream.info/testnet/api"],
+};
+
+export function academySettings() {
+  const xpub = (process.env.ACADEMY_BTC_XPUB || "").trim();
+  let network = null;
+  let configError = null;
+  if (!xpub) configError = "ACADEMY_BTC_XPUB is not set";
+  else {
+    try {
+      network = parseExtendedKey(xpub).network;
+    } catch (err) {
+      configError = err.message;
+    }
+  }
+  const isTest = network === "testnet";
+  const chain = process.env.ACADEMY_BTC_CHAIN || (isTest ? "testnet" : "mainnet");
+  if (!configError && isTest === (chain === "mainnet")) {
+    configError = `ACADEMY_BTC_CHAIN=${chain} doesn't match a ${network} key`;
+  }
+
+  return {
+    enabled: !configError,
+    testMode: isTest, // test network: checkout is limited to admins
+    configError,
+    xpub,
+    network,
+    chain,
+    apiBases: process.env.ACADEMY_BTC_API
+      ? process.env.ACADEMY_BTC_API.split(",").map((u) => u.trim()).filter(Boolean)
+      : API_BASES[chain] || API_BASES.mainnet,
+    confirmations: Number(process.env.ACADEMY_BTC_CONFIRMATIONS || (isTest ? 1 : 2)),
+    checkMinutes: Math.max(1, Number(process.env.ACADEMY_CHECK_MINUTES || 10)),
+    invoiceMinutes: 60, // how long the BTC amount is guaranteed
+    latePaymentDays: 7, // keep watching expired invoices this long for late payments
+    underpaymentTolerance: 0.01, // accept payments within 1% below the amount (exchange-rate wobble)
+    testAmountScale: isTest ? Number(process.env.ACADEMY_TEST_AMOUNT_SCALE || 1) : 1,
+  };
+}
