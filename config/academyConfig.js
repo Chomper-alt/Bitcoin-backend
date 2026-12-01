@@ -23,7 +23,7 @@ export const ACADEMY_PLANS = {
 export const ACADEMY_TERMS = {
   version: "2026-12-01",
   points: [
-    "The fee buys access to the Trading Academy (all current and future books, online and as PDFs) for the plan period.",
+    "The fee buys access to every book in the Trading Academy library, including books published later, online and as PDFs, for the plan period.",
     "Access starts automatically once the Bitcoin payment has the required confirmations on the blockchain.",
     "Fees are non-refundable once access has started.",
     "Send the exact amount shown to the address shown, before the invoice expires. Payments sent elsewhere or to an old invoice may be lost.",
@@ -31,8 +31,7 @@ export const ACADEMY_TERMS = {
   ],
 };
 
-// The free preview: the first chapter of the first book.
-export const FREE_PREVIEW = { bookId: "markets", chapterIndex: 0 };
+// Free books (whole books, including PDFs) are set in academy/catalog.js: FREE_BOOK_IDS.
 
 // Block explorers with the same (Esplora) API, tried in order: if one is down or blocked,
 // the next is used.

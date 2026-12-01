@@ -62,6 +62,52 @@ Use candlesticks for trading, because they show the most information most clearl
 
 > **Practice:** On the demo chart, look at the 1H timeframe and try to describe the overall direction of the last few days in one sentence. Then imagine only the closing prices joined by a line. Does the big picture become clearer?
 
+## Other Chart Types: Heikin-Ashi, Renko and More
+
+Candlesticks are the standard, and they're what the rest of this Academy uses. But you'll meet other chart types on trading platforms and in other traders' screenshots. Each one shows the market differently, and each hides something. Knowing what they do keeps you from being misled.
+
+### Heikin-Ashi
+
+Heikin-Ashi ("average bar" in Japanese) candles look like ordinary candlesticks, but they're calculated from averages:
+
+- **Close:** the average of the period's open, high, low and close.
+- **Open:** the midpoint of the previous Heikin-Ashi candle's open and close.
+- **High and low:** the highest and lowest of the period's high, the Heikin-Ashi open and the Heikin-Ashi close (and likewise for the low).
+
+The result is a much smoother chart. Trends appear as long runs of same-coloured candles, often with no wick on one side, and pullbacks are less noisy.
+
+The catch: **Heikin-Ashi prices are not real prices.** The "close" of a Heikin-Ashi candle is not where the market actually traded at the end of the period. Never place stops, targets or entries using Heikin-Ashi values. Some traders use Heikin-Ashi to judge the trend, then switch to normal candles for exact levels.
+
+### Renko
+
+Renko charts ignore time entirely. A new "brick" is drawn only when price moves a fixed amount (the **box size**) beyond the previous brick. If price drifts sideways within that range for hours, no new bricks appear.
+
+- **Strengths:** very clean trends and clear support and resistance; noise below the box size disappears.
+- **Weaknesses:** you lose all sense of time and volume; the chart depends heavily on the box size you choose; a fast reversal may show up late.
+
+### Range and tick charts
+
+- **Range bars** close when price has moved a set distance from high to low, regardless of time.
+- **Tick charts** draw a new bar after a set number of trades.
+
+Both adapt to activity: busy periods produce many bars, quiet periods few. They're mostly used by very short-term traders.
+
+### Point and figure
+
+One of the oldest chart types: columns of X's (rising prices) and O's (falling prices), with a new column only when price reverses by a set amount. Like Renko, it filters out time and small moves, and it's still used by some longer-term traders.
+
+| Chart type | Based on | Real prices? | Best for | Main drawback |
+|---|---|---|---|---|
+| Candlestick | Time | Yes | General trading | Can look noisy |
+| Heikin-Ashi | Time, averaged | No | Seeing trend direction | Hides true prices and gaps |
+| Renko | Price movement | Approximately | Clean trends and levels | Loses time and volume |
+| Range / tick | Price range or trade count | Yes | Very short-term trading | Hard to compare across sessions |
+| Point and figure | Price reversals | Approximately | Long-term levels | Unfamiliar, loses detail |
+
+> **Key idea:** Smoother charts aren't more accurate. They hide information. Use them to see the big picture if they help you, but always make decisions about exact prices on ordinary candlesticks.
+
+> **Practice:** If your charting platform offers Heikin-Ashi, switch a BTC chart to it and compare it with normal candles over the same period. Count how many "pullbacks" disappear on the Heikin-Ashi version. Then check whether any of those hidden pullbacks would have hit a sensible stop-loss.
+
 ## Anatomy of a Candlestick
 
 Each candlestick summarises everything that happened during one period, for example one minute, one hour or one day.
@@ -176,6 +222,55 @@ Crypto trades on many exchanges, and each exchange shows only its own volume. So
 
 > **Practice:** Find the three tallest volume bars on the demo chart's 15m view. For each, note what price did in the same candle and in the next five candles. Did big volume mark the start of a move, the end of one, or neither?
 
+## Spikes, Gaps and Unusual Candles
+
+Most candles are ordinary. Occasionally you'll see something extreme: a huge wick, a sudden gap, or a candle that seems to come from nowhere. Knowing what usually causes these helps you avoid overreacting, and avoid being caught by them.
+
+### Flash moves and long wicks
+
+A **flash crash** (or flash spike) is a sudden, very large move that reverses almost as quickly, leaving a long wick. Common causes:
+
+- **Thin liquidity:** a large market order walks through an order book that has few resting orders.
+- **Cascading stops and liquidations:** price hits a cluster of stop-losses or leveraged positions, whose forced orders push price further, triggering more stops.
+- **Errors:** a mistyped order (a "fat finger") or a malfunctioning algorithm.
+
+On the chart, the result is a candle with a wick far longer than anything around it, and often a quick return to the previous level.
+
+### What a spike means for you
+
+- **Stops can be filled far away.** In a flash move, a stop-market order may be filled at a much worse price than the stop.
+- **Wicks can mislead levels.** A single extreme wick isn't necessarily a meaningful support or resistance level; the area where candle bodies repeatedly turned is usually more important.
+- **Exchange-specific spikes:** a spike that appears on one exchange's chart but not others was probably caused by that exchange's local order book, not by the wider market.
+
+### Gaps
+
+A **gap** is a jump between one candle's close and the next candle's open, with no trading in between.
+
+- **Stocks and futures** gap regularly, because markets close overnight and at weekends while news keeps arriving.
+- **Forex** gaps mainly at the weekly open on Sunday evening.
+- **Crypto** trades continuously, so true gaps are rare. You may see apparent gaps on futures markets that do close (such as some regulated Bitcoin futures), where traders talk about "CME gaps".
+
+Gaps matter because your stop can't be filled at a price that never traded. If price gaps through your stop, you're filled at the first available price after the gap, which can be far worse.
+
+| Gap type | Typical meaning |
+|---|---|
+| Breakaway gap | Starts a new move out of a range, often on strong news |
+| Continuation gap | Appears in the middle of a strong trend |
+| Exhaustion gap | Appears late in a trend, then fills; a sign of a final burst |
+| Common gap | Small gap inside a range that fills quickly |
+
+### "Gaps get filled"
+
+You'll often hear that gaps tend to be filled, meaning price returns to the level before the gap. Many gaps do fill eventually, but "eventually" can mean minutes or months, and some never fill. Treat it as a tendency to keep in mind, not a rule to trade blindly.
+
+### Wicks that don't tell the full story
+
+On some charts, especially for small coins or illiquid markets, a few tiny trades can print extreme highs or lows that almost nobody could actually have traded at. If a wick looks impossible, compare the same period on another exchange or a higher-liquidity market before trusting it.
+
+> **Warning:** Never place your stop-loss exactly at the tip of an obvious extreme wick or right on a round number. Those are exactly where liquidity hunts and flash moves tend to reach. Give your stop a sensible buffer, sized using volatility (Book 6).
+
+> **Practice:** Scroll through the demo chart's history at 1m and look for the single longest wick. Measure how far it reached beyond the surrounding candles as a percentage of price. Now imagine your stop had been halfway along that wick. That's the kind of move your position sizing must be able to survive.
+
 ## Reading the Story of a Chart
 
 Now let's combine everything into a method. Reading a chart well is like reading a short story: who was in control, when did that change, and what is happening now?
@@ -207,6 +302,56 @@ Notice that the narrative contains no prediction like "it will go to 63,000". It
 > **Key idea:** Describe first, predict later. If you can't describe the chart in one clear sentence, it is not the time to trade it.
 
 > **Practice:** Do the five-step routine on BTC/USDT and ETH/USDT on the demo chart and write a one-sentence story for each. Come back an hour later and compare what happened with what your story suggested.
+
+## Charts Across Markets and Sessions
+
+The same skills read every chart, but each market has its own rhythm. Knowing it stops you from misreading a quiet hour as weakness, or a session open as a breakout.
+
+### Crypto: always open, uneven activity
+
+Crypto trades 24 hours a day, 7 days a week, but activity is far from even:
+
+- **Weekdays** usually see more volume than weekends.
+- **Overlaps with traditional market hours** (especially the European and US daytime) often bring higher volume and bigger moves.
+- **Weekends and late nights** can be quiet, with thinner order books. Thin markets are more prone to sudden spikes.
+
+Because crypto never closes, a "daily candle" has to start somewhere. Most exchanges and charting platforms close the daily candle at **00:00 UTC**. Make sure you know which convention your chart uses, especially when comparing daily closes with other people's analysis.
+
+### Forex: three overlapping sessions
+
+The currency market runs 24 hours on weekdays, passing between regional centres:
+
+| Session | Approximate hours (UTC) | Character |
+|---|---|---|
+| Asian (Tokyo, Sydney) | 23:00 – 08:00 | Often quieter, ranges common |
+| European (London) | 07:00 – 16:00 | Highest volume; trends often start |
+| US (New York) | 12:00 – 21:00 | Big moves on US data; overlaps with London |
+
+*Exact hours shift with daylight-saving time.* The London–New York overlap is usually the busiest period of the day.
+
+### Stocks: opening and closing auctions
+
+Stock exchanges have fixed trading hours, with special behaviour at the edges:
+
+- **The open** is often the most volatile part of the day, as overnight news and orders are absorbed. Many traders avoid trading the first few minutes.
+- **Midday** is often quieter.
+- **The close** sees heavy volume as funds adjust positions, often through a closing auction.
+- **Pre-market and after-hours** trading exists but with much less liquidity and wider spreads.
+
+### Why this matters when reading charts
+
+- A breakout during a quiet weekend hour on low volume deserves more suspicion than one during the busiest session.
+- Volume comparisons only make sense between similar times: compare Monday afternoon with other weekday afternoons, not with Sunday night.
+- Daily and weekly candles depend on when your platform starts and ends them.
+- Major scheduled news arrives at fixed times, often during the busiest sessions, and produces sudden jumps in volatility.
+
+> **Key idea:** Before judging a move, ask "when did this happen?" The same candle means something different at the London open and at 3 a.m. on a Sunday.
+
+### Time zones and your routine
+
+Choose trading times that fit both your life and the market's active hours. If you can only trade late at night in your time zone, you'll often be trading the quietest part of the crypto day, which changes which setups work best. Your journal will show you which hours suit your trading.
+
+> **Practice:** On the demo chart's 15m view, compare the average candle size and volume during the European and US daytime with the hours around midnight UTC. Note the difference, and add a line to your trading plan about which hours you will and won't trade.
 
 ## Chart Setup and Good Habits
 

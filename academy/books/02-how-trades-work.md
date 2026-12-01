@@ -100,6 +100,56 @@ Duration acts as a time-based exit rather than a price-based one. The skills are
 
 > **Key idea:** Decide your exit before your entry. Professionals know where they will get out if wrong, and roughly where they will take profit if right, *before* they press Buy.
 
+## Inside an Order: From Click to Fill
+
+When you press Buy, a lot happens in a fraction of a second. Knowing what goes on between your click and your fill helps you choose the right order, understand why you sometimes get a worse price than you expected, and avoid a few expensive surprises.
+
+### The journey of an order
+
+1. **You submit the order.** It contains the market, the side (buy or sell), the quantity, the order type, and any price limits.
+2. **The platform checks it.** Do you have enough balance or margin? Is the size within limits? Is the market open?
+3. **The order reaches the matching engine.** This is the system at the exchange that keeps the order book and pairs buyers with sellers.
+4. **It's matched or it waits.** A market order is matched immediately against resting orders; a limit order that can't be matched yet joins the order book and waits.
+5. **You receive a fill.** The platform reports the price and quantity filled, and your position and balance update.
+
+### Matching priority
+
+Most exchanges match orders by **price, then time**. The best price is filled first; among orders at the same price, the one that arrived first is filled first. That's why a limit order placed early at a popular price can be filled while a later order at the same price isn't.
+
+### Walking the book
+
+A market order takes liquidity from the other side of the book, level by level, until it's complete.
+
+> **Example:** You place a market buy for 2 BTC. The asks are 0.5 BTC at 60,005, 0.8 BTC at 60,010 and 3 BTC at 60,020. You're filled 0.5 at 60,005, 0.8 at 60,010 and 0.7 at 60,020. Your **average fill price** is (0.5 × 60,005 + 0.8 × 60,010 + 0.7 × 60,020) ÷ 2 = **60,012.25**. The bigger your order relative to the liquidity on the book, the further it walks and the worse your average price.
+
+### Partial fills
+
+A limit order may be filled only partly: some of your quantity trades, and the rest keeps waiting. This is normal. Your plan should say what to do if only part of an entry fills. For example, keep the stop and target on the filled part and cancel the rest after a set time.
+
+### Time in force
+
+Many platforms let you choose how long an order stays active:
+
+| Setting | Meaning | Typical use |
+|---|---|---|
+| GTC (good 'til cancelled) | Stays on the book until filled or cancelled | Planned limit entries and targets |
+| Day | Cancelled at the end of the trading day | Stock and futures day trading |
+| IOC (immediate or cancel) | Fill whatever is possible now, cancel the rest | Avoiding stale partial orders |
+| FOK (fill or kill) | Fill the whole order now or nothing | When a partial position is useless |
+| Post-only | Only rests on the book; cancelled if it would match immediately | Paying lower "maker" fees |
+
+### Maker and taker fees
+
+Many exchanges charge different fees depending on whether your order **adds** liquidity (a resting limit order, the **maker**) or **removes** it (a market order or an aggressive limit, the **taker**). Taker fees are usually higher. Over hundreds of trades, using limit orders where sensible can make a real difference to your costs.
+
+### Stop orders in fast markets
+
+A stop-loss is usually a **stop-market** order: when price touches your stop, it becomes a market order. In a fast or thin market, that market order may be filled well beyond your stop price. Some platforms offer **stop-limit** orders, which become limit orders instead. They protect your price but may not fill at all if the market gaps past them, leaving you in a losing trade. For most traders, a stop-market order with a sensible position size is the safer choice: occasional slippage is better than an open-ended loss.
+
+> **Key idea:** The price on your screen is not a promise. It's the last trade. What you actually get depends on the order book at the moment your order arrives.
+
+> **Practice:** Find a quiet period and a busy period on the demo chart. Imagine placing a large market order in each. Which would you expect to fill closer to the screen price, and why? Write down your answer in terms of liquidity and the order book.
+
 ## Position Size and Exposure
 
 How *much* you trade matters more than *what* you trade. Most accounts that blow up do so because positions were too large, not because the trader picked the wrong direction.
@@ -216,6 +266,52 @@ Professional traders often use little or no leverage, and when they do, they siz
 
 > **Warning:** If you are still learning, don't use leverage. Master position sizing and risk on unleveraged trades first. No strategy is good enough to survive oversized positions for long.
 
+## Holding Positions: Time, Funding and Overnight Costs
+
+Opening and closing a trade has costs, and so does keeping it open. These holding costs are easy to forget because they arrive slowly, but for trades held for days or weeks they can turn a winner into a loser.
+
+### Why holding a position can cost money
+
+When you trade with borrowed money or through a derivative, someone is effectively lending you money or an asset. That lender charges for it, just as a bank charges interest on a loan.
+
+### Common holding costs
+
+| Product | Holding cost | How it works |
+|---|---|---|
+| Margin (spot with borrowing) | Interest on borrowed funds | Charged daily or hourly on the amount borrowed |
+| Short selling stocks | Borrow fee | Paid to whoever lends you the shares; very high for hard-to-borrow stocks |
+| Forex CFDs or spot FX via a broker | Overnight "swap" or rollover | Based on the interest-rate difference between the two currencies; can be a cost or a small credit |
+| Crypto perpetual futures | Funding payments | Paid between longs and shorts, usually every 8 hours, to keep the contract near the spot price |
+| Dated futures | Built into the price | The difference from the spot price reflects interest and storage costs |
+
+### Funding rates in crypto
+
+Perpetual futures have no expiry date, so exchanges use **funding** to keep their price close to the underlying asset. When most traders are long and the perpetual trades above the spot price, longs pay shorts. When most are short, shorts pay longs.
+
+> **Example:** You hold a 5,000 USDT long perpetual position. The funding rate is +0.01% every 8 hours. You pay 5,000 × 0.0001 = **0.50 USDT** three times a day, about **1.50 USDT** daily, or roughly **45 USDT** over 30 days. That's 0.9% of the position, before any price movement. In heated markets funding can be several times higher.
+
+### Time works against some trades
+
+- The longer you hold, the more holding costs add up.
+- The longer you hold, the more likely you are to experience large news events or weekend moves.
+- For options (covered in a later book), the passage of time directly reduces the value of a bought option.
+
+### Fixed-duration trades
+
+The trades on this platform's live and demo screens have a fixed duration: you choose 1, 5 or 15 minutes (or a few other options in the demo). There's no funding or overnight charge, but time still matters: your trade is closed at whatever the price is when the time runs out, even if it would have recovered a minute later. Choose a duration that fits how long your idea normally needs to play out, based on your journal, rather than the shortest one available.
+
+### Including holding costs in your plan
+
+Before holding any position beyond a short period, ask:
+
+1. What does this position cost per day to hold?
+2. How many days do I expect to hold it?
+3. Is my expected profit comfortably larger than the total holding cost plus trading costs?
+
+> **Key idea:** A trade that needs weeks to work should be held with little or no leverage. Leverage and long holding periods together are expensive and dangerous.
+
+> **Practice:** Look up the current funding rate for BTC perpetual futures on any major exchange's public market page. Calculate what holding a 1,000 USDT position for one week would cost at that rate. Then compare it with what you'd hope to make on a typical swing trade.
+
 ## Calculating Profit and Loss
 
 You should always be able to work out your profit or loss by hand. It removes surprises and helps you size positions correctly.
@@ -265,6 +361,50 @@ This is one of the most important facts in trading:
 Losses are much harder to recover than they are to suffer. This single table explains why risk control matters more than finding winners.
 
 > **Practice:** Take your last five demo trades and calculate each one's result by hand using the percentage method. Check your answers against the platform's history. Then express each one in R, using whatever you *meant* to risk as 1R.
+
+## Common Mistakes When Placing Trades
+
+Many trading losses have nothing to do with analysis. They come from simple mistakes in placing and handling orders. The good news is that these mistakes are entirely avoidable with a little care and a consistent routine.
+
+### Execution mistakes
+
+- **Wrong direction.** Clicking Sell when you meant Buy happens more often than anyone admits, especially when rushed. Read the confirmation before submitting.
+- **Wrong size.** Mixing up units (0.1 BTC vs 0.01 BTC, or a position size in coins vs in dollars) can make a trade ten times larger than intended. Always check the money value of the position before you submit.
+- **Wrong market.** BTC/USDT and BTC/USD, or a spot market and a perpetual futures market, can look similar on a crowded screen.
+- **Market orders in thin markets.** In a quiet market or a small coin, a market order can walk far through the order book, giving a much worse price than you expected.
+
+### Risk mistakes
+
+- **No stop-loss**, or a mental stop you don't actually act on.
+- **Moving the stop further away** as price approaches it.
+- **Averaging down:** adding to a losing position to "lower the average price". This turns a small planned loss into a large unplanned one.
+- **Trading too large after a win** or to recover a loss.
+
+### Planning mistakes
+
+- **Entering without an exit plan.** If you don't know where you'd take profit or admit you're wrong, you'll make that decision emotionally later.
+- **Ignoring costs,** especially on small, frequent trades where fees and spreads take a big share of each gain.
+- **Trading into scheduled news** without realising it was due.
+- **Over-trading:** taking trades because you're bored or want action, rather than because your setup appeared.
+
+### A pre-submit checklist
+
+Before you press the button, take five seconds to check:
+
+| Check | Question |
+|---|---|
+| Market | Is this the exact market I intended? |
+| Direction | Buy or sell: is it what my plan says? |
+| Size | What is the money value of this position, and does it match my risk rule? |
+| Order type | Market or limit? Does it suit current liquidity? |
+| Exit | Do I know where my stop and target are, or how long I'll hold? |
+| News | Is a major announcement due during this trade? |
+
+> **Warning:** Many platforms let you skip order confirmations for speed. Don't, especially while you're learning. A one-second confirmation screen prevents some of the most expensive mistakes in trading.
+
+> **Example:** A trader intends to buy 500 USDT of SOL. In a hurry, they type 500 into the quantity field, which is measured in SOL, not USDT. At 73 USDT per SOL, the order is for about 36,500 USDT. Their account doesn't allow it, so the order is rejected and nothing happens. On a platform with leverage enabled, the same mistake could have opened a position more than 70 times the intended size.
+
+> **Practice:** Write your own version of the pre-submit checklist and keep it next to your screen. Use it for every demo trade for two weeks, until checking each line becomes automatic.
 
 ## The Life Cycle of a Trade
 

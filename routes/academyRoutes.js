@@ -2,8 +2,8 @@
 // Trading Academy: catalogue, protected chapters and PDFs, Bitcoin invoices and access.
 import express from "express";
 import { protect, adminOnly } from "../middleware/authMiddleware.js";
-import { catalogSummary, getBook, pdfFileName, pdfPath } from "../academy/catalog.js";
-import { ACADEMY_PLANS, ACADEMY_TERMS, FREE_PREVIEW, academySettings } from "../config/academyConfig.js";
+import { catalogSummary, getBook, isFreeBook, pdfFileName, pdfPath } from "../academy/catalog.js";
+import { ACADEMY_PLANS, ACADEMY_TERMS, academySettings } from "../config/academyConfig.js";
 import {
   canCheckout,
   checkOwnInvoice,
@@ -19,19 +19,18 @@ const router = express.Router();
 router.use(protect);
 
 const send = (res, err) => res.status(err.status || 500).json({ message: err.status ? err.message : "Something went wrong" });
-const isPreview = (book, chapter) => book.id === FREE_PREVIEW.bookId && chapter.index === FREE_PREVIEW.chapterIndex;
 
 // ---------- Library ----------
 router.get("/catalog", async (req, res) => {
   const access = await getAccess(req.user._id);
-  res.json({ books: catalogSummary(), access, freePreview: FREE_PREVIEW });
+  res.json({ ...catalogSummary(), access });
 });
 
 router.get("/books/:bookId/chapters/:slug", async (req, res) => {
   const book = getBook(req.params.bookId);
   const chapter = book?.chapters.find((c) => c.slug === req.params.slug);
   if (!chapter) return res.status(404).json({ message: "Chapter not found" });
-  if (!isPreview(book, chapter)) {
+  if (!isFreeBook(book)) {
     const access = await getAccess(req.user._id);
     if (!access.active) return res.status(402).json({ message: "This chapter needs an Academy plan", locked: true });
   }
@@ -41,8 +40,10 @@ router.get("/books/:bookId/chapters/:slug", async (req, res) => {
 router.get("/books/:bookId/pdf", async (req, res) => {
   const book = getBook(req.params.bookId);
   if (!book?.hasPdf) return res.status(404).json({ message: "PDF not found" });
-  const access = await getAccess(req.user._id);
-  if (!access.active) return res.status(402).json({ message: "PDF downloads need an Academy plan", locked: true });
+  if (!isFreeBook(book)) {
+    const access = await getAccess(req.user._id);
+    if (!access.active) return res.status(402).json({ message: "PDF downloads need an Academy plan", locked: true });
+  }
   res.download(pdfPath(book), pdfFileName(book));
 });
 

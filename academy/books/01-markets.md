@@ -195,6 +195,66 @@ Bitcoin trades on dozens of exchanges at once. Each has its own order book, so p
 
 > **Example:** You see BTC at 60,000 and place a market buy for 0.1 BTC. The best ask is 60,005 with plenty of size, so you are filled at 60,005. Your position is immediately worth about 5 USDT × 0.1 = 0.50 USDT less than you paid, before the price has moved at all. That small cost is the spread, and every trade pays it.
 
+## Exchanges, Brokers and Custody
+
+So far we've talked about "the market" as if it were one place. In practice, you reach a market through a business: an exchange, a broker, or a platform that sits in between. Which kind you use, and who actually holds your money, matters as much as any chart.
+
+### Exchanges
+
+An **exchange** is the venue where buy and sell orders meet. It runs the order book you learned about earlier, matches trades, and publishes prices.
+
+- **Stock exchanges** (such as the New York Stock Exchange or the London Stock Exchange) list company shares. Individuals usually can't trade on them directly; they go through a broker who is a member.
+- **Futures exchanges** list standardised contracts on commodities, indices, currencies and more.
+- **Crypto exchanges** let individuals open accounts and trade directly. Large centralised ones run order books much like a stock exchange.
+
+### Brokers
+
+A **broker** is a firm that gives you access to markets. It takes your orders and either sends them to an exchange or, in some models, fills them itself.
+
+There are two broad broker models, and the difference affects you:
+
+| Model | How your order is filled | What to watch |
+|---|---|---|
+| Agency (direct market access) | Sent to an exchange or other venue; the broker earns a commission | Commission levels, execution quality |
+| Dealer (market maker) | The broker takes the other side itself, earning from the spread | Spread width, conflicts of interest, slippage policies |
+
+Neither model is automatically bad. Many regulated dealers operate fairly. But with a dealer, the firm profits when you lose, so regulation, transparency and a good reputation matter even more.
+
+### Centralised and decentralised crypto venues
+
+- **Centralised exchanges** are companies. You deposit funds, they hold them, and you trade in their system. They're fast and convenient, but you rely on the company being honest and solvent.
+- **Decentralised exchanges (DEXs)** run as software on a blockchain. You trade directly from your own wallet, and nobody else holds your coins. You take on other risks instead: software bugs, scam tokens, and full responsibility for your own security.
+
+### Custody: who holds your money?
+
+**Custody** means who controls your assets at any moment. It's the single most important safety question in trading.
+
+- With a regulated stock broker, client money and assets are usually required by law to be kept separate from the firm's own money, and many countries have compensation schemes if a broker fails.
+- With a crypto exchange, protections vary enormously by country and by company. Several large exchanges have collapsed in the past, and customers lost most or all of their funds.
+- With your own crypto wallet, you are the custodian. Nobody can freeze or lose your coins except you, but nobody can recover them if you lose your recovery phrase.
+
+> **Key idea:** "Not your keys, not your coins" is a common saying in crypto. It means that coins held on an exchange are really a promise from that exchange. Keep only what you're actively trading on any platform.
+
+### Regulation
+
+Regulators license financial firms and set rules for how they treat customers: keeping client money separate, publishing prices and fees fairly, handling complaints, and limiting risky products for beginners. Examples include the SEC and CFTC in the United States, the FCA in the United Kingdom, and similar bodies elsewhere.
+
+Before you trust any platform with money, check its registration directly on the regulator's own website, not through a link the platform gives you. An unregulated platform isn't automatically a scam, but it gives you far less protection if anything goes wrong.
+
+### Spot, margin and derivative accounts
+
+Platforms usually offer several types of account:
+
+| Account type | What you trade | Main risk |
+|---|---|---|
+| Spot | The actual asset, paid for in full | Price moves only |
+| Margin | The asset with borrowed money | Losses magnified; forced closure |
+| Derivatives | Contracts that track a price (futures, perpetuals, options) | Leverage, funding costs, liquidation |
+
+Beginners should start with spot trading, or with demo accounts, until the material in Book 7 on risk management is second nature.
+
+> **Practice:** Write down every platform where you hold money today, and next to each one note: who holds the funds, which regulator (if any) covers it, and how much you keep there. If you can't answer the first two questions for a platform, that's worth investigating before you trade there.
+
 ## Liquidity and Volatility
 
 Two words appear constantly in trading: liquidity and volatility. Understanding them will explain a great deal of what you see on charts.
@@ -242,6 +302,52 @@ You don't need formulas yet. A practical way to sense volatility is to look at t
 
 > **Key idea:** Trade smaller when volatility is high and the market is thin. Many beginners do the opposite, because big moves look exciting.
 
+## Market Cycles and Why Prices Trend
+
+Prices don't wander randomly from day to day forever. Over weeks, months and years, markets move through recognisable phases. Understanding these cycles helps you make sense of long-term charts and keeps short-term moves in perspective.
+
+### Bull and bear markets
+
+- A **bull market** is a sustained period of rising prices and generally optimistic sentiment. In stocks, a rise of 20% or more from a low is a common rule-of-thumb definition.
+- A **bear market** is a sustained period of falling prices and pessimism, often defined as a fall of 20% or more from a high.
+
+Crypto markets have historically had much larger swings: bull markets with gains of several hundred percent and bear markets with falls of 70–80% or more for Bitcoin, and worse for smaller coins.
+
+### The four phases
+
+Many traders describe a full market cycle in four phases.
+
+| Phase | What happens | Typical mood |
+|---|---|---|
+| Accumulation | Price moves sideways after a long fall; patient buyers build positions | Boredom, disbelief |
+| Mark-up | Price trends up; more participants join | Optimism, then excitement |
+| Distribution | Price stalls at high levels; early buyers sell to late buyers | Euphoria, then nervousness |
+| Mark-down | Price trends down; selling accelerates | Fear, then capitulation |
+
+These phases are easy to label in hindsight and much harder to identify in real time. Still, the framework teaches a valuable lesson: the crowd's mood is usually most extreme near turning points, not in the middle of a move.
+
+### Why trends persist
+
+If markets were perfectly efficient, new information would be reflected in prices instantly and trends wouldn't exist. In reality, prices often trend for long periods. Some of the reasons:
+
+- **Information spreads slowly.** Not everyone learns or believes news at the same moment.
+- **Large players can't move all at once.** A fund buying a large position may spread its orders over weeks, creating steady demand.
+- **People anchor to old prices.** Investors who missed a move wait for a return to "cheap" prices that never comes, then chase.
+- **Success attracts more buyers.** Rising prices attract attention, media coverage and new money, which pushes prices higher, until it doesn't.
+- **Forced selling.** In falling markets, margin calls and liquidations force sales regardless of value, extending declines.
+
+> **Key idea:** Trends exist because people are human and markets are crowded. That's why trend-following, the subject of a whole book later in the library, has worked for many traders over long periods.
+
+### Cycles within cycles
+
+Every timeframe has its own cycle. A multi-year bull market contains months-long corrections; a month-long rally contains day-long pullbacks. A useful habit is to ask, before every trade: "Where are we in the bigger cycle, and where are we in the smaller one?" A short-term buy signal in the mark-down phase of a larger cycle is fighting a strong current.
+
+### What drives the biggest crypto cycles
+
+Crypto cycles have been influenced by a mix of factors, including Bitcoin's supply halvings, waves of new investors and media attention, the availability of cheap borrowing in the wider economy, regulatory news, and the collapse of over-leveraged firms. None of these guarantees a pattern will repeat, but they explain why crypto tends to move in larger, faster cycles than most traditional markets.
+
+> **Practice:** Open the demo chart's 1H view and scroll back as far as you can. Try to label the phases you see: where did price move sideways quietly, where did it trend, where did it stall, and where did it fall? Then ask yourself honestly: would you have recognised each phase while it was happening?
+
 ## Who Is on the Other Side of Your Trade
 
 Every time you buy, someone sells to you. Every time you sell, someone buys from you. It is worth asking: who are these people, and why would they take the other side?
@@ -275,6 +381,60 @@ You will never beat institutions at speed or information. But small traders do h
 Because there is always someone on the other side who believes the opposite, no single trade is ever certain. Professionals think of each trade as one of the next hundred, not as a single bet that must win. If your method gives you a slight advantage and you keep losses small, the results add up over many trades even though any individual trade may lose.
 
 > **Example:** Imagine a coin that lands heads 55% of the time, and you win 1 dollar on heads and lose 1 dollar on tails. On any single toss you might lose. Over 1,000 tosses you would expect to be about 100 dollars ahead. Trading with an edge works the same way, provided you never bet so much on one toss that a losing streak wipes you out.
+
+## News, Information and "Priced In"
+
+Beginners often assume that good news makes prices rise and bad news makes them fall. It isn't that simple. Understanding how markets absorb information will save you from some of the most common and costly surprises.
+
+### Markets trade on expectations
+
+Prices reflect what people *expect* about the future, not just what's happening now. When news arrives, what matters is how it compares with expectations.
+
+> **Example:** Analysts expect a company to report profits of 1.00 per share. It reports 1.05, which is good news. But many traders had privately hoped for 1.15 after a strong quarter for its competitors. The share price falls. The news was good; it just wasn't as good as the market had already assumed.
+
+### "Priced in"
+
+When people say news is **priced in**, they mean the market already expected it, so the price adjusted before the announcement. If a central bank is widely expected to raise interest rates, the rise itself may barely move markets. A surprise, either no rise or a much bigger one, is what moves them.
+
+### Buy the rumour, sell the news
+
+A familiar pattern: prices rise in anticipation of an expected positive event, then fall when it actually happens. Traders who bought early take their profits once the event arrives, and there are no new buyers left to push higher. This happens often enough around product launches, network upgrades and scheduled announcements that it's worth expecting.
+
+### Reaction matters more than the headline
+
+You don't need to predict the news. Instead, watch how the market reacts to it:
+
+- **Bad news, but price holds up:** sellers may already have sold. That's often a sign of underlying strength.
+- **Good news, but price falls:** buyers may be exhausted. That's often a sign of weakness.
+- **Big news, little movement:** the event was priced in.
+
+| News | Price reaction | Possible meaning |
+|---|---|---|
+| Positive | Strong rise, holds | Genuine surprise; trend may continue |
+| Positive | Rises, then falls back | "Sell the news"; buyers exhausted |
+| Negative | Falls, then recovers quickly | Selling already done; potential bottom |
+| Negative | Falls steadily | Genuine surprise; weakness may continue |
+
+### Rumours, social media and manipulation
+
+Not all "information" is reliable. Markets, and crypto in particular, are full of rumours, exaggerated claims and deliberate misinformation.
+
+- **Pump-and-dump schemes** spread exciting claims about a small coin, push the price up, and sell to the buyers they attracted.
+- **Fake news and fake screenshots** circulate quickly, especially on social media.
+- **Paid promotion** is often disguised as independent opinion.
+
+Treat any message urging you to buy *now* with suspicion, especially from strangers or anonymous accounts.
+
+> **Warning:** If you only hear about an opportunity after it has already risen sharply, you are probably the buyer that earlier buyers are hoping to sell to.
+
+### A healthy relationship with news
+
+- Know when major scheduled news is due (Book 10 covers the economic calendar).
+- Avoid opening new trades just before big announcements.
+- Judge the market's reaction rather than the headline.
+- Ignore tips, hype and urgency.
+
+> **Practice:** Next time a major crypto or economic headline appears, open the demo chart and note the price at the moment you see it. Check again one hour and one day later. Write down whether the move matched the headline's tone. Doing this a few times will quickly show you how often markets react unexpectedly.
 
 ## Your First Steps
 
@@ -314,5 +474,9 @@ Twenty to thirty minutes a day, done consistently, is far more effective than an
 | Liquidity | How easily an asset can be traded without moving the price |
 | Volatility | How much and how fast a price moves |
 | Edge | A reason your results beat random over many trades |
+| Exchange / broker | The venue where orders meet / the firm that gives you access |
+| Custody | Who actually holds and controls your money or coins |
+| Bull / bear market | A sustained rise / a sustained fall in prices |
+| Priced in | Already expected, so already reflected in the price |
 
 > **Practice:** Before moving on, explain in your own words, out loud or on paper, why the price of Bitcoin went up the last time it rose on your chart. You don't need the news reason. Describe it in terms of buyers, sellers and the order book. If you can do that, you're ready for Book 2.
