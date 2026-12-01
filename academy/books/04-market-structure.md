@@ -80,6 +80,58 @@ The simplest and most reliable idea in trading is to trade in the direction of t
 
 > **Practice:** Scroll back through the demo chart and find one clear uptrend and one clear downtrend. For each, mark the point where structure broke. How far did price travel after the break?
 
+## Trendlines and Channels
+
+Swing highs and lows tell you a trend exists. A trendline shows you its slope and gives you a level to watch as price moves along it. Drawn well, trendlines are simple and useful. Drawn carelessly, they're one of the easiest ways to fool yourself.
+
+### Drawing a trendline
+
+- **Uptrend line:** connect two or more **swing lows**, and extend the line to the right.
+- **Downtrend line:** connect two or more **swing highs**, and extend it.
+
+A line through two points is only a hypothesis; any two points can be joined. A third touch that respects the line is what makes it meaningful.
+
+### Rules for drawing them well
+
+1. **Use clear swing points,** not random candles.
+2. **Be consistent about wicks or bodies.** Many traders draw through wicks; some prefer bodies. Pick one approach and stick to it.
+3. **Don't force it.** If you have to cut through several candles to make the line fit, it isn't a valid line.
+4. **Respect the timeframe.** A line drawn on the 4H chart matters more than one on the 5m chart.
+5. **Steep lines break sooner.** A very steep trendline describes an unsustainable pace; expect it to be broken and replaced by a shallower one.
+
+### Channels
+
+A **channel** adds a parallel line on the other side of price:
+
+- In an uptrend, draw the trendline through the lows, then a parallel line through the highs.
+- In a downtrend, draw the line through the highs, then a parallel through the lows.
+
+Price moving between the two lines describes an orderly trend. Traders use the lower line of a rising channel as a place to look for buys, and the upper line as a place to take profit.
+
+### Trendline breaks
+
+A trendline break is a warning, not automatically a reversal. After an uptrend line breaks, price can:
+
+- **Reverse** into a downtrend,
+- **Move sideways** into a range, or
+- **Continue up at a gentler angle,** forming a new, shallower trendline.
+
+What confirms a real change is **structure**: a lower low after the break. Until then, treat a trendline break as a reason to tighten stops or reduce size, not as a reason to reverse your position.
+
+| Signal | Strength | Better confirmation |
+|---|---|---|
+| Wick briefly pokes through the line | Weak | Wait for a close beyond it |
+| Candle closes beyond the line | Moderate | Watch for a retest from the other side |
+| Line breaks and a lower low forms | Strong | Structure has changed |
+
+### Trendlines and horizontal levels together
+
+The strongest areas are often where a trendline meets a horizontal support or resistance level. Two independent reasons for a reaction at the same place is called **confluence**, and you'll meet it throughout this library.
+
+> **Example:** ETH is in a rising channel on the 1H chart, with lows at 1,610, 1,640 and 1,665 sitting neatly on the trendline. The next projected touch is near 1,690, exactly where a previous resistance level, broken yesterday, now sits. A pullback to 1,690 with a rejection candle would have two reasons to hold: the trendline and role reversal.
+
+> **Practice:** On the demo chart's 1H view, draw the most obvious trendline you can find with at least three touches. Then draw a parallel channel line. Over the next day, note whether price reacts at either line, and whether a break leads to a reversal, a range or a gentler trend.
+
 ## Ranges and Consolidation
 
 Markets spend much of their time not trending at all. Recognising a range is just as important as recognising a trend, because the right approach is completely different.
@@ -166,6 +218,61 @@ Price doesn't *have* to turn at a level. A level is simply where a decision is l
 
 > **Practice:** On the demo chart's 1H view, draw no more than four support or resistance zones that have at least two clear touches each. Then watch, over the next few hours, how price behaves each time it reaches one.
 
+## Supply and Demand Zones
+
+Supply and demand zones are a way of finding levels based on *where price left quickly*, rather than where it turned many times. They come from the same idea as support and resistance, seen from a slightly different angle.
+
+### The idea
+
+When price moves away from an area very fast, with large candles and little overlap, it suggests that buyers (or sellers) were far more eager than the other side there, and that some of their orders may not have been filled. If price returns to that area, those remaining orders may cause another reaction.
+
+- A **demand zone** is the base that price rallied sharply away from.
+- A **supply zone** is the base that price dropped sharply away from.
+
+### Identifying a zone
+
+1. Find a strong, fast move: several large candles in one direction.
+2. Look at where the move started: often a small cluster of small candles (a "base").
+3. Mark the zone from the base's lowest low to the top of its candle bodies (for demand), or from its highest high to the bottom of the bodies (for supply).
+
+### Grading zones
+
+Not all zones are equal. Score each one before trusting it:
+
+| Factor | Stronger zone | Weaker zone |
+|---|---|---|
+| Departure | Fast, large candles, little overlap | Slow, overlapping candles |
+| Time at the base | Short (a few candles) | Long (price lingered) |
+| Freshness | Not yet revisited | Tested several times already |
+| Trend | In the direction of the higher-timeframe trend | Against it |
+| Room | Clear space to the next opposing zone | Opposing zone close by |
+
+**Freshness** matters especially. Each time price returns to a zone, some of the waiting orders are used up, so the third or fourth test of a zone is usually weaker than the first.
+
+### Zones versus classic levels
+
+| Classic support/resistance | Supply/demand zone |
+|---|---|
+| Many touches make it stronger | The first return is usually the strongest |
+| Drawn at turning points | Drawn at the base of fast moves |
+| Usually a fairly thin area | Often a wider band |
+
+In practice the two overlap a great deal, and using both gives you a fuller picture.
+
+### Trading a zone
+
+A typical approach in an uptrend:
+
+1. Mark a fresh demand zone on the trading timeframe.
+2. Wait for price to return to it.
+3. Look for a confirming candle (a rejection or engulfing candle) on a lower timeframe.
+4. Enter with a stop beyond the far edge of the zone.
+5. Target the next supply zone or the previous high.
+
+> **Warning:** Zones can be drawn almost anywhere if you look hard enough. Only mark zones with a genuinely strong departure, and trade them only in the direction of the bigger trend while you're learning.
+
+> **Practice:** Find the three strongest moves on the demo chart's 15m view. Mark the demand or supply zone each one started from. For each, record whether price later returned and, if so, whether the first return produced a reaction.
+
 ## Breakouts, Fakeouts and Retests
 
 When price finally moves through an important level, it can start a big move, or it can be a trap. Learning to tell the difference, or at least to manage the risk, is a core trading skill.
@@ -216,6 +323,51 @@ Experienced traders also trade fakeouts *against* the breakout: when price pokes
 > **Warning:** Don't chase breakouts that have already run a long way from the level. By the time a breakout looks obvious, the best risk-to-reward is gone, and your stop would have to be far away.
 
 > **Practice:** Find five breakouts of obvious levels on the demo chart history. Classify each as a genuine breakout, a fakeout, or a break-and-retest. What did the volume do in each case?
+
+## Liquidity and Stop Hunts
+
+Some of the most frustrating moves in trading are the ones that briefly break a level, trigger your stop, and then reverse straight back. Understanding why these moves happen won't make them disappear, but it will help you place stops more sensibly and sometimes even trade the reversal.
+
+### Where the orders are
+
+Think about where traders place orders around an obvious level:
+
+- Below a clear support level sit the **stop-losses** of traders who bought there, plus **sell-stop orders** from traders waiting to short a breakdown.
+- Above a clear resistance level sit the stops of short sellers, plus buy-stop orders from breakout traders.
+
+These clusters of waiting orders are called **liquidity**. Large traders need liquidity: to buy a big position without pushing price up too far, they need plenty of sellers. A cluster of sell-stops below support is exactly that.
+
+### The stop run
+
+A common sequence, often called a **liquidity sweep** or **stop hunt**:
+
+1. Price approaches an obvious low that many traders are watching.
+2. It dips just below, triggering the stop-losses and breakout sell orders resting there.
+3. Large buyers absorb all that selling at attractive prices.
+4. With the sellers used up, price snaps back above the level, often quickly.
+
+On the chart, this usually appears as a long lower wick just below the level, followed by a strong close back above it. You saw the same shape described as a "fakeout" earlier in this book.
+
+### Is it deliberate?
+
+Sometimes large traders do push price into obvious stop clusters. Often, though, it's simply what happens when a lot of orders sit in one place: price is drawn toward liquidity, triggers it, and the burst of forced orders creates a spike that quickly fades. Either way, the practical lesson is the same.
+
+### Practical lessons
+
+- **Don't put your stop where everyone else does.** Exactly at the low, or a few points below a round number, is where stops cluster. A stop placed beyond the level plus a volatility buffer (Book 6) is less likely to be caught by an ordinary sweep.
+- **Size for the wider stop.** A wider stop with a smaller position keeps your risk the same (Book 7).
+- **Wait for the close.** A wick below support is not a breakdown. A *close* below it, especially followed by a lower high, is more meaningful.
+- **Sweeps can be opportunities.** A sweep of an obvious low that closes back above the level, in an uptrend, is one of the more reliable reversal setups, because trapped sellers have to buy back.
+
+| What you see | Likely story | Possible action |
+|---|---|---|
+| Wick below support, close back above | Stops taken, buyers absorbed selling | Consider longs with a stop below the wick |
+| Close below support, retest from below fails | Genuine breakdown | Avoid longs; consider shorts in a downtrend |
+| Repeated wicks at the same level, no close beyond | Strong defence of the level | Respect the level |
+
+> **Key idea:** A level isn't broken until price closes beyond it and stays there. Until then, a poke beyond an obvious level is just as likely to be a sweep as a breakout.
+
+> **Practice:** On the demo chart's history, find five examples where price wicked beyond an obvious high or low and closed back inside. For each, measure how far price moved in the opposite direction over the next ten candles. Compare that with five examples where price closed beyond the level.
 
 ## Multi-Timeframe Structure
 

@@ -95,6 +95,51 @@ The direction of the first move is essentially unpredictable, and the costs (spr
 
 > **Key idea:** You don't have to predict the news. You only have to know when it's coming and make sure it can't hurt you badly.
 
+## Stocks and Forex Fundamentals in Brief
+
+Most of this book's fundamental examples come from crypto and the wider economy. If you trade, or plan to trade, shares or currencies, a few extra fundamentals matter. Later books in the Markets track cover each in depth; this chapter gives you the essentials.
+
+### What drives a share price
+
+Over the long run, a company's share price follows what investors expect its future profits to be worth. In the short run, it reacts to news that changes those expectations.
+
+| Driver | What to watch |
+|---|---|
+| Earnings | Quarterly results: revenue, profit and, crucially, guidance about the future |
+| Valuation | Measures like the price-to-earnings (P/E) ratio, compared with competitors and history |
+| Sector news | Regulation, competitors' results, changes in demand for the industry |
+| Interest rates | Higher rates usually weigh most on companies whose profits lie far in the future |
+| Market mood | In broad sell-offs, most shares fall together regardless of their own news |
+
+### Earnings season
+
+Companies report results on scheduled dates, usually every quarter. Shares can move sharply, often gapping at the next open, on the numbers and on management's guidance. As Book 1 explained, the reaction depends on results compared with expectations, not on whether the numbers are "good". Many short-term traders avoid holding positions through a company's earnings release because the move is unpredictable and can gap past stops.
+
+### What drives currencies
+
+A currency's value reflects demand for the country's assets and the returns they offer.
+
+- **Interest rate differences:** currencies with higher, or rising, interest rates tend to attract money. Expectations of central bank decisions move currencies constantly.
+- **Economic data:** growth, employment and inflation figures shape those rate expectations.
+- **Risk mood:** in fearful markets, money often flows to perceived safe havens such as the US dollar, the Japanese yen and the Swiss franc.
+- **Trade and capital flows:** exporters, importers and investors constantly buy and sell currencies.
+- **Politics:** elections and policy shocks can move a currency sharply.
+
+### A currency pair is a comparison
+
+Because currencies trade in pairs, every move reflects *two* economies. EUR/USD can rise because the euro is strengthening, because the dollar is weakening, or both. Before trading a pair, check what is happening with each currency, for example by looking at how the dollar is moving against several other currencies at once.
+
+> **Example:** US inflation comes in higher than expected. Traders expect the US central bank to keep rates higher for longer, so the dollar strengthens against most currencies. EUR/USD falls, not because anything happened in Europe, but because the dollar side of the pair rose.
+
+### Using these fundamentals as a technical trader
+
+- Check the calendar for earnings dates and central bank meetings before trading.
+- Know the main driver of your market right now, for example "this currency is moving on interest-rate expectations".
+- Prefer trades where the chart and the fundamental backdrop point the same way.
+- Size down, or stay out, before events you can't predict.
+
+> **Practice:** Choose one major currency pair and one large company. For each, list the next three scheduled events that could move it (data releases, central bank meetings, earnings). Add them to your trading calendar.
+
 ## Crypto Fundamentals
 
 Cryptocurrencies have their own set of fundamental drivers, quite different from those of shares or currencies.
@@ -132,6 +177,65 @@ When your coins are held on an exchange, you depend on that exchange being hones
 | New regulated investment products | Often supportive (more access) |
 | Restrictive regulation | Often negative |
 | Exchange failure or hack | Sharp falls, loss of trust |
+
+## Researching a Crypto Project: A Due-Diligence Checklist
+
+Thousands of cryptocurrencies exist, and new ones appear every day. Most fail; some are outright scams. Before you trade or hold anything beyond the largest, most established coins, it's worth doing some basic research. This checklist won't make you an expert, but it will filter out many obvious dangers.
+
+### 1. What does it actually do?
+
+- Can you explain, in one or two sentences, what the project is for and who uses it?
+- Is there a working product, or only promises and a roadmap?
+- Would it still need a token if the hype disappeared?
+
+If the main selling point is that "the price will go up", that's not a use.
+
+### 2. Who is behind it?
+
+- Are the founders and developers publicly known, with a track record you can verify independently?
+- Is the code open source, and is it actively maintained?
+- Has the code been audited by a reputable security firm? Audits reduce risk but don't eliminate it.
+
+Anonymous teams aren't automatically dishonest, but they make it much easier for people to disappear with investors' money.
+
+### 3. Tokenomics
+
+- **Supply:** how many tokens exist now, and how many will eventually exist?
+- **Distribution:** what share belongs to the team, early investors and insiders?
+- **Unlocks:** when do locked insider tokens become sellable? Large unlocks can create heavy selling pressure.
+- **Inflation:** are new tokens issued continuously, diluting existing holders?
+
+| Healthy signs | Warning signs |
+|---|---|
+| Clear, published supply schedule | Supply can be changed at the team's discretion |
+| Insider tokens locked for years | Large insider holdings unlocking soon |
+| Wide distribution among holders | A handful of wallets hold most of the supply |
+
+### 4. Liquidity and markets
+
+- Is it traded on large, reputable exchanges, or only on small or obscure venues?
+- Is there enough daily volume to enter and exit without huge slippage?
+- On decentralised exchanges, is the liquidity locked, or could the creators withdraw it?
+
+Low liquidity makes a token easy to manipulate and hard to sell.
+
+### 5. Community and marketing
+
+- Is discussion focused on the product, or almost entirely on price and "going to the moon"?
+- Are influencers being paid to promote it?
+- Is there pressure to buy quickly, or exaggerated promises of returns?
+
+### 6. Red flags that should stop you
+
+- Guaranteed returns or fixed yields that seem too good to be true.
+- A token you can buy but not sell (a "honeypot").
+- Copycat names imitating well-known projects.
+- Pressure from a stranger, "mentor" or "account manager" to buy it.
+- Being asked to send funds to a personal wallet to "join" or "unlock" something.
+
+> **Warning:** Small tokens can lose almost all their value very quickly. If you choose to trade them at all, use only a small portion of your capital and assume you could lose it entirely.
+
+> **Practice:** Pick one cryptocurrency outside the top ten by market value. Work through all six sections of this checklist using only independent sources (not the project's own marketing), and write a one-paragraph verdict.
 
 ## Sentiment and the Crowd
 
@@ -232,9 +336,53 @@ If trading starts to affect your sleep, relationships, work or finances, or you 
 
 > **Key idea:** Protecting your capital, your accounts and your wellbeing comes before any trade.
 
+## Records and Tax Basics
+
+Record-keeping isn't exciting, but it protects you. Good records make your trading journal accurate, help you spot mistakes, and make dealing with taxes far simpler. Poor records can turn a profitable year into a stressful one.
+
+### What to record
+
+For every trade or transaction:
+
+- **Date and time.**
+- **What you bought or sold,** and how much.
+- **Price,** and the value in your home currency at the time.
+- **Fees** paid.
+- **Platform** used.
+- **Deposits, withdrawals and transfers** between your own accounts and wallets.
+
+Most platforms let you export your transaction history. Download it regularly, at least every few months, and keep copies. Platforms can close, change their systems or lose old data.
+
+### Why taxes matter
+
+In many countries, profits from trading, including crypto, can be taxable, and losses may be usable to reduce taxable gains. The rules differ widely from country to country:
+
+- Whether trading profits count as capital gains or income.
+- Whether exchanging one cryptocurrency for another counts as a taxable event.
+- How long you need to hold an asset for different rates to apply.
+- What records you must keep, and for how long.
+
+This chapter can't tell you what applies to you. Check your country's tax authority guidance, or ask a qualified tax adviser, especially once your trading activity becomes significant.
+
+> **Key idea:** In many places, swapping one crypto asset for another, not just cashing out to money, can be a taxable event. Don't assume you only owe tax when you withdraw.
+
+### Practical habits
+
+1. **Keep one master record,** a spreadsheet or specialised tracking tool, combining all platforms.
+2. **Record in your home currency** at the time of each transaction, since tax is usually calculated that way.
+3. **Keep proof of fees,** which may reduce taxable gains.
+4. **Separate trading funds** from personal spending money, so the records stay clean.
+5. **Set aside money for tax** when you realise profits, rather than spending it all.
+
+### Records protect you from fraud, too
+
+Clear records make it obvious when something is wrong: a withdrawal that never arrived, a balance that doesn't match your deposits, or fees you never agreed to. If you ever need to report a scam to the police or a regulator (see this book's chapter on scams), detailed records of every transfer and message are essential.
+
+> **Practice:** Export the full transaction history from every platform you use and combine it into one spreadsheet with the columns listed above. Check that your deposits minus withdrawals, plus or minus your trading results, matches your current balances.
+
 ## Your Path Forward
 
-You've reached the end of the MetaTraderX Trading Academy. Here's a summary of the path, and what to do next.
+You've reached the end of the Foundations track, the first ten books of the MetaTraderX Trading Academy. Here's a summary of the path, and what to do next.
 
 ### What you've learned
 
@@ -262,6 +410,7 @@ You've reached the end of the MetaTraderX Trading Academy. Here's a summary of t
 
 - Reread Books 7 and 8 regularly. Risk and psychology are the lessons traders forget first.
 - Keep building your pattern library and journal.
+- Go deeper with the other tracks in the library: technical analysis, strategies, risk, psychology, markets and more, in whichever order matches how you want to trade.
 - Learn from many sources, but be sceptical of anyone selling certainty.
 
 ### A final word

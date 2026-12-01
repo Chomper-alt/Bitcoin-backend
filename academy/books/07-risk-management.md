@@ -112,6 +112,50 @@ On fixed-duration trades, such as those on this platform, there's no stop-loss o
 | 4 | Size = risk ÷ distance |
 | 5 | Is the size sensible, with little or no leverage? |
 
+## Volatility-Based Position Sizing
+
+The basic sizing formula (money at risk ÷ stop distance) already adjusts for volatility indirectly: a wider stop means a smaller position. Volatility-based sizing makes that adjustment deliberate, using a measure such as ATR (Book 6) to set the stop distance itself.
+
+### Why size by volatility?
+
+Markets don't move the same amount every day. A stop that's sensible in a calm week can be hit by ordinary noise in a volatile one. If you keep the same stop distance and position size regardless of conditions, your risk quietly changes with the market's mood.
+
+Volatility-based sizing keeps each trade's risk roughly constant by:
+
+1. Setting the stop at a multiple of the current ATR, and
+2. Sizing the position so that the stop distance equals your fixed risk amount.
+
+### The method
+
+**Stop distance = ATR × multiple**, commonly 1.5 to 3.
+
+**Position size = Money at risk ÷ Stop distance**
+
+> **Example (calm market):** Account 5,000 USDT, risk 1% = 50 USDT. BTC's 1H ATR is 300, and you use a 2× ATR stop: 600 points. Size = 50 ÷ 600 = **0.0833 BTC** (about 5,000 USDT at 60,000).
+
+> **Example (volatile market):** Same account and risk, but ATR has jumped to 750. Stop = 1,500 points. Size = 50 ÷ 1,500 = **0.0333 BTC** (about 2,000 USDT). The position is less than half the size, yet the money at risk is still 50 USDT.
+
+### Combining with structure
+
+Pure ATR stops ignore chart structure, and pure structure stops ignore volatility. Many traders combine them: they place the stop beyond the relevant swing low or level, then check it against ATR.
+
+- If the structural stop is **closer than about 1 ATR**, it's likely to be hit by noise. Widen it or skip the trade.
+- If it's **much further than 3 ATR**, the position will be very small and the target may be unrealistic. Look for a better entry.
+
+### Equalising risk across markets
+
+Volatility sizing also lets you treat different markets fairly. SOL typically moves much more, in percentage terms, than BTC. Sizing both by ATR means a 1% risk on SOL and a 1% risk on BTC really are equal risks, rather than the SOL trade quietly carrying several times more.
+
+| Market state | ATR | Stop (2 × ATR) | Position for 50 USDT risk |
+|---|---|---|---|
+| Quiet | 200 | 400 | 0.125 BTC |
+| Normal | 400 | 800 | 0.0625 BTC |
+| Volatile | 800 | 1,600 | 0.03125 BTC |
+
+> **Key idea:** When the market gets wilder, your position should get smaller. Many beginners do the opposite, because big moves look like big opportunities.
+
+> **Practice:** Estimate BTC's 1H ATR on the demo chart today. Using your own risk percentage and a 2× ATR stop, calculate the position you'd take. Repeat on a quieter or busier day and compare the two sizes.
+
 ## Placing Stop-Losses
 
 A good stop sits where your trade idea is clearly invalid, and far enough away that ordinary market noise won't trigger it.
@@ -142,6 +186,49 @@ These rules can protect profits, but moving the stop too early often gets you st
 > **Key idea:** Stops only ever move in the direction of your trade, to reduce risk, never further away to "give it room".
 
 > **Practice:** Review your last ten demo trades. For each, mark where a logical stop would have been, using structure plus a small buffer. How many of your actual losses would have been smaller, and how many of your stopped-out trades would have survived?
+
+## Managing Open Trades
+
+Your plan doesn't stop at entry. How you handle a trade while it's open (moving stops, taking partial profits, or holding) has a large effect on your results. The key is to decide these rules in advance and test them, rather than improvising.
+
+### Three common approaches
+
+1. **Set and forget:** stop and target placed at entry; nothing changes until one is hit. Simple, disciplined, and easy to measure.
+2. **Break-even stop:** once price moves a set distance in your favour (often 1R), the stop moves to the entry price, so the trade can no longer lose (apart from slippage and costs).
+3. **Trailing stop:** the stop follows price as the trade progresses, for example below each new higher low, or a fixed ATR multiple behind the highest price reached.
+
+### Partial profits
+
+Many traders close part of a position at a first target and let the rest run:
+
+> **Example:** You buy with a risk of 1R. At +1.5R you close half the position and move the stop to break-even on the rest. The remaining half either hits break-even (total result: +0.75R) or runs to a larger target, say +4R (total: 0.75R + 2R = **+2.75R**).
+
+Partials smooth your results and reduce the stress of watching a winner reverse. They also reduce your biggest winners, so test whether they improve your overall expectancy rather than assuming they do.
+
+### The cost of moving stops too early
+
+Moving the stop to break-even feels safe, but done too early it often gets you stopped out by a normal pullback just before the trade works. Over many trades, that can turn winners into scratches and lower your expectancy.
+
+| Rule | Benefit | Cost |
+|---|---|---|
+| Never move the stop | Clean statistics; full winners | Some winners turn into full losses |
+| Break-even at +1R | Fewer full losses | More trades stopped at zero before they work |
+| Trail behind swing lows | Captures long trends | Gives back part of each move |
+| Partial at +1.5R | Smoother results | Smaller big winners |
+
+### Rules that are never acceptable
+
+- Moving the stop **further away** from your entry.
+- Removing the stop because the trade "should" turn around.
+- Adding to a losing position to "average down".
+
+### Managing fixed-duration trades
+
+On fixed-duration trades, such as those on this platform's trading screens, you can't move a stop, but you can still manage them with rules. For example, "close early if price moves more than 1 ATR against me", or "never close early; let the duration decide". Write the rule down and follow it every time, so your results are measurable.
+
+> **Key idea:** Choose one management method, test it on historical examples (Book 9), and use it consistently. Changing management rules from trade to trade makes your results impossible to evaluate.
+
+> **Practice:** Take your last 20 demo trades. Recalculate each one's result three ways: set and forget, break-even at +1R, and a half-position exit at +1.5R. Which method gives the best total for your trading so far?
 
 ## Risk-Reward and Win Rate
 
@@ -245,6 +332,53 @@ Decide now, before you're emotional:
 > **Warning:** Doubling your position after each loss so that one win recovers everything can look clever on paper. In practice, a normal losing streak makes the required position size impossible, and the account is destroyed.
 
 > **Practice:** Flip a coin 100 times and record the results. Find the longest run of tails. Imagine each tail was a losing trade, and calculate how much of your account you'd have lost on that run at 1%, 5% and 10% risk per trade.
+
+## Correlation and Concentrated Risk
+
+Risking 1% per trade only protects you if your trades are genuinely separate bets. When several positions tend to move together, they're really one larger bet, and a single market move can hit all of them at once.
+
+### What correlation means
+
+**Correlation** measures how closely two prices move together, on a scale from −1 to +1:
+
+- **+1:** they move in perfect lockstep.
+- **0:** no consistent relationship.
+- **−1:** they move in exactly opposite directions.
+
+Most major cryptocurrencies are strongly positively correlated with Bitcoin much of the time, especially during big market-wide moves. In forex, pairs that share a currency (such as EUR/USD and GBP/USD) often move together. Large technology stocks frequently move as a group.
+
+### How correlation multiplies risk
+
+> **Example:** You risk 1% each on long BTC, long ETH and long SOL. If they were independent, a bad day would usually hit one or two of them. But during a broad crypto sell-off all three often fall together, and all three stops are hit: a **3%** loss from what felt like three separate 1% risks.
+
+### Practical rules
+
+1. **Group related positions.** Treat BTC, ETH and other major coins as one group when they're all in the same direction.
+2. **Cap risk per group.** For example, a maximum of 2% total risk on all crypto longs combined, however many trades it's spread across.
+3. **Prefer the best setup.** If BTC and ETH both show a long setup, consider taking only the cleaner one, or splitting your normal risk between them.
+4. **Opposite positions aren't automatically hedges.** Long ETH and short BTC can both lose if ETH falls faster than BTC.
+
+| Positions | Correlation | Combined risk to think of |
+|---|---|---|
+| Long BTC + long ETH | High positive | Close to the sum of both risks |
+| Long BTC + short ETH | High positive (opposite sides) | Partly offsetting; depends on relative moves |
+| Long BTC + long gold | Usually low | Closer to independent risks |
+
+### Correlation changes
+
+Correlations aren't fixed. Assets that usually move independently can suddenly move together in a crisis, when investors sell almost everything at once. That's exactly when you most need protection, so plan for correlations to rise in bad times.
+
+### Concentration beyond correlation
+
+Risk can also be concentrated in other ways:
+
+- **Time:** many trades all held through the same news event.
+- **Platform:** all your funds held on one exchange (Book 1's chapter on custody).
+- **Strategy:** every trade based on the same signal, which will fail in the same market condition.
+
+> **Key idea:** Count your risk by what could go wrong together, not by the number of trades you have open.
+
+> **Practice:** List every open demo position you'd hold at the same time under your plan. Group them by what they really depend on (for example "crypto goes up"). Add up the risk in each group, and set a maximum for any one group in your trading plan.
 
 ## Daily Limits and Portfolio Risk
 

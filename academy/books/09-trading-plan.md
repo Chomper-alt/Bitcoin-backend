@@ -152,6 +152,111 @@ Make sure your sample includes trending periods, ranging periods, calm periods a
 
 > **Practice:** Backtest your main setup over at least 50 historical examples on the demo chart. Calculate win rate, average win and loss in R, and expectancy (Book 7). If expectancy is negative, adjust one rule at a time and retest, but keep your rules simple.
 
+## Measuring a Strategy: The Key Statistics
+
+A backtest or a forward test produces a list of trades. Turning that list into a few clear statistics tells you whether the strategy has an edge, how painful it is to trade, and how much confidence to place in the results.
+
+### The essential statistics
+
+| Statistic | How to calculate | What it tells you |
+|---|---|---|
+| Number of trades | Count them | How much evidence you have |
+| Win rate | Winning trades ÷ all trades | How often the setup works |
+| Average win (R) | Sum of winning R ÷ number of wins | Size of a typical winner |
+| Average loss (R) | Sum of losing R ÷ number of losses | Size of a typical loser (ideally close to 1R) |
+| Expectancy (R) | Win rate × avg win − loss rate × avg loss | Average result per trade |
+| Total result (R) | Sum of all trades | Overall outcome |
+| Profit factor | Gross winning R ÷ gross losing R | R won for every 1R lost; above 1 is profitable |
+| Maximum drawdown (R) | Largest fall from a peak in cumulative R | The worst stretch you'd have lived through |
+| Longest losing streak | Most consecutive losses | What your patience must survive |
+
+### Reading the numbers together
+
+No single number tells the whole story.
+
+- **High win rate, low expectancy:** probably taking profits too early or letting losses run.
+- **Low win rate, high expectancy:** a trend-following style that needs patience through long losing streaks.
+- **Profit factor near 1:** the strategy barely breaks even; costs could easily turn it negative.
+- **Good expectancy, huge drawdown:** profitable on paper, but you may not be able to stick with it in practice.
+
+Rough guides many traders use for a promising strategy are an expectancy above about +0.2R after costs and a profit factor above about 1.3. Treat these as starting points, not laws.
+
+### How many trades is enough?
+
+Small samples are dominated by luck. As a rough guide:
+
+| Trades | What you can say |
+|---|---|
+| Under 30 | Almost nothing; keep testing |
+| 30 – 50 | Early indication only |
+| 50 – 100 | Reasonable evidence, if results are consistent |
+| 100+ | Much more reliable, especially across different market conditions |
+
+A useful check is to split your trades into halves or quarters and calculate the statistics separately. If one block was spectacular and the others were flat or negative, the strategy may depend on one lucky period.
+
+### Include costs
+
+Subtract realistic spreads, fees and slippage from every trade. A strategy with many small winners can look excellent before costs and lose money after them.
+
+> **Key idea:** Expectancy says whether a strategy makes money. Drawdown and losing streaks say whether you'll be able to keep trading it. You need both to be acceptable.
+
+> **Practice:** Take your demo journal and calculate every statistic in the first table for your last 30 or more trades. Write down which number surprised you most.
+
+## A Worked Backtest, Step by Step
+
+Here's a complete small backtest, so you can see exactly how the statistics from the last chapter come together. The numbers are illustrative, but the process is the one you should follow.
+
+### The rules being tested
+
+- **Market and timeframe:** BTC/USDT, 1H chart.
+- **Setup:** uptrend on 4H (higher highs and higher lows); price pulls back to a marked 1H support zone; a bullish engulfing candle closes there.
+- **Entry:** at the close of the engulfing candle.
+- **Stop:** below the engulfing candle's low, plus 0.25 × ATR.
+- **Target:** the previous 1H swing high, if it's at least 1.5R away; otherwise, no trade.
+- **Costs:** 0.1R deducted from every trade (already included in the results below).
+
+### The recorded trades
+
+| # | Result (R) | Running total (R) | # | Result (R) | Running total (R) |
+|---|---|---|---|---|---|
+| 1 | −1 | −1 | 11 | −1 | −1.5 |
+| 2 | −1 | −2 | 12 | +1.5 | 0 |
+| 3 | +2 | 0 | 13 | +2 | +2 |
+| 4 | −1 | −1 | 14 | −1 | +1 |
+| 5 | −1 | −2 | 15 | −1 | 0 |
+| 6 | −1 | −3 | 16 | +3 | +3 |
+| 7 | +2 | −1 | 17 | −1 | +2 |
+| 8 | −1 | −2 | 18 | +2 | +4 |
+| 9 | +2.5 | +0.5 | 19 | −1 | +3 |
+| 10 | −1 | −0.5 | 20 | +1.8 | +4.8 |
+
+### Calculating the statistics
+
+- **Trades:** 20.
+- **Wins:** 8, so the **win rate** is 8 ÷ 20 = **40%**.
+- **Average win:** (2 + 2 + 2.5 + 1.5 + 2 + 3 + 2 + 1.8) ÷ 8 = 16.8 ÷ 8 = **2.1R**.
+- **Average loss:** **1R** (all 12 losses were full stops).
+- **Expectancy:** 0.40 × 2.1 − 0.60 × 1 = 0.84 − 0.60 = **+0.24R per trade**.
+- **Total:** **+4.8R**.
+- **Profit factor:** 16.8 ÷ 12 = **1.4**.
+- **Maximum drawdown:** the running total fell from 0 at the start to −3 after trade 6, a **3R** drawdown.
+- **Longest losing streak:** trades 4 to 6, **3 losses** in a row.
+
+### Interpreting the result
+
+The rules look promising: positive expectancy after costs, a profit factor of 1.4, and a manageable drawdown. But **20 trades is far too few** to be confident. Notice that the strategy was 3R down after six trades. A trader who gave up at that point would never have seen the profitable stretch that followed.
+
+The right next step is to extend the backtest to at least 50 to 100 trades, across both trending and choppy periods, without changing the rules. If expectancy stays positive, move on to forward testing on the demo account.
+
+### Common mistakes in this process
+
+- Skipping trades that "didn't look right" after seeing how they ended.
+- Changing the stop or target rule halfway through the test.
+- Forgetting costs.
+- Testing only on a period when the market was trending nicely.
+
+> **Practice:** Using your own setup, record 20 historical trades in a table like the one above, including running totals. Calculate every statistic by hand. Then continue the same test to 50 trades and see how much the numbers change.
+
 ## Forward Testing on Demo
 
 A strategy that looks good in backtesting must then be tested in real time. Forward testing on the demo account reveals what backtesting hides: hesitation, emotions, and the practical difficulty of executing in a live market.
@@ -224,6 +329,58 @@ Losing streaks are normal (Book 7). Constantly switching strategies means you ne
 - Stable or improving expectancy over 50-trade blocks.
 - Smaller and shorter drawdowns.
 - Trading feels calmer and more routine.
+
+## Adapting to Market Conditions
+
+No strategy works equally well all the time. Trend strategies struggle in choppy ranges; range strategies get run over by strong trends; most strategies behave differently when volatility doubles. Adapting doesn't mean constantly changing your rules. It means recognising the conditions your strategy needs and adjusting how much you trade.
+
+### Market regimes
+
+A simple way to classify conditions is along two dimensions:
+
+| | Low volatility | High volatility |
+|---|---|---|
+| **Trending** | Steady, orderly trends; pullback strategies shine | Fast, powerful trends; wider stops needed |
+| **Ranging** | Quiet ranges; range-edge strategies work | Wild, choppy swings; many strategies struggle |
+
+### Simple filters
+
+You can add objective filters to your plan so the strategy only trades in suitable conditions:
+
+- **Trend filter:** trade long setups only when price is above a rising 200-period moving average on the higher timeframe (or below a falling one for shorts).
+- **Structure filter:** only trade with the trend when the higher timeframe shows clear higher highs and higher lows.
+- **Volatility filter:** skip trades when ATR is far above or below its recent average, if testing shows your strategy performs poorly then.
+- **Calendar filter:** no new trades shortly before major scheduled news.
+
+Every filter must be tested. A filter that improves results in a backtest but removes most of the trades may simply be over-fitting.
+
+### Separating results by condition
+
+Record the market condition for each trade in your journal (for example "trend, normal volatility"). After enough trades, calculate your statistics separately for each condition. You may find your strategy is strongly profitable in trends and slightly negative in ranges. That's valuable: it tells you exactly when to trade it and when to sit out.
+
+### Adjusting size, not rules
+
+When conditions are unclear or unfavourable:
+
+- **Reduce position size** (for example to half your normal risk).
+- **Trade fewer setups:** only the highest-quality ones.
+- **Or stop trading that strategy** until conditions improve.
+
+Avoid rewriting your rules every time the market changes. Constant rule changes mean you never collect enough data to know what works.
+
+### When a strategy stops working
+
+Sometimes a strategy's edge fades permanently as markets change. Signs:
+
+- Results far worse than your tested expectations over 50 or more trades, while you're following the plan.
+- Drawdown much deeper than anything in your tests.
+- The conditions it relies on haven't appeared for a long time.
+
+If you see these, stop trading it with real money, return to the demo account, and re-test, rather than pushing on and hoping.
+
+> **Key idea:** A good trader doesn't have one strategy that works everywhere. They know where their strategy works, and they step aside when conditions don't suit it.
+
+> **Practice:** Go back through your last 30 demo trades and label each one with the market regime at the time. Calculate your expectancy for each regime separately. Add a rule to your plan based on what you find.
 
 ## A Complete Example Plan
 

@@ -119,6 +119,51 @@ Your stop usually goes beyond the pattern's extreme: below the low of a bullish 
 
 > **Practice:** Find five engulfing patterns on the demo chart: some at key levels and some in the middle of nowhere. Compare what happened next. You should start to see that *location* matters more than the pattern itself.
 
+## Reading Momentum in Candle Sequences
+
+Individual patterns are useful, but experienced price-action traders spend most of their attention on something simpler: the *character* of a run of candles. Whether a move is gaining or losing strength often shows up in a sequence long before any named pattern appears.
+
+### Signs of strong momentum
+
+- **Large bodies in the direction of the move,** with small wicks.
+- **Little overlap:** each candle opens near the previous close and closes well beyond it.
+- **Closes near the extremes:** green candles closing near their highs, red near their lows.
+- **Shallow, brief pullbacks:** one or two small opposite candles before the move continues.
+- **Rising volume** on the candles that move with the trend.
+
+### Signs of fading momentum
+
+- **Shrinking bodies:** each push in the trend direction is smaller than the last.
+- **Growing overlap:** candles start trading back into the previous candle's range.
+- **Wicks against the move:** upper wicks appearing in an uptrend, lower wicks in a downtrend.
+- **Closes away from the extremes:** green candles closing in the middle of their range.
+- **Deeper, longer pullbacks.**
+- **Volume drying up** on the pushes, or a sudden burst followed by nothing.
+
+### Three-push exhaustion
+
+A common sight near the end of a trend: three successive pushes in the same direction, each smaller than the last, often with momentum divergence (Book 6). It shows buyers (or sellers) still trying but getting less for their effort.
+
+### Comparing pushes and pullbacks
+
+A simple, powerful habit is to compare the size of the last impulse with the last correction.
+
+| Last push vs last pullback | What it suggests |
+|---|---|
+| Push much larger than pullback | Trend healthy; look for entries in its direction |
+| Push and pullback similar in size | Trend weakening; be selective |
+| Pullback larger than the push | Balance shifting; possible range or reversal ahead |
+
+> **Example:** BTC rises from 59,000 to 60,500 in a strong push, pulls back to 60,100, pushes again only to 60,700, then pulls back to 60,050. The second push (+600) was much smaller than the first (+1,500), and the second pullback (−650) was larger than the push before it. The uptrend's character has clearly changed, even though price hasn't yet made a lower low.
+
+### Using momentum in decisions
+
+- **Enter** in the direction of strong momentum after small pullbacks.
+- **Take profits** or tighten stops when momentum fades in your direction.
+- **Don't fight** strong momentum with reversal trades; wait for it to fade and for structure to break.
+
+> **Practice:** Pick any 50 candles on the demo chart's 15m view. For each push and pullback, write its size. Then mark where momentum clearly faded. Did structure (Book 4) break soon after?
+
 ## Continuation Chart Patterns
 
 Chart patterns are larger shapes made of many candles. Continuation patterns are pauses within a trend that usually resolve in the trend's direction.
@@ -198,6 +243,40 @@ Most attempts to call a top or bottom fail, because trends usually continue long
 
 > **Warning:** Spotting a "possible head and shoulders" before the neckline breaks and trading it early is one of the most common beginner mistakes. Wait for confirmation; many half-formed patterns simply resume the trend.
 
+## Measured Moves and Pattern Targets
+
+Many chart patterns come with traditional target methods. These "measured moves" aren't predictions, but they give you a logical place to take profit and a way to check whether a trade offers enough reward for its risk.
+
+### The basic idea
+
+Markets often move in roughly similar-sized legs. If price moved a certain distance before a pause, it often moves a similar distance after the pause. Pattern targets apply that idea to each shape.
+
+### Common target methods
+
+| Pattern | How the target is measured |
+|---|---|
+| Flag or pennant | Length of the flagpole, projected from the breakout point |
+| Rectangle (range) | Height of the range, projected from the breakout |
+| Triangle | Height at the widest part, projected from the breakout |
+| Double top / bottom | Distance from the peaks (or troughs) to the neckline, projected from the neckline |
+| Head and shoulders | Distance from the head to the neckline, projected from the neckline break |
+| Two-legged move (AB = CD) | Leg CD equal in length to leg AB |
+
+> **Example:** BTC forms a double bottom at 58,800 with a neckline at 59,900, a height of 1,100. A close above 59,900 projects a target of 59,900 + 1,100 = **61,000**. If the entry is 59,950 and the stop goes below the second bottom at 58,700, risk is 1,250 and reward to the target is 1,050, less than 1:1. Unless a tighter, logical stop is available (for example below a higher low formed after the break), the measured move suggests the trade doesn't offer enough reward.
+
+### Using targets sensibly
+
+- **Check for obstacles first.** If major resistance sits between your entry and the measured target, the resistance is the more realistic target.
+- **Use targets as zones,** not exact prices. Take profit near them, not exactly at them, where many other traders' orders cluster.
+- **Consider partial exits.** Some traders close part of the position at the first logical target and let the rest run, with a stop at break-even.
+- **Remember the hit rate.** Measured targets are reached only some of the time. Your plan should still be profitable if many trades stop short of them.
+
+### When targets are exceeded
+
+In strong trends, measured moves are often exceeded. If price reaches the target with strong momentum (large candles, no rejection), a trailing stop may capture more of the move than a fixed exit. If it arrives tired (shrinking candles, wicks against the move), take the profit.
+
+> **Practice:** Find five completed flags or double bottoms on the demo chart's history. Calculate each measured target and record whether price reached it, fell short, or went well beyond. Note whether obstacles along the way explain the result.
+
 ## Context: When Patterns Work and When They Fail
 
 The same pattern can be a high-quality setup or a coin toss depending on where and when it appears. Context is what turns shapes into decisions.
@@ -246,6 +325,59 @@ Trade only patterns scoring 4 or 5. You'll take fewer trades, but better ones.
 A failed pattern is information, too. If a bullish engulfing at support is immediately followed by a close below the support, sellers are clearly stronger than they appeared. Accept the small loss quickly. Some traders even trade *in the direction of* failed patterns, because trapped traders rushing to exit add fuel to the move.
 
 > **Key idea:** Your stop belongs where the pattern's story would be proven false. If price goes there, the story was wrong. Exit and move on without arguing with the market.
+
+## Failed Patterns and Traps
+
+A pattern that fails is not a wasted trade; it's information. Some of the strongest moves in markets come from patterns that failed, because the traders who acted on them are forced to reverse.
+
+### Why failed patterns are powerful
+
+When a well-known pattern breaks out, many traders enter in the breakout direction with stops just beyond the pattern. If price reverses sharply instead:
+
+- Their stops are triggered, adding orders in the *opposite* direction.
+- Traders who were waiting for confirmation are wrong-footed.
+- The move away from the failed pattern can be fast and large.
+
+The saying "from failed moves come fast moves" captures this.
+
+### Common failures
+
+| Expected | What happens | Result |
+|---|---|---|
+| Bull flag breaks up | Breakout fails, price falls back into and through the flag | Trapped longs sell; sharp drop |
+| Range breakout | Price closes back inside the range | Often travels to the opposite side of the range |
+| Double bottom | Neckline never breaks; price takes out the lows | Continuation of the downtrend |
+| Head and shoulders | Neckline breaks, then price reclaims it quickly | Shorts trapped; rally |
+
+### Spotting a failure early
+
+- The breakout candle is small, with a long wick back toward the pattern.
+- Volume on the breakout is weak.
+- Price quickly closes back inside the pattern.
+- The breakout is against the higher-timeframe trend.
+
+### Trading failures
+
+A conservative approach:
+
+1. Note a breakout of an obvious pattern.
+2. Wait for price to close back inside the pattern, then for a small pullback that fails to reclaim the breakout level.
+3. Enter in the opposite direction, with a stop beyond the failed breakout's extreme.
+4. Target the opposite side of the pattern, or the next major level.
+
+> **Warning:** Trading failures is trading *against* the obvious move. It works best when the failure is clear and the larger trend agrees with you. Don't anticipate failures before they happen; wait for the evidence.
+
+### Protecting yourself from failures
+
+When you trade a breakout yourself:
+
+- Wait for a candle close beyond the level, not just a wick.
+- Prefer breakouts in the direction of the higher-timeframe trend.
+- Exit quickly if price closes back inside the pattern. Don't wait for your full stop if the trade's reason has clearly disappeared, as long as your plan allows it.
+
+> **Key idea:** Your stop belongs where the pattern is clearly proven wrong. A failed pattern is the market telling you something; listen rather than argue.
+
+> **Practice:** In your pattern library from the last chapter, add a section for failed patterns. Record the next ten failures you see, how quickly price moved after the failure, and how far.
 
 ## Building a Personal Pattern Library
 

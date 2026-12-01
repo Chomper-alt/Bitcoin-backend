@@ -100,6 +100,62 @@ Giving too much weight to the last few trades. Three wins make you overconfident
 | Recency bias | Changing strategy after a few trades | Judge results over 50+ trades |
 | Sunk cost | Holding because of past losses | Ask: would I enter now? |
 
+## Impulse Control in the Moment
+
+Knowing the traps is the first step. The harder part is catching yourself in the few seconds when an impulse takes over: the urge to jump into a move, close a trade early, or take one more trade after a loss. This chapter gives you practical tools for those moments.
+
+### Recognise the signals early
+
+Impulses usually come with physical and mental signs before the action:
+
+- A sudden feeling of urgency: "I have to get in *now*."
+- Tension, a faster heartbeat, or holding your breath.
+- Staring at every tick of the price.
+- Thoughts that begin with "just this once" or "I'll make it back".
+- Opening the order screen before you've checked your plan.
+
+The earlier you notice these, the easier they are to interrupt.
+
+### Create a gap between impulse and action
+
+Most impulsive trades happen within seconds. Anything that adds a short delay gives your rational mind time to catch up:
+
+1. **The two-minute rule.** When you feel an urgent need to trade, wait two minutes before doing anything. Set a timer. Most impulses fade.
+2. **Say it out loud.** State the trade and its reason: "I'm buying BTC because…". If the reason sounds weak spoken aloud, it probably is.
+3. **Check the plan, literally.** Open your written plan and find the setup that matches. If you can't point to it, there's no trade.
+4. **Stand up.** Physically stepping away from the screen for a minute breaks the loop.
+
+### If–then plans
+
+Psychologists have found that specific "if–then" plans are much more effective than general intentions. Instead of "I'll try not to revenge trade", write:
+
+| If... | Then I will... |
+|---|---|
+| I lose two trades in a row | Close the platform for at least an hour |
+| I feel I must enter a move that's already running | Wait two minutes and check my plan |
+| I want to move my stop further away | Close the trade instead |
+| A trade reaches my target | Take the profit as planned, without debate |
+| I'm tired, upset or distracted | Trade only on the demo account, or not at all |
+
+Keep your list next to your screen and follow it mechanically.
+
+### Remove the opportunity
+
+The easiest impulse to resist is one you can't act on:
+
+- Place stops and targets as real orders when you enter, so there's nothing to fiddle with.
+- Use price alerts instead of watching the chart continuously.
+- Close the trading screen once you've reached your daily trade or loss limit.
+- Keep only a small, practice-sized amount on platforms that make impulsive trading easy.
+
+### Track your impulses
+
+Add a column to your journal: "Did I act on an impulse today?" Note what triggered it and what happened. Within a few weeks, you'll usually find that your impulses follow a pattern: a time of day, a type of market move, or a particular emotional state. Once you know the pattern, you can plan for it.
+
+> **Key idea:** You don't need to stop feeling urges. You need a short, reliable routine between the urge and the order button.
+
+> **Practice:** Write your own if–then list with at least five entries, based on mistakes you've already made on the demo account. Follow it for two weeks and mark each time it stopped you from acting on an impulse.
+
 ## Discipline and Process
 
 Discipline is not about being tough. It's about building a process that makes the right action the easy action.
@@ -144,6 +200,47 @@ Vague rules are easy to break. Make them specific.
 - Close the trading screen once you hit your daily limit.
 
 > **Key idea:** Every time you follow a rule when you didn't want to, you've strengthened the habit that will eventually make you consistent.
+
+## Patience and Doing Nothing
+
+One of the most valuable trading skills is the least exciting: waiting. Most of the time, your setup isn't there, and the right action is no action. Traders who can't sit still pay for it in poor trades and extra costs.
+
+### Why waiting is hard
+
+- **Trading feels like work only when you're clicking.** Waiting can feel like wasted time.
+- **Fear of missing out.** Every move you're not in feels like lost money.
+- **Boredom.** Quiet markets are dull, and people seek stimulation.
+- **The urge to make back losses** turns patience into impatience.
+
+### What waiting actually earns you
+
+Every trade has costs (spread, fees, slippage) and every marginal setup lowers your average quality. Taking only your best setups means fewer trades, lower costs, higher average expectancy and less stress.
+
+> **Example:** Trader A takes 60 trades a month, mixing good and marginal setups, with an expectancy of +0.05R per trade after costs: +3R for the month. Trader B takes only the 15 best setups, with an expectancy of +0.4R: +6R for the month, from a quarter of the trades and a fraction of the screen time.
+
+### Building patience
+
+1. **Define your setups precisely** (Book 9). Vague setups appear everywhere; precise ones appear only occasionally.
+2. **Set alerts at your levels** and step away. Let the market come to you.
+3. **Set a maximum number of trades per day or week.** A limit makes each trade feel more valuable.
+4. **Have something else to do.** Reading the Academy, reviewing your journal or backtesting are all productive uses of quiet time.
+5. **Track "missed" trades honestly.** Write down the moves you didn't take. You'll find many would have lost, and the ones that won will usually still be there next time.
+
+### Patience inside a trade
+
+Patience also matters once you're in a position:
+
+- Don't close a good trade at the first small move against you.
+- Don't snatch a tiny profit because you're nervous.
+- Let the trade reach your stop, your target or your time limit, as planned.
+
+### "No trade" is a position
+
+Professional traders often describe being out of the market as a position in its own right. Cash can't lose money. When the market is unclear, choppy, or about to release major news, staying out is often the best trade available.
+
+> **Key idea:** You're paid for good decisions, not for activity. A day with no trades because no setup appeared is a successful day.
+
+> **Practice:** For one week on the demo account, set a maximum of three trades per day. Each time you want a fourth, write down the trade instead of taking it. At the end of the week, check how those written-down trades would have turned out.
 
 ## The Trading Journal
 
@@ -233,6 +330,45 @@ Sleep, exercise and regular breaks are not optional extras. Fatigue impairs judg
 Never trade with money you need for bills, rent or essentials. Needing a trade to work makes it almost impossible to follow your plan. This is one of the clearest dividing lines between disciplined trading and gambling.
 
 > **Warning:** If trading is causing you financial or emotional distress, stop and step back. No trade or strategy is worth damaging your wellbeing or relationships.
+
+## Social Media, Signals and the Crowd
+
+Trading content is everywhere: social media posts, video channels, chat groups and paid signal services. Some of it is educational. Much of it is entertainment, marketing or worse. Learning to filter it protects both your results and your mental state.
+
+### How the crowd affects you
+
+- **Excitement is contagious.** When everyone in a group is celebrating a rally, buying feels obvious, often near the top.
+- **Fear is contagious too.** Panic posts during a sell-off push people to sell near the bottom.
+- **Selective sharing distorts reality.** People post their wins and hide their losses, so other traders seem far more successful than they are.
+- **Constant opinions crowd out your plan.** If you read a dozen views before every trade, you stop following your own rules.
+
+### Signals and "gurus"
+
+Paid signal groups and trading influencers promise to tell you what to trade. Before trusting any of them, ask:
+
+| Question | Warning sign |
+|---|---|
+| Do they publish a full, verifiable record of every signal, wins and losses? | Only screenshots of winners |
+| Do they explain *why*, so you can learn? | Just "buy now" alerts |
+| How do they make money? | Mainly from subscriptions, referrals or exchange sign-up bonuses |
+| Do they promise returns? | "Guaranteed", "risk-free", "10x" claims |
+| Do they push urgency or upgrades? | "Join VIP before the price goes up" |
+
+Even honest signals have a problem: you don't know their stop logic, size or reasoning, so you can't manage the trade or learn from it. Copying someone else's trades rarely builds your own skill.
+
+### Healthy information habits
+
+- **Limit your sources.** A few reliable, educational sources are better than a constant feed of opinions.
+- **No social media while trading.** Read and learn outside your trading sessions; trade from your own plan.
+- **Treat any tip as an idea to test,** not an instruction to follow.
+- **Unfollow accounts** that leave you feeling anxious, envious or rushed.
+- **Never share account access or move money** because of a message from someone you met online.
+
+> **Warning:** Messages from strangers offering to "teach you to trade", "manage your account" or introduce you to a special platform are a classic first step in investment scams. Book 10 covers how these schemes work.
+
+> **Key idea:** The crowd is loudest at the extremes. Your plan, not the conversation around you, should decide your trades.
+
+> **Practice:** For one week, write down every trading-related post or message that tempted you to change a trade or make a new one. At the end of the week, check whether acting on any of them would actually have helped.
 
 ## Handling Losses and Winning Streaks
 
