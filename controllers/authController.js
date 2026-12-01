@@ -22,7 +22,6 @@ export const register = async (req, res) => {
       email,
       password,
       referredBy,
-      role,
     } = req.body;
 
     if (!username || !firstName || !lastName || !phone || !country || !email || !password) {
@@ -61,7 +60,9 @@ export const register = async (req, res) => {
       password,
       referralCode,
       referredBy: referredBy || null,
-      role: role || "user",
+      // Never take the role from the request: anyone could sign up as an admin.
+      // Admins are promoted afterwards through the admin-only role endpoint.
+      role: "user",
     });
 
     if (newUser.referredBy) {

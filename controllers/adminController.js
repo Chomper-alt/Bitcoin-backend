@@ -24,7 +24,12 @@ export const updateUserRole = async (req, res) => {
   try {
     const { id } = req.params;
     const { role } = req.body;
-    const user = await User.findByIdAndUpdate(id, { role }, { new: true });
+    if (!["user", "admin"].includes(role)) {
+      return res.status(400).json({ message: "Invalid role" });
+    }
+    const user = await User.findByIdAndUpdate(id, { role }, { new: true, runValidators: true })
+      .select("-password -resetPasswordToken -resetPasswordExpire");
+    if (!user) return res.status(404).json({ message: "User not found" });
     res.json(user);
   } catch (err) {
     res.status(500).json({ message: "Failed to update role" });
@@ -78,29 +83,30 @@ export const updateTransactionStatus = async (req, res) => {
       return res.status(404).json({ message: "Transaction not found" });
     }
 
+    // Only pending requests can be decided; re-approving used to change the balance again.
+    if (transaction.status !== "Pending") {
+      return res.status(400).json({ message: `Transaction is already ${transaction.status}` });
+    }
+
+    // Admins can no longer credit balances, so deposit requests can only be rejected.
+    if (status === "Approved" && transaction.type === "Deposit") {
+      return res.status(400).json({ message: "Deposits can't be approved: admins can no longer credit balances." });
+    }
+
+    // Approving a withdrawal deducts it, and only if the balance still covers it.
+    if (status === "Approved" && transaction.type === "Withdraw") {
+      const wallet = await Wallet.findOneAndUpdate(
+        { user: transaction.user._id, balance: { $gte: transaction.amount } },
+        { $inc: { balance: -transaction.amount } },
+        { new: true }
+      );
+      if (!wallet) {
+        return res.status(400).json({ message: "Insufficient funds for withdrawal" });
+      }
+    }
+
     transaction.status = status;
     await transaction.save();
-
-    // ✅ If Approved → update Wallet balance
-    if (status === "Approved") {
-      let wallet = await Wallet.findOne({ user: transaction.user._id });
-
-      // Create wallet if it doesn’t exist yet
-      if (!wallet) {
-        wallet = await Wallet.create({ user: transaction.user._id, balance: 0 });
-      }
-
-      if (transaction.type === "Deposit") {
-        wallet.balance += transaction.amount;
-      } else if (transaction.type === "Withdraw") {
-        if (wallet.balance < transaction.amount) {
-          return res.status(400).json({ message: "Insufficient funds for withdrawal" });
-        }
-        wallet.balance -= transaction.amount;
-      }
-
-      await wallet.save();
-    }
 
     res.json({ message: `Transaction ${status}`, transaction });
   } catch (err) {
@@ -227,54 +233,7 @@ export const closeTicket = async (req, res) => {
 };
 
 
-// ----- WALLET MOD (Admin emergency overrides) -----
-export const walletAdd = async (req, res) => {
-  try {
-    const { userId, amount } = req.body;
-    if (!userId || !amount || amount <= 0) {
-      return res.status(400).json({ message: "Invalid user or amount" });
-    }
-
-    let wallet = await Wallet.findOne({ user: userId });
-    if (!wallet) {
-      wallet = await Wallet.create({ user: userId, balance: 0 });
-    }
-
-    wallet.balance += Number(amount);
-    await wallet.save();
-
-    res.json({ message: `Added $${amount} to wallet`, balance: wallet.balance });
-  } catch (err) {
-    console.error("❌ Wallet Add failed:", err);
-    res.status(500).json({ message: "Failed to add funds" });
-  }
-};
-
-export const walletSubtract = async (req, res) => {
-  try {
-    const { userId, amount } = req.body;
-    if (!userId || !amount || amount <= 0) {
-      return res.status(400).json({ message: "Invalid user or amount" });
-    }
-
-    let wallet = await Wallet.findOne({ user: userId });
-    if (!wallet) {
-      return res.status(404).json({ message: "Wallet not found" });
-    }
-
-    if (wallet.balance < amount) {
-      return res.status(400).json({ message: "Insufficient balance" });
-    }
-
-    wallet.balance -= Number(amount);
-    await wallet.save();
-
-    res.json({ message: `Subtracted $${amount} from wallet`, balance: wallet.balance });
-  } catch (err) {
-    console.error("❌ Wallet Subtract failed:", err);
-    res.status(500).json({ message: "Failed to subtract funds" });
-  }
-};
+// Admin wallet add/subtract controls were removed: balances only change through trades.
 
 // ----- OVERVIEW STATS -----
 

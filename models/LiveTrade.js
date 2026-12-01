@@ -14,9 +14,15 @@ const liveTradeSchema = new mongoose.Schema(
     duration: { type: Number, default: 60 }, // seconds
     status: { type: String, enum: ["open", "closed"], default: "open" },
     expiresAt: { type: Date },
+    closedAt: { type: Date },
+    // Where the server got each price (e.g. "binance"), for auditing.
+    openPriceSource: { type: String },
+    closePriceSource: { type: String },
   },
   { timestamps: true }
 );
+
+liveTradeSchema.index({ status: 1, expiresAt: 1 });
 
 const LiveTrade = mongoose.models.LiveTrade || mongoose.model("LiveTrade", liveTradeSchema);
 

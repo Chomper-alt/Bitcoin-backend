@@ -12,8 +12,6 @@ import {
   toggleSignalCode,
   deleteSignalCode,
   getAdminStats,
-  walletAdd,
-  walletSubtract,
   getAllTickets,
   replyTicket,
   closeTicket,
@@ -33,10 +31,6 @@ router.patch("/users/:id/deactivate", deactivateUser);
 // ----- TRANSACTIONS -----
 router.get("/transactions", getAllTransactions);
 router.patch("/transactions/:id", updateTransactionStatus);
-
-// ----- WALLET MOD (Admin emergency tool) -----
-router.patch("/wallet-mod/add", walletAdd);
-router.patch("/wallet-mod/subtract", walletSubtract);
 
 // ----- TICKETS -----
 router.get("/tickets", getAllTickets);
