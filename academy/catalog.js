@@ -46,9 +46,9 @@ export const BOOK_LIST = [
   B("foundations", "fundamentals-and-safety", "Fundamentals and Staying Safe", "News, macro, crypto basics and how to spot scams", "Advanced", "10-fundamentals-and-safety.md"),
 
   // 2. Technical Analysis in Depth (15)
-  B("technical-analysis", "candlestick-encyclopedia", "The Candlestick Encyclopedia", "Every important candle and combination, and when it matters", "Intermediate"),
-  B("technical-analysis", "chart-patterns", "Chart Patterns Field Guide", "Triangles, flags, wedges, heads and shoulders, measured moves", "Intermediate"),
-  B("technical-analysis", "support-resistance", "Support and Resistance Mastery", "Drawing, grading and trading the levels that matter", "Intermediate"),
+  B("technical-analysis", "candlestick-encyclopedia", "The Candlestick Encyclopedia", "Every important candle and combination, and when it matters", "Intermediate", "11-candlestick-encyclopedia.md"),
+  B("technical-analysis", "chart-patterns", "Chart Patterns Field Guide", "Triangles, flags, wedges, heads and shoulders, measured moves", "Intermediate", "12-chart-patterns.md"),
+  B("technical-analysis", "support-resistance", "Support and Resistance Mastery", "Drawing, grading and trading the levels that matter", "Intermediate", "13-support-resistance.md"),
   B("technical-analysis", "trendlines-channels", "Trendlines and Channels", "Drawing trends correctly and trading their boundaries", "Intermediate"),
   B("technical-analysis", "fibonacci", "Fibonacci Retracements and Extensions", "Pullback depth, targets and confluence", "Intermediate"),
   B("technical-analysis", "moving-average-systems", "Moving Average Systems", "SMA, EMA, ribbons, crossovers and dynamic levels", "Intermediate"),
