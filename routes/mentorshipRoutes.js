@@ -1,8 +1,10 @@
 // routes/mentorshipRoutes.js
-// Mentorship program: mentor applications, the owners' hiring queue and the mentor directory.
+// Mentorship program: mentor applications, the owners' hiring queue, the mentor directory,
+// students' enrolments and mentors' teaching panel.
 import express from "express";
 import { protect, adminOnly } from "../middleware/authMiddleware.js";
 import * as m from "../services/mentorship.js";
+import * as st from "../services/mentorshipStudents.js";
 import { MENTOR_STANDARDS } from "../services/traderStats.js";
 import { EXCHANGES } from "../services/exchangeRecords.js";
 import { canStoreSecrets } from "../utils/secretBox.js";
@@ -32,6 +34,22 @@ router.post("/record/connect", handle((req) => m.connectRecord(req.user, req.bod
 router.post("/record/recheck", handle((req) => m.recheckRecord({ actor: req.user._id, userId: req.user._id })));
 router.post("/record/disconnect", handle((req) => m.disconnectRecord(req.user)));
 
+// ---------- Students ----------
+router.get("/student", handle((req) => st.studentHome(req.user)));
+router.post("/student/enrolments", handle((req) => st.requestMentor(req.user, req.body)));
+router.post("/student/enrolments/:id/agree", handle((req) => st.agreePlan(req.user, req.params.id)));
+router.post("/student/enrolments/:id/changes", handle((req) => st.requestChanges(req.user, req.params.id, req.body)));
+router.post("/student/enrolments/:id/invoice", handle((req) => st.payInvoice(req.user, req.params.id, req.body)));
+router.post("/student/enrolments/:id/cancel", handle((req) => st.cancelRequest(req.user, req.params.id)));
+
+// ---------- Mentors' teaching panel ----------
+router.get("/teaching", handle((req) => st.teachingHome(req.user)));
+router.put("/teaching/settings", handle((req) => st.mentorSettings(req.user, req.body)));
+router.get("/teaching/enrolments/:id", handle((req) => st.teachingEnrolment(req.user, req.params.id)));
+router.post("/teaching/enrolments/:id/accept", handle((req) => st.acceptStudent(req.user, req.params.id)));
+router.post("/teaching/enrolments/:id/decline", handle((req) => st.declineStudent(req.user, req.params.id, req.body)));
+router.post("/teaching/enrolments/:id/plan", handle((req) => st.proposePlan(req.user, req.params.id, req.body)));
+
 // ---------- Owners' hiring queue ----------
 const admin = express.Router();
 admin.use(adminOnly);
@@ -43,6 +61,8 @@ admin.post("/applications/:id/recheck", handle((req) => m.recheckRecord({ actor:
 admin.post("/applications/:id/appoint", handle((req) => m.appoint(req.user, req.params.id, req.body)));
 admin.post("/applications/:id/reject", handle((req) => m.reject(req.user, req.params.id, req.body)));
 admin.post("/mentors/:userId/:action", handle((req) => m.changeMentor(req.user, req.params.userId, req.params.action, req.body)));
+admin.get("/enrolments", handle(async (req) => ({ enrolments: await st.adminEnrolments({ status: req.query.status }) })));
+admin.post("/enrolments/:id/end", handle((req) => st.adminEndEnrolment(req.user, req.params.id, req.body)));
 admin.get("/log", handle(async (req) => ({ log: await m.decisionLog({ limit: req.query.limit }) })));
 router.use("/admin", admin);
 

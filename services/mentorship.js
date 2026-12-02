@@ -11,6 +11,7 @@ import { MENTOR_MARKETS, MENTORSHIP_RULES } from "../config/mentorshipConfig.js"
 import { checkStandards, measureRecord, publicStats } from "./traderStats.js";
 import { EXCHANGES, readExchangeRecord } from "./exchangeRecords.js";
 import { open, seal } from "../utils/secretBox.js";
+import { seatsFor } from "./mentorshipStudents.js";
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const OPEN = ["submitted", "interview"];
@@ -324,9 +325,13 @@ export async function listMentors() {
     .select("firstName lastName mentorship")
     .lean();
   const apps = await MentorApplication.find({ user: { $in: mentors.map((x) => x._id) }, status: "appointed" }).lean();
+  const taken = await seatsFor(mentors.map((x) => x._id));
   return mentors.map((x) => {
     const app = apps.find((a) => sameId(a.user, x._id));
+    const places = Math.max(0, (x.mentorship.capacity || 5) - (taken[String(x._id)] || 0));
     return {
+      openPlaces: x.mentorship.accepting === false ? 0 : places,
+      accepting: x.mentorship.accepting !== false && places > 0,
       id: x._id,
       name: `${x.firstName || ""} ${(x.lastName || "").slice(0, 1)}.`.trim(),
       since: x.mentorship.since,

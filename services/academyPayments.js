@@ -13,6 +13,7 @@ import AcademyInvoice from "../models/AcademyInvoice.js";
 import AcademySubscription from "../models/AcademySubscription.js";
 import AcademyAddressCounter from "../models/AcademyAddressCounter.js";
 import { ACADEMY_PLANS, ACADEMY_TERMS, academySettings } from "../config/academyConfig.js";
+import { MENTORSHIP_PLANS, STUDENT_TERMS } from "../config/mentorshipConfig.js";
 import { deriveReceiveAddress } from "../utils/btcAddress.js";
 import { getLivePrice } from "../utils/marketPrice.js";
 
@@ -20,6 +21,20 @@ const SATS = 100_000_000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const httpError = (status, message) => Object.assign(new Error(message), { status });
+
+// Products paid with these invoices. Academy plans grant Academy access here; other products
+// register what happens when their invoice is paid (see services/mentorshipStudents.js).
+const PRODUCTS = {
+  academy: { plans: ACADEMY_PLANS, termsVersion: () => ACADEMY_TERMS.version },
+  mentorship: { plans: MENTORSHIP_PLANS, termsVersion: () => STUDENT_TERMS.version },
+};
+const paidHandlers = {};
+export const onInvoicePaid = (product, handler) => {
+  paidHandlers[product] = handler;
+};
+// Invoices made before products existed have no product field: they're Academy invoices.
+const productQuery = (product) => (product === "academy" ? { product: { $ne: "mentorship" } } : { product });
+const planLabel = (inv) => (PRODUCTS[inv.product || "academy"]?.plans[inv.plan]?.label || inv.plan);
 
 // ---------- Blockchain reads (Esplora API: mempool.space, blockstream.info) ----------
 // Each read tries the configured explorers in order and uses the first that answers.
@@ -81,7 +96,8 @@ export async function getAccess(userId) {
 const publicInvoice = (inv, settings) => ({
   id: inv._id,
   plan: inv.plan,
-  planLabel: ACADEMY_PLANS[inv.plan]?.label || inv.plan,
+  product: inv.product || "academy",
+  planLabel: planLabel(inv),
   priceUsd: inv.priceUsd,
   btcUsd: inv.btcUsd,
   amountSats: inv.amountSats,
@@ -135,17 +151,25 @@ async function reusableAddress(userId, settings, client) {
 export const canCheckout = (user, settings = academySettings()) =>
   settings.enabled && (!settings.testMode || user?.role === "admin");
 
-export async function createInvoice(user, planId, { acceptTerms, client = chainClient } = {}) {
+export async function createInvoice(user, planId, { acceptTerms, client = chainClient, product = "academy", enrolment = null } = {}) {
   const settings = academySettings();
-  if (!settings.enabled) throw httpError(503, "Academy payments are not available right now.");
-  if (!canCheckout(user, settings)) throw httpError(403, "Academy plans aren't available yet.");
+  const kind = PRODUCTS[product];
+  if (!kind) throw httpError(400, "Unknown product");
+  if (!settings.enabled) throw httpError(503, "Payments are not available right now.");
+  if (!canCheckout(user, settings)) throw httpError(403, product === "academy" ? "Academy plans aren't available yet." : "Mentorship plans aren't available yet.");
   const userId = user._id;
-  const plan = ACADEMY_PLANS[planId];
+  const plan = kind.plans[planId];
   if (!plan) throw httpError(400, "Unknown plan");
   if (acceptTerms !== true) throw httpError(400, "Please accept the terms to continue");
 
   const now = new Date();
-  const open = await AcademyInvoice.findOne({ user: userId, status: "pending", expiresAt: { $gt: now } }).sort({ createdAt: -1 });
+  const open = await AcademyInvoice.findOne({
+    user: userId,
+    status: "pending",
+    expiresAt: { $gt: now },
+    ...productQuery(product),
+    ...(enrolment ? { enrolment } : {}),
+  }).sort({ createdAt: -1 });
   if (open) {
     if (open.plan === planId) return publicInvoice(open, settings);
     if (open.payments.length) throw httpError(409, "A payment for your current invoice is already in progress");
@@ -168,6 +192,8 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
   const invoice = await AcademyInvoice.create({
     user: userId,
     plan: plan.id,
+    product,
+    ...(enrolment ? { enrolment } : {}),
     priceUsd: plan.priceUsd,
     btcUsd: quote.price,
     amountSats,
@@ -177,17 +203,19 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
     status: "pending",
     expiresAt: new Date(now.getTime() + settings.invoiceMinutes * 60 * 1000),
     watchUntil: new Date(now.getTime() + settings.latePaymentDays * DAY_MS),
-    termsVersion: ACADEMY_TERMS.version,
+    termsVersion: kind.termsVersion(),
     termsAcceptedAt: now,
   });
   return publicInvoice(invoice, settings);
 }
 
-export async function currentInvoice(userId) {
+export async function currentInvoice(userId, { product = "academy", enrolment = null } = {}) {
   const settings = academySettings();
   const inv = await AcademyInvoice.findOne({
     user: userId,
     chain: settings.chain,
+    ...productQuery(product),
+    ...(enrolment ? { enrolment } : {}),
     $or: [{ status: "pending" }, { status: "expired", watchUntil: { $gt: new Date() }, "payments.0": { $exists: true } }],
   }).sort({ createdAt: -1 });
   return inv ? publicInvoice(inv, settings) : null;
@@ -204,6 +232,11 @@ const receiptNumber = (inv, when) =>
   `MTX-${when.toISOString().slice(0, 10).replace(/-/g, "")}-${String(inv._id).slice(-6).toUpperCase()}`;
 
 async function grantAccess(invoice) {
+  if ((invoice.product || "academy") !== "academy") {
+    const handler = paidHandlers[invoice.product];
+    if (!handler) throw new Error(`No handler for paid ${invoice.product} invoices`);
+    return handler(invoice);
+  }
   const plan = ACADEMY_PLANS[invoice.plan];
   const latest = await AcademySubscription.findOne({ user: invoice.user, chain: invoice.chain }).sort({ endsAt: -1 });
   const now = new Date();
