@@ -220,7 +220,7 @@ export async function getApplication(id) {
   const a = await MentorApplication.findById(id);
   if (!a) throw fail(404, "Application not found");
   const user = await User.findById(a.user).select("username firstName lastName email country createdAt mentorship");
-  const history = await MentorshipLog.find({ target: a.user }).sort({ at: -1 }).limit(50).lean();
+  const history = await withNames(await MentorshipLog.find({ target: a.user }).sort({ at: -1 }).limit(50).lean());
   return { application: a, applicant: person(user), mentorship: user?.mentorship || null, history };
 }
 
@@ -303,8 +303,19 @@ export async function changeMentor(admin, userId, action, { reason } = {}) {
   return { ok: true };
 }
 
-export const decisionLog = ({ limit = 100 } = {}) =>
-  MentorshipLog.find({}).sort({ at: -1 }).limit(Math.min(500, Number(limit) || 100)).lean();
+export const decisionLog = async ({ limit = 100 } = {}) =>
+  withNames(await MentorshipLog.find({}).sort({ at: -1 }).limit(Math.min(500, Number(limit) || 100)).lean());
+
+// Adds actorName / targetName to log entries, for the owners' screens.
+async function withNames(entries) {
+  const ids = [...new Set(entries.flatMap((e) => [String(e.actor), String(e.target)]))];
+  const people = await User.find({ _id: { $in: ids } }).select("firstName lastName username").lean();
+  const name = (id) => {
+    const u = people.find((p) => sameId(p._id, id));
+    return u ? `${u.firstName || ""} ${u.lastName || ""}`.trim() || u.username : "Unknown user";
+  };
+  return entries.map((e) => ({ ...e, actorName: name(e.actor), targetName: name(e.target) }));
+}
 
 // ---------- Mentor directory (signed-in users) ----------
 // Ratios only: no balances, amounts or contact details.
