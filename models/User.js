@@ -69,6 +69,8 @@ const userSchema = new mongoose.Schema(
       verified: { type: Boolean, default: false },
       since: { type: Date },
       suspended: { type: Boolean, default: false },
+      accepting: { type: Boolean, default: true }, // mentor takes new students
+      capacity: { type: Number, default: 5, min: 1, max: 30 }, // students at once
     },
 
     isActive: { type: Boolean, default: true },

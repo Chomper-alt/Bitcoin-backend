@@ -17,6 +17,9 @@ const academyInvoiceSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
     plan: { type: String, required: true },
+    // What the invoice pays for: an Academy plan, or a mentorship enrolment.
+    product: { type: String, enum: ["academy", "mentorship"], default: "academy" },
+    enrolment: { type: mongoose.Schema.Types.ObjectId, ref: "MentorshipEnrolment" },
     priceUsd: { type: Number, required: true },
     btcUsd: { type: Number, required: true }, // exchange rate locked at creation
     amountSats: { type: Number, required: true },

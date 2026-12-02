@@ -7,11 +7,14 @@ const mentorshipLogSchema = new mongoose.Schema({
   actor: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   target: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
   application: { type: mongoose.Schema.Types.ObjectId, ref: "MentorApplication" },
+  enrolment: { type: mongoose.Schema.Types.ObjectId, ref: "MentorshipEnrolment" },
   action: {
     type: String,
     enum: [
       "interview", "identity-verified", "appoint", "reject", "suspend", "reinstate", "remove",
       "record-connected", "record-rechecked", "record-disconnected",
+      "student-request", "student-accepted", "student-declined", "plan-proposed", "plan-changes",
+      "plan-agreed", "enrolment-paid", "enrolment-cancelled", "enrolment-ended",
     ],
     required: true,
   },
