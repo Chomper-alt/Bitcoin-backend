@@ -21,9 +21,11 @@ export const ACADEMY_PLANS = {
 
 // Shown at checkout and recorded with each invoice when accepted.
 export const ACADEMY_TERMS = {
-  version: "2026-12-01",
+  version: "2026-12-02",
   points: [
-    "The fee buys access to every book in the Trading Academy library, including books published later, online and as PDFs, for the plan period.",
+    "The fee buys access to the Trading Academy library, including books published later, read online on this site, for the plan period.",
+    "Books open five at a time, in order. When you've finished the open books, the next five open 24 hours later.",
+    "Member books are not available as downloads, and each chapter is marked with your account ID. Sharing them is not permitted.",
     "Access starts automatically once the Bitcoin payment has the required confirmations on the blockchain.",
     "Fees are non-refundable once access has started.",
     "Send the exact amount shown to the address shown, before the invoice expires. Payments sent elsewhere or to an old invoice may be lost.",
@@ -32,6 +34,7 @@ export const ACADEMY_TERMS = {
 };
 
 // Free books (whole books, including PDFs) are set in academy/catalog.js: FREE_BOOK_IDS.
+// Unlocking five books at a time is in services/academyReading.js.
 
 // Block explorers with the same (Esplora) API, tried in order: if one is down or blocked,
 // the next is used.
