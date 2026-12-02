@@ -54,12 +54,27 @@ export const chainClient = {
 // ---------- Access ----------
 // Only access paid on the site's current network counts, so access bought with test coins
 // stops counting once the real wallet's key is set.
+//
+// A member may hold several unexpired plans (renewals stack their time after the current
+// one). Access lasts until the last of them ends, and the member gets the best of them
+// straight away, so buying a higher plan upgrades immediately.
 export async function getAccess(userId) {
   const { chain } = academySettings();
-  const sub = await AcademySubscription.findOne({ user: userId, chain, endsAt: { $gt: new Date() } }).sort({ endsAt: -1 });
-  return sub
-    ? { active: true, plan: sub.plan, endsAt: sub.endsAt }
-    : { active: false, plan: null, endsAt: null };
+  const subs = await AcademySubscription.find({ user: userId, chain, endsAt: { $gt: new Date() } }).lean();
+  if (!subs.length) return { active: false, plan: null, endsAt: null, tracks: 0, pdf: "none" };
+  const best = subs
+    .map((s) => ACADEMY_PLANS[s.plan])
+    .filter(Boolean)
+    .sort((a, b) => b.rank - a.rank)[0];
+  if (!best) return { active: false, plan: null, endsAt: null, tracks: 0, pdf: "none" };
+  return {
+    active: true,
+    plan: best.id,
+    planLabel: best.label,
+    endsAt: new Date(Math.max(...subs.map((s) => new Date(s.endsAt).getTime()))),
+    tracks: best.tracks, // null = every track
+    pdf: best.pdf,
+  };
 }
 
 // ---------- Invoices ----------

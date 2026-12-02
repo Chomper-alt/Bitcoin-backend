@@ -8,8 +8,11 @@
 // A chapter counts as finished only when the reader reaches its end, and no sooner than
 // a quarter of its reading time after it was first opened, so clicking straight through
 // a book doesn't count. Progress is stored on the server, so it's the same on every device.
+//
+// A plan may cover only the first few tracks (`maxTracks`). Books in later tracks are left
+// out of the sequence entirely, and are reported as outside the plan.
 import AcademyRead from "../models/AcademyRead.js";
-import { BOOKS } from "../academy/catalog.js";
+import { BOOKS, TRACKS } from "../academy/catalog.js";
 
 export const UNLOCK_BATCH = 5;
 export const UNLOCK_DELAY_MS = 24 * 60 * 60 * 1000;
@@ -18,14 +21,20 @@ const MIN_READ_SHARE = 0.25;
 /** Shortest time between opening a chapter and having it count as read. */
 export const minReadMs = (chapter) => Math.max(60_000, Math.round(chapter.minutes * 60_000 * MIN_READ_SHARE));
 
-const publishedBooks = () => BOOKS.filter((b) => b.published); // BOOKS is in book order
+const trackIndex = (book) => TRACKS.findIndex((t) => t.id === book.track);
+
+/** Is this book in one of the first `maxTracks` tracks? (null or undefined = every track) */
+export const inPlanTracks = (book, maxTracks) => maxTracks == null || trackIndex(book) < maxTracks;
+
+const publishedBooks = (maxTracks) => BOOKS.filter((b) => b.published && inPlanTracks(b, maxTracks)); // in book order
 const batchStart = (open) => Math.floor((Math.max(open, 1) - 1) / UNLOCK_BATCH) * UNLOCK_BATCH;
 
 /**
  * Which books this member has open, their progress, and when the next batch opens.
- * `allOpen` (admins) opens everything, for reviewing content.
+ * `maxTracks` limits the sequence to the plan's tracks; `allOpen` (admins) opens every
+ * book in them, for reviewing content.
  */
-export async function readingState(userId, { allOpen = false, now = new Date() } = {}) {
+export async function readingState(userId, { allOpen = false, maxTracks = null, now = new Date() } = {}) {
   const rows = await AcademyRead.find({ user: userId, readAt: { $ne: null } }).lean();
   const readByBook = new Map();
   for (const r of rows) {
@@ -33,10 +42,10 @@ export async function readingState(userId, { allOpen = false, now = new Date() }
     readByBook.get(r.book).set(r.chapter, new Date(r.readAt));
   }
 
-  const published = publishedBooks();
+  const published = publishedBooks(maxTracks);
   const progress = {}; // bookId -> chapter indexes read
   const finishedAt = {}; // bookId -> when its last chapter was finished
-  for (const book of published) {
+  for (const book of BOOKS.filter((b) => b.published)) {
     const read = readByBook.get(book.id);
     if (!read) continue;
     const chapters = book.chapters.filter((c) => read.has(c.slug));
@@ -69,6 +78,7 @@ export async function readingState(userId, { allOpen = false, now = new Date() }
     },
     nextUnlockAt,
     allOpen: open >= published.length,
+    maxTracks,
     batchSize: UNLOCK_BATCH,
     delayHours: UNLOCK_DELAY_MS / 3_600_000,
   };

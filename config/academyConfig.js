@@ -13,19 +13,37 @@
 // access paid with test coins only counts while the site is on that same test network.
 import { parseExtendedKey } from "../utils/btcAddress.js";
 
+// Each plan sets how many tracks it covers (in track order; null = every track) and which
+// PDFs it may download: "none", "watermark" (account ID across each page and in the footer)
+// or "footer" (account ID in the footer only). PDFs are only for books the member has
+// unlocked. A higher `rank` wins when a member holds more than one unexpired plan.
 export const ACADEMY_PLANS = {
-  monthly: { id: "monthly", label: "1 month", priceUsd: 100, days: 30 },
-  halfyear: { id: "halfyear", label: "6 months", priceUsd: 500, days: 182 },
-  yearly: { id: "yearly", label: "1 year", priceUsd: 1000, days: 365 },
+  monthly: {
+    id: "monthly", label: "1 month", priceUsd: 100, days: 30, rank: 1, tracks: 3, pdf: "none",
+    features: ["Tracks 1–3", "Books open five at a time", "Read online"],
+  },
+  halfyear: {
+    id: "halfyear", label: "6 months", priceUsd: 500, days: 182, rank: 2, tracks: 5, pdf: "none",
+    features: ["Tracks 1–5", "Books open five at a time", "Read online"],
+  },
+  yearly: {
+    id: "yearly", label: "1 year", priceUsd: 1000, days: 365, rank: 3, tracks: null, pdf: "watermark",
+    features: ["Every track", "Books open five at a time", "PDFs of unlocked books, watermarked"],
+  },
+  fiveyear: {
+    id: "fiveyear", label: "5 years", priceUsd: 3500, days: 1826, rank: 4, tracks: null, pdf: "footer",
+    features: ["Every track", "Books open five at a time", "PDFs of unlocked books, account ID in the footer only"],
+  },
 };
 
 // Shown at checkout and recorded with each invoice when accepted.
 export const ACADEMY_TERMS = {
-  version: "2026-12-02",
+  version: "2026-12-02.2",
   points: [
-    "The fee buys access to the Trading Academy library, including books published later, read online on this site, for the plan period.",
+    "Each plan covers the tracks shown with it, including books published later in those tracks, for the plan period: 1 month covers Tracks 1–3, 6 months Tracks 1–5, and 1 year and 5 years every track.",
     "Books open five at a time, in order. When you've finished the open books, the next five open 24 hours later.",
-    "Member books are not available as downloads, and each chapter is marked with your account ID. Sharing them is not permitted.",
+    "Books are read online on this site. The 1-year and 5-year plans can also download PDFs of books they have unlocked. Chapters and PDFs are marked with your account ID, and sharing them is not permitted.",
+    "Buying a higher plan upgrades your access straight away; its time is added after your current plan ends.",
     "Access starts automatically once the Bitcoin payment has the required confirmations on the blockchain.",
     "Fees are non-refundable once access has started.",
     "Send the exact amount shown to the address shown, before the invoice expires. Payments sent elsewhere or to an old invoice may be lost.",
