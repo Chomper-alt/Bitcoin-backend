@@ -29,12 +29,17 @@ const mentorApplicationSchema = new mongoose.Schema(
     },
     // Real-money record from a connected exchange (read-only). Empty until connected.
     record: {
-      source: { type: String }, // e.g. "binance"
+      source: { type: String }, // "binance" | "bybit"
       connectedAt: { type: Date },
+      disconnectedAt: { type: Date },
       checkedAt: { type: Date },
+      keyHint: { type: String }, // last 4 characters of the API key, to recognise it
       stats: { type: mongoose.Schema.Types.Mixed },
       checks: [checkSchema],
       passed: { type: Boolean, default: false },
+      // The read-only key and secret, encrypted (utils/secretBox.js). Never returned by queries
+      // unless explicitly selected; empty when the server has no encryption key set.
+      secret: { type: String, select: false },
     },
     // Owners check identity themselves (e.g. on the interview call). No documents are stored.
     identity: {

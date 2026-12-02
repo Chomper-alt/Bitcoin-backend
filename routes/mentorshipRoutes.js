@@ -4,6 +4,8 @@ import express from "express";
 import { protect, adminOnly } from "../middleware/authMiddleware.js";
 import * as m from "../services/mentorship.js";
 import { MENTOR_STANDARDS } from "../services/traderStats.js";
+import { EXCHANGES } from "../services/exchangeRecords.js";
+import { canStoreSecrets } from "../utils/secretBox.js";
 
 const router = express.Router();
 router.use(protect);
@@ -24,6 +26,12 @@ router.post("/applications", handle((req) => m.submitApplication(req.user, req.b
 router.post("/applications/withdraw", handle((req) => m.withdrawApplication(req.user)));
 router.get("/mentors", handle(async () => ({ mentors: await m.listMentors() })));
 
+// Real-money record: a read-only Binance or Bybit API key.
+router.get("/record/exchanges", handle(async () => ({ exchanges: Object.values(EXCHANGES), storesKeys: canStoreSecrets() })));
+router.post("/record/connect", handle((req) => m.connectRecord(req.user, req.body)));
+router.post("/record/recheck", handle((req) => m.recheckRecord({ actor: req.user._id, userId: req.user._id })));
+router.post("/record/disconnect", handle((req) => m.disconnectRecord(req.user)));
+
 // ---------- Owners' hiring queue ----------
 const admin = express.Router();
 admin.use(adminOnly);
@@ -31,6 +39,7 @@ admin.get("/applications", handle(async (req) => ({ applications: await m.listAp
 admin.get("/applications/:id", handle((req) => m.getApplication(req.params.id)));
 admin.post("/applications/:id/interview", handle((req) => m.markInterview(req.user, req.params.id, req.body)));
 admin.post("/applications/:id/identity", handle((req) => m.verifyIdentity(req.user, req.params.id, req.body)));
+admin.post("/applications/:id/recheck", handle((req) => m.recheckRecord({ actor: req.user._id, applicationId: req.params.id, isAdmin: true })));
 admin.post("/applications/:id/appoint", handle((req) => m.appoint(req.user, req.params.id, req.body)));
 admin.post("/applications/:id/reject", handle((req) => m.reject(req.user, req.params.id, req.body)));
 admin.post("/mentors/:userId/:action", handle((req) => m.changeMentor(req.user, req.params.userId, req.params.action, req.body)));

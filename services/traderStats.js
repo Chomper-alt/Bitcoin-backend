@@ -2,26 +2,33 @@
 // Measures a trading record against the mentor standards. Pure functions: the record comes
 // in as plain closed trades, from a connected exchange (real money) or from this platform.
 //
-// A trade: { closedAt: Date|string, pnl: number, risk: number }
-//   pnl   profit or loss in the account currency (after fees where the source gives them)
-//   risk  the amount put at risk on the trade (stake / margin), > 0
-// startEquity: account value at the start of the record, used for drawdown and risk-per-trade.
+// trades:      [{ closedAt, pnl, size }]
+//   pnl    profit or loss of the closed position, in the account currency (after fees where known)
+//   size   the position's size (entry value), used for position size as a share of the account
+// adjustments: [{ at, amount, kind }] other changes to the balance that aren't trades:
+//   kind "transfer" (deposits/withdrawals: they move the balance but aren't gains or losses)
+//   kind "other"    (funding, fees not tied to a trade, ...: they count as gains or losses)
+// startEquity: account balance at the start of the record.
+// from / to:   the period measured (defaults: first and last trade).
 
 export const MENTOR_STANDARDS = {
-  minDays: 90, // evaluation period: 3 months
+  months: 3, // evaluation period: active in each of 3 months
+  minMonthlyTrades: 20, // ...with at least this many trades in each
   minTrades: 200,
   minWinRate: 0.55,
   minProfitFactor: 1.5,
   maxDrawdown: 0.1, // 10% peak-to-trough
-  maxRiskVariation: 0.5, // risk per trade: standard deviation / average, as a share of equity
+  maxSizeVariation: 0.5, // position size as a share of the account: standard deviation / average
 };
 
 const DAY = 86400000;
+const MONTH = 30 * DAY;
 const round = (n, places = 4) => (Number.isFinite(n) ? Math.round(n * 10 ** places) / 10 ** places : n);
+const time = (v) => new Date(v).getTime();
 
-export function measureRecord(trades, { startEquity } = {}) {
+export function measureRecord(trades, { startEquity, from, to, adjustments = [], months = MENTOR_STANDARDS.months } = {}) {
   const list = (trades || [])
-    .map((t) => ({ at: new Date(t.closedAt).getTime(), pnl: Number(t.pnl), risk: Number(t.risk) }))
+    .map((t) => ({ at: time(t.closedAt), pnl: Number(t.pnl), size: Math.abs(Number(t.size)) }))
     .filter((t) => Number.isFinite(t.at) && Number.isFinite(t.pnl))
     .sort((a, b) => a.at - b.at);
 
@@ -31,49 +38,77 @@ export function measureRecord(trades, { startEquity } = {}) {
   const grossProfit = wins.reduce((s, t) => s + t.pnl, 0);
   const grossLoss = -losses.reduce((s, t) => s + t.pnl, 0);
 
-  // Equity curve for drawdown and risk as a share of the account at the time of each trade.
+  const start = from != null ? time(from) : list[0]?.at;
+  const end = to != null ? time(to) : list[list.length - 1]?.at;
+  const monthlyTrades = Array.from({ length: months }, (_, i) =>
+    start == null ? 0 : list.filter((t) => t.at >= start + i * MONTH && t.at < start + (i + 1) * MONTH).length
+  );
+
+  // Equity curve: trades and "other" changes move equity; transfers move equity and the peak
+  // together, so a withdrawal isn't a drawdown and a deposit isn't a gain.
   let maxDrawdown = null;
-  let riskShares = [];
+  const sizeShares = [];
   if (Number(startEquity) > 0) {
+    const events = [
+      ...list.map((t) => ({ at: t.at, trade: t })),
+      ...(adjustments || [])
+        .map((a) => ({ at: time(a.at), amount: Number(a.amount), transfer: a.kind === "transfer" }))
+        .filter((a) => Number.isFinite(a.at) && Number.isFinite(a.amount)),
+    ].sort((a, b) => a.at - b.at);
     let equity = Number(startEquity);
     let peak = equity;
     maxDrawdown = 0;
-    for (const t of list) {
-      if (t.risk > 0 && equity > 0) riskShares.push(t.risk / equity);
-      equity += t.pnl;
+    for (const e of events) {
+      if (e.trade) {
+        if (e.trade.size > 0 && equity > 0) sizeShares.push(e.trade.size / equity);
+        equity += e.trade.pnl;
+      } else if (e.transfer) {
+        equity += e.amount;
+        peak += e.amount;
+      } else {
+        equity += e.amount;
+      }
       peak = Math.max(peak, equity);
-      maxDrawdown = Math.max(maxDrawdown, peak > 0 ? (peak - equity) / peak : 1);
+      if (peak > 0) maxDrawdown = Math.max(maxDrawdown, (peak - equity) / peak);
     }
   }
-  let riskPerTrade = null;
-  let riskVariation = null;
-  if (riskShares.length) {
-    const mean = riskShares.reduce((s, x) => s + x, 0) / riskShares.length;
-    const sd = Math.sqrt(riskShares.reduce((s, x) => s + (x - mean) ** 2, 0) / riskShares.length);
-    riskPerTrade = mean;
-    riskVariation = mean > 0 ? sd / mean : null;
+  let positionSize = null;
+  let sizeVariation = null;
+  if (sizeShares.length) {
+    const mean = sizeShares.reduce((s, x) => s + x, 0) / sizeShares.length;
+    const sd = Math.sqrt(sizeShares.reduce((s, x) => s + (x - mean) ** 2, 0) / sizeShares.length);
+    positionSize = mean;
+    sizeVariation = mean > 0 ? sd / mean : null;
   }
 
   return {
     trades: list.length,
-    days: list.length ? Math.floor((list[list.length - 1].at - list[0].at) / DAY) : 0,
-    from: list.length ? new Date(list[0].at) : null,
-    to: list.length ? new Date(list[list.length - 1].at) : null,
+    from: start != null ? new Date(start) : null,
+    to: end != null ? new Date(end) : null,
+    days: start != null && end != null ? Math.floor((end - start) / DAY) : 0,
+    monthlyTrades,
     winRate: decided ? round(wins.length / decided) : null,
-    // No losing trades: the factor is unbounded, shown as null with grossLoss 0.
+    // No losing trades: the factor is unbounded, so it's null with noLosses set.
     profitFactor: grossLoss > 0 ? round(grossProfit / grossLoss, 2) : null,
     noLosses: decided > 0 && grossLoss === 0,
     maxDrawdown: maxDrawdown == null ? null : round(maxDrawdown),
-    riskPerTrade: riskPerTrade == null ? null : round(riskPerTrade),
-    riskVariation: riskVariation == null ? null : round(riskVariation, 2),
+    positionSize: positionSize == null ? null : round(positionSize),
+    sizeVariation: sizeVariation == null ? null : round(sizeVariation, 2),
   };
 }
 
 /** Each standard as { id, label, required, actual, passed }, plus passed overall. */
 export function checkStandards(stats, standards = MENTOR_STANDARDS) {
   const pct = (x) => (x == null ? "not measurable" : `${round(x * 100, 1)}%`);
+  const monthly = stats.monthlyTrades || [];
   const checks = [
-    { id: "period", label: "Evaluation period", required: `${standards.minDays} days`, actual: `${stats.days} days`, passed: stats.days >= standards.minDays },
+    {
+      id: "period",
+      label: "Evaluation period",
+      required: `${standards.minMonthlyTrades}+ trades in each of ${standards.months} months`,
+      actual: monthly.length ? `${monthly.join(", ")} trades by month` : "no trades",
+      passed: monthly.length >= standards.months && monthly.every((x) => x >= standards.minMonthlyTrades),
+    },
     { id: "trades", label: "Trades", required: `${standards.minTrades}+`, actual: String(stats.trades), passed: stats.trades >= standards.minTrades },
     { id: "winRate", label: "Win rate", required: pct(standards.minWinRate), actual: pct(stats.winRate), passed: stats.winRate != null && stats.winRate >= standards.minWinRate },
     {
@@ -86,10 +121,10 @@ export function checkStandards(stats, standards = MENTOR_STANDARDS) {
     { id: "drawdown", label: "Maximum drawdown", required: `${pct(standards.maxDrawdown)} or less`, actual: pct(stats.maxDrawdown), passed: stats.maxDrawdown != null && stats.maxDrawdown <= standards.maxDrawdown },
     {
       id: "risk",
-      label: "Consistent risk per trade",
-      required: `variation ${standards.maxRiskVariation} or less`,
-      actual: stats.riskVariation == null ? "not measurable" : `${stats.riskVariation} (average ${pct(stats.riskPerTrade)} of the account)`,
-      passed: stats.riskVariation != null && stats.riskVariation <= standards.maxRiskVariation,
+      label: "Consistent risk per trade (position size)",
+      required: `variation ${standards.maxSizeVariation} or less`,
+      actual: stats.sizeVariation == null ? "not measurable" : `${stats.sizeVariation} (average position ${pct(stats.positionSize)} of the account)`,
+      passed: stats.sizeVariation != null && stats.sizeVariation <= standards.maxSizeVariation,
     },
   ];
   return { checks, passed: checks.every((c) => c.passed) };
@@ -99,9 +134,9 @@ export function checkStandards(stats, standards = MENTOR_STANDARDS) {
 export const publicStats = (stats) =>
   stats && {
     trades: stats.trades,
-    days: stats.days,
+    months: (stats.monthlyTrades || []).length,
     winRate: stats.winRate,
     profitFactor: stats.profitFactor,
     maxDrawdown: stats.maxDrawdown,
-    riskPerTrade: stats.riskPerTrade,
+    positionSize: stats.positionSize,
   };

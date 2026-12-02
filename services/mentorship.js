@@ -8,7 +8,9 @@ import MentorApplication from "../models/MentorApplication.js";
 import MentorshipLog from "../models/MentorshipLog.js";
 import User from "../models/User.js";
 import { MENTOR_MARKETS, MENTORSHIP_RULES } from "../config/mentorshipConfig.js";
-import { publicStats } from "./traderStats.js";
+import { checkStandards, measureRecord, publicStats } from "./traderStats.js";
+import { EXCHANGES, readExchangeRecord } from "./exchangeRecords.js";
+import { open, seal } from "../utils/secretBox.js";
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const OPEN = ["submitted", "interview"];
@@ -22,18 +24,23 @@ const log = (actor, target, action, { application, reason, override = false } = 
   MentorshipLog.create({ actor, target, action, application, reason, override, at: new Date() });
 
 // ---------- Applicant ----------
+const recordView = (r) => ({
+  connected: Boolean(r?.connectedAt && !r?.disconnectedAt),
+  source: r?.source || null,
+  keyHint: r?.keyHint || null,
+  checkedAt: r?.checkedAt || null,
+  stats: r?.stats || null,
+  checks: r?.checks || [],
+  passed: Boolean(r?.passed),
+});
+
 // What the applicant sees of their own application (not the owners' notes).
 const applicantView = (a) => ({
   id: a._id,
   status: a.status,
   submittedAt: a.createdAt,
   form: a.form,
-  record: {
-    connected: Boolean(a.record?.connectedAt),
-    source: a.record?.source || null,
-    checks: a.record?.checks || [],
-    passed: Boolean(a.record?.passed),
-  },
+  record: recordView(a.record),
   identityVerified: Boolean(a.identity?.verified),
   decision: a.status === "rejected" ? { reason: a.decision?.reason || "", at: a.decision?.at } : null,
 });
@@ -83,6 +90,99 @@ export async function withdrawApplication(user) {
   app.status = "withdrawn";
   await app.save();
   return applicantView(app);
+}
+
+// ---------- Real-money record (read-only exchange connection) ----------
+const RECHECK_GAP_MS = 10 * 60000;
+
+// The application a record belongs to: one in review, or the appointed one for mentors.
+const recordApplication = (userId, withSecret = false) => {
+  const q = MentorApplication.findOne({ user: userId, status: { $in: [...OPEN, "appointed"] } }).sort({ createdAt: -1 });
+  return withSecret ? q.select("+record.secret") : q;
+};
+
+// Measure, store and, for appointed mentors, update the "verified" label to match.
+async function applyRecord(app, source, read, { actor, keyHint, secret, action }) {
+  const stats = measureRecord(read.trades, { startEquity: read.startEquity, adjustments: read.adjustments, from: read.from, to: read.to });
+  const { checks, passed } = checkStandards(stats);
+  const now = new Date();
+  const wasPassed = Boolean(app.record?.passed);
+  app.record = {
+    source,
+    connectedAt: action === "record-connected" ? now : app.record?.connectedAt || now,
+    disconnectedAt: undefined,
+    checkedAt: now,
+    keyHint: keyHint ?? app.record?.keyHint,
+    stats,
+    checks,
+    passed,
+    secret: secret === undefined ? app.record?.secret : secret,
+  };
+  await app.save();
+
+  let note = `${EXCHANGES[source].label}: ${passed ? "passed" : "did not pass"} (${checks.filter((c) => c.passed).length}/${checks.length} standards)`;
+  if (app.status === "appointed") {
+    const mentor = await User.findById(app.user);
+    if (mentor?.mentorship?.role === "mentor" && Boolean(mentor.mentorship.verified) !== passed) {
+      await User.updateOne({ _id: app.user }, { $set: { "mentorship.verified": passed } });
+      note += passed ? "; label changed to verified" : "; label changed to not verified, for owner review";
+    }
+  } else if (wasPassed && !passed) {
+    note += "; previously passed";
+  }
+  await log(actor, app.user, action, { application: app._id, reason: note, override: false });
+  return app;
+}
+
+export async function connectRecord(user, body = {}, { fetchImpl, now } = {}) {
+  const app = await recordApplication(user._id);
+  if (!app) throw fail(404, "Apply first, then connect your exchange account");
+  if (app.record?.checkedAt && Date.now() - new Date(app.record.checkedAt).getTime() < RECHECK_GAP_MS) {
+    throw fail(429, "Your record was checked a few minutes ago. Please wait 10 minutes before checking again.");
+  }
+  const source = String(body.exchange || "");
+  const read = await readExchangeRecord(source, { apiKey: body.apiKey, apiSecret: body.apiSecret }, { fetchImpl, now });
+  const key = String(body.apiKey).trim();
+  const secret = seal({ apiKey: key, apiSecret: String(body.apiSecret).trim() });
+  await applyRecord(app, source, read, { actor: user._id, keyHint: key.slice(-4), secret, action: "record-connected" });
+  return { record: recordView(app.record), stored: Boolean(secret) };
+}
+
+// Re-read a stored connection. By the applicant (rate-limited) or by an admin.
+export async function recheckRecord({ actor, userId, applicationId, isAdmin = false }, { fetchImpl, now } = {}) {
+  let app;
+  if (applicationId) {
+    checkId(applicationId);
+    app = await MentorApplication.findById(applicationId).select("+record.secret");
+  } else {
+    app = await recordApplication(userId, true);
+  }
+  if (!app) throw fail(404, "Application not found");
+  if (!app.record?.connectedAt || app.record?.disconnectedAt) throw fail(409, "No exchange account is connected");
+  const keys = open(app.record.secret);
+  if (!keys) throw fail(409, "The connection isn't stored on the server. Connect the exchange account again to re-check.");
+  if (!isAdmin && Date.now() - new Date(app.record.checkedAt).getTime() < RECHECK_GAP_MS) {
+    throw fail(429, "Your record was checked a few minutes ago. Please wait 10 minutes before checking again.");
+  }
+  const read = await readExchangeRecord(app.record.source, keys, { fetchImpl, now });
+  await applyRecord(app, app.record.source, read, { actor, action: "record-rechecked" });
+  return { record: recordView(app.record) };
+}
+
+// Remove the stored key. The last measured stats stay for the owners, but the record no longer
+// counts as passed, so an appointed mentor's label changes to "Record not verified".
+export async function disconnectRecord(user) {
+  const app = await recordApplication(user._id, true);
+  if (!app?.record?.connectedAt || app.record.disconnectedAt) throw fail(404, "No exchange account is connected");
+  app.record.secret = undefined;
+  app.record.disconnectedAt = new Date();
+  app.record.passed = false;
+  await app.save();
+  if (app.status === "appointed" && user.mentorship?.verified) {
+    await User.updateOne({ _id: user._id }, { $set: { "mentorship.verified": false } });
+  }
+  await log(user._id, user._id, "record-disconnected", { application: app._id, reason: "Disconnected by the applicant" });
+  return { record: recordView(app.record) };
 }
 
 // ---------- Owners' review queue (admin only) ----------

@@ -9,7 +9,10 @@ const mentorshipLogSchema = new mongoose.Schema({
   application: { type: mongoose.Schema.Types.ObjectId, ref: "MentorApplication" },
   action: {
     type: String,
-    enum: ["interview", "identity-verified", "appoint", "reject", "suspend", "reinstate", "remove"],
+    enum: [
+      "interview", "identity-verified", "appoint", "reject", "suspend", "reinstate", "remove",
+      "record-connected", "record-rechecked", "record-disconnected",
+    ],
     required: true,
   },
   override: { type: Boolean, default: false },
