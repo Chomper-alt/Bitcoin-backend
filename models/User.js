@@ -62,6 +62,15 @@ const userSchema = new mongoose.Schema(
     copyTradeFailedAttempts: { type: Number, default: 0 },
     copyTradeLockedUntil: { type: Date },
 
+    // Mentorship program role, separate from the site role above. Mentors are appointed by
+    // an admin after review; `verified` is false when appointed without a passed record.
+    mentorship: {
+      role: { type: String, enum: ["student", "mentor", null], default: null },
+      verified: { type: Boolean, default: false },
+      since: { type: Date },
+      suspended: { type: Boolean, default: false },
+    },
+
     isActive: { type: Boolean, default: true },
     isSuspended: { type: Boolean, default: false },
   },
