@@ -22,6 +22,7 @@ import copyTradeRoutes from "./routes/copyTradeRoutes.js";
 import adminSignalRoutes from "./routes/adminSignalRoutes.js";
 import signalRequestRoutes from "./routes/signalRequestRoutes.js";
 import academyRoutes from "./routes/academyRoutes.js";
+import mentorshipRoutes from "./routes/mentorshipRoutes.js";
 
 import path from "path";
 import { fileURLToPath } from "url";
@@ -144,6 +145,7 @@ app.use("/api/copytrading", copyTradeRoutes);
 app.use("/api/admin/signal", adminSignalRoutes);
 app.use("/api/signals", signalRequestRoutes);
 app.use("/api/academy", academyRoutes);
+app.use("/api/mentorship", mentorshipRoutes);
 
 // ---------------------------
 // 404 HANDLER
