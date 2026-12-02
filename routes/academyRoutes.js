@@ -15,7 +15,8 @@ import {
   walletCheck,
 } from "../services/academyPayments.js";
 import { getLivePrice } from "../utils/marketPrice.js";
-import { readingState, recordFinished, recordOpened } from "../services/academyReading.js";
+import { inPlanTracks, readingState, recordFinished, recordOpened } from "../services/academyReading.js";
+import { stampedPdf } from "../utils/pdfStamp.js";
 
 const router = express.Router();
 router.use(protect);
@@ -23,23 +24,41 @@ router.use(protect);
 const send = (res, err) => res.status(err.status || 500).json({ message: err.status ? err.message : "Something went wrong" });
 
 // ---------- Library ----------
-// Paid books are read on the site only: PDFs are offered for the free books alone, and
-// paid books open five at a time as the member finishes the ones before them.
+// Member books open five at a time as the member finishes the ones before them, within the
+// tracks their plan covers. They're read on the site; the 1-year and 5-year plans can also
+// download PDFs of unlocked books, marked with the member's account ID.
 const isAdmin = (user) => user?.role === "admin";
 
+// The reading state for this member's plan: only the plan's tracks are in the sequence.
+const memberReading = (req, access) =>
+  readingState(req.user._id, { allOpen: isAdmin(req.user), maxTracks: access.active ? access.tracks : null });
+
 router.get("/catalog", async (req, res) => {
-  const [access, reading] = await Promise.all([
-    getAccess(req.user._id),
-    readingState(req.user._id, { allOpen: isAdmin(req.user) }),
-  ]);
-  const summary = catalogSummary();
-  res.json({
-    ...summary,
-    books: summary.books.map((b) => ({ ...b, hasPdf: b.hasPdf && b.free })),
-    access,
-    reading,
-  });
+  const access = await getAccess(req.user._id);
+  const reading = await memberReading(req, access);
+  res.json({ ...catalogSummary(), access, reading });
 });
+
+// Can this member read (and, with the right plan, download) this member book?
+// Returns null if so, or the error to send.
+async function memberBookBlock(req, book) {
+  const access = await getAccess(req.user._id);
+  if (!access.active) return { status: 402, body: { message: "This book needs an Academy plan", locked: true, reason: "plan" } };
+  if (!inPlanTracks(book, access.tracks)) {
+    return {
+      status: 403,
+      body: { message: `Your plan covers Tracks 1–${access.tracks}`, locked: true, reason: "track", tracks: access.tracks },
+    };
+  }
+  const reading = await memberReading(req, access);
+  if (!reading.openBooks.includes(book.id)) {
+    return {
+      status: 423,
+      body: { message: "This book opens after you finish the books before it", locked: true, reason: "sequence", nextUnlockAt: reading.nextUnlockAt },
+    };
+  }
+  return { access };
+}
 
 // Finds the chapter and checks the member may read it. Returns null after sending an error.
 async function readableChapter(req, res) {
@@ -50,20 +69,9 @@ async function readableChapter(req, res) {
     return null;
   }
   if (isFreeBook(book)) return { book, chapter, free: true };
-
-  const access = await getAccess(req.user._id);
-  if (!access.active) {
-    res.status(402).json({ message: "This chapter needs an Academy plan", locked: true });
-    return null;
-  }
-  const reading = await readingState(req.user._id, { allOpen: isAdmin(req.user) });
-  if (!reading.openBooks.includes(book.id)) {
-    res.status(423).json({
-      message: "This book opens after you finish the books before it",
-      locked: true,
-      reason: "sequence",
-      nextUnlockAt: reading.nextUnlockAt,
-    });
+  const check = await memberBookBlock(req, book);
+  if (check.status) {
+    res.status(check.status).json(check.body);
     return null;
   }
   return { book, chapter, free: false };
@@ -91,7 +99,7 @@ router.post("/books/:bookId/chapters/:slug/read", async (req, res) => {
   if (!found) return;
   try {
     await recordFinished(req.user._id, found.book, found.chapter);
-    res.json({ reading: await readingState(req.user._id, { allOpen: isAdmin(req.user) }) });
+    res.json({ reading: await memberReading(req, await getAccess(req.user._id)) });
   } catch (err) {
     if (err.status === 409) return res.status(409).json({ message: err.message, readyAt: err.readyAt || null });
     send(res, err);
@@ -101,8 +109,29 @@ router.post("/books/:bookId/chapters/:slug/read", async (req, res) => {
 router.get("/books/:bookId/pdf", async (req, res) => {
   const book = getBook(req.params.bookId);
   if (!book?.hasPdf) return res.status(404).json({ message: "PDF not found" });
-  if (!isFreeBook(book)) return res.status(403).json({ message: "Member books are read online only" });
-  res.download(pdfPath(book), pdfFileName(book));
+  if (isFreeBook(book)) return res.download(pdfPath(book), pdfFileName(book));
+
+  const check = await memberBookBlock(req, book);
+  if (check.status) return res.status(check.status).json(check.body);
+  if (check.access.pdf === "none") {
+    return res.status(403).json({ message: "PDF downloads come with the 1-year and 5-year plans", reason: "pdf-plan" });
+  }
+  try {
+    const bytes = await stampedPdf(pdfPath(book), {
+      memberId: String(req.user._id),
+      style: check.access.pdf,
+      title: `Book ${book.number}: ${book.title}`,
+    });
+    res.set({
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `attachment; filename="${pdfFileName(book)}"`,
+      "Cache-Control": "private, no-store",
+    });
+    res.send(Buffer.from(bytes));
+  } catch (err) {
+    console.error("PDF stamp failed:", err.message);
+    res.status(500).json({ message: "The PDF couldn't be prepared. Please try again." });
+  }
 });
 
 // ---------- Plans and payment ----------
