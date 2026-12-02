@@ -8,6 +8,7 @@ import * as st from "../services/mentorshipStudents.js";
 import { MENTOR_STANDARDS } from "../services/traderStats.js";
 import { EXCHANGES } from "../services/exchangeRecords.js";
 import { canStoreSecrets } from "../utils/secretBox.js";
+import { checkExchangeAccess } from "../utils/exchangeRelay.js";
 
 const router = express.Router();
 router.use(protect);
@@ -63,6 +64,7 @@ admin.post("/applications/:id/reject", handle((req) => m.reject(req.user, req.pa
 admin.post("/mentors/:userId/:action", handle((req) => m.changeMentor(req.user, req.params.userId, req.params.action, req.body)));
 admin.get("/enrolments", handle(async (req) => ({ enrolments: await st.adminEnrolments({ status: req.query.status }) })));
 admin.post("/enrolments/:id/end", handle((req) => st.adminEndEnrolment(req.user, req.params.id, req.body)));
+admin.get("/exchange-check", handle(() => checkExchangeAccess()));
 admin.get("/log", handle(async (req) => ({ log: await m.decisionLog({ limit: req.query.limit }) })));
 router.use("/admin", admin);
 

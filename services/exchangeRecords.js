@@ -9,6 +9,7 @@
 // Note: both exchanges refuse requests from some countries, including the US. The server must
 // run in a region they serve (on Render, for example Frankfurt or Singapore).
 import crypto from "node:crypto";
+import { exchangeFetch } from "../utils/exchangeRelay.js";
 
 export const EXCHANGES = {
   binance: { id: "binance", label: "Binance (USDⓈ-M futures)" },
@@ -49,7 +50,7 @@ async function getJson(fetchImpl, url, headers) {
 }
 
 const regionBlocked = () =>
-  fail(503, "The exchange refused our server's location. The site owners need to move the server to a region the exchange serves.");
+  fail(503, "The exchange refused our server's location. The site owners need to set up the exchange relay in a region the exchange serves.");
 
 // ---------- Binance ----------
 function binanceClient({ apiKey, apiSecret, fetchImpl }) {
@@ -231,7 +232,7 @@ async function readBybit({ apiKey, apiSecret, fetchImpl, now }) {
 }
 
 /** Read an applicant's record. Throws {status, message} errors that are safe to show them. */
-export async function readExchangeRecord(exchange, { apiKey, apiSecret }, { fetchImpl = (...a) => globalThis.fetch(...a), now = Date.now() } = {}) {
+export async function readExchangeRecord(exchange, { apiKey, apiSecret }, { fetchImpl = exchangeFetch(), now = Date.now() } = {}) {
   const key = String(apiKey || "").trim();
   const secret = String(apiSecret || "").trim();
   if (!EXCHANGES[exchange]) throw fail(400, "Choose Binance or Bybit");
