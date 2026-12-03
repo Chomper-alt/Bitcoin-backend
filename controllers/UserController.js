@@ -3,7 +3,10 @@ import bcrypt from "bcryptjs";
 import User from "../models/User.js";
 import crypto from "crypto";
 import nodemailer from "nodemailer";
-import PhoneToken from "../models/PhoneToken.js"
+import PhoneToken from "../models/PhoneToken.js";
+import mongoose from "mongoose";
+import ProfilePhoto from "../models/ProfilePhoto.js";
+import { imageType, photoPath, profileImageUrl } from "../utils/profilePhoto.js";
 
 export const getMe = async (req, res) => {
   try {
@@ -44,13 +47,7 @@ export const getMe = async (req, res) => {
       referralCode: user.referralCode,
       referredBy: user.referredBy,
 
-      profileImage: user.profileImage
-        ? `${baseUrl}${
-            user.profileImage.startsWith("/uploads")
-              ? user.profileImage
-              : `/uploads/${user.profileImage}`
-          }`
-        : `${baseUrl}/default-avatar.png`,
+      profileImage: profileImageUrl(user, baseUrl),
     });
   } catch (err) {
     res.status(500).json({ msg: "Server error" });
@@ -89,16 +86,23 @@ export const uploadProfileImage = async (req, res) => {
   try {
     if (!req.file) return res.status(400).json({ msg: "No file uploaded" });
 
-    const user = await User.findById(req.user._id);
+    const contentType = imageType(req.file.buffer);
+    if (!contentType) return res.status(400).json({ msg: "Only JPG or PNG images are allowed" });
 
+    const user = await User.findById(req.user._id);
     if (!user) return res.status(404).json({ msg: "User not found" });
 
-    // Store relative path in DB
-    user.profileImage = `/uploads/${req.file.filename}`;
+    // Saved in the database: files on the server's disk are wiped on every restart.
+    await ProfilePhoto.findOneAndUpdate(
+      { user: user._id },
+      { $set: { contentType, data: req.file.buffer } },
+      { upsert: true, new: true, setDefaultsOnInsert: true }
+    );
+    user.profileImage = photoPath(user._id);
     await user.save();
 
     const baseUrl = `${req.protocol}://${req.get("host")}`;
-    const fullUrl = `${baseUrl}${user.profileImage}`;
+    const fullUrl = profileImageUrl(user, baseUrl);
 
     res.json({
       msg: "Profile photo updated",
@@ -111,6 +115,28 @@ export const uploadProfileImage = async (req, res) => {
 };
 
 
+
+// ------------ SERVE A PROFILE PICTURE -----------
+// Public (pictures are shown to other members, e.g. on mentor cards), like the old /uploads
+// files. The ?v= in the link changes on every upload, so browsers may cache each version.
+export const getProfilePhoto = async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.userId)) return res.status(404).end();
+    const photo = await ProfilePhoto.findOne({ user: req.params.userId });
+    if (!photo) return res.status(404).end();
+    res.set({
+      "Content-Type": photo.contentType,
+      "Content-Length": photo.data.length,
+      "Cache-Control": "public, max-age=604800, immutable",
+      "Cross-Origin-Resource-Policy": "cross-origin",
+      "X-Content-Type-Options": "nosniff",
+    });
+    res.send(photo.data);
+  } catch (err) {
+    console.error("getProfilePhoto error:", err);
+    res.status(500).end();
+  }
+};
 
 // ------------------ CHANGE PASSWORD ----------
 export const changePassword = async (req, res) => {

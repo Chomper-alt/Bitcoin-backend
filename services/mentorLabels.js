@@ -4,6 +4,7 @@
 //   reviewed  the owners looked at the mentor's statements themselves and entered the figures
 //   none      nothing has been checked
 // Every appointed mentor's identity was checked by the owners, whichever way they were hired.
+import { ownPhoto } from "../utils/profilePhoto.js";
 export const RECORD_LABELS = {
   exchange: "Exchange-verified record",
   reviewed: "Record reviewed by MetaTrader X",
@@ -14,8 +15,5 @@ export const recordLevel = (mentorship) => (mentorship?.verified ? "exchange" : 
 
 export const reviewActive = (review) => Boolean(review?.at && !review?.removedAt);
 
-/** The mentor's own profile picture (as stored), or null for the default avatar. */
-export const mentorPhoto = (user) => {
-  const src = typeof user?.profileImage === "string" ? user.profileImage.trim() : "";
-  return src && !/default-avatar/i.test(src) ? src : null;
-};
+/** The mentor's own profile picture, or null (no picture, the default avatar, or a lost file). */
+export const mentorPhoto = (user) => ownPhoto(user);
