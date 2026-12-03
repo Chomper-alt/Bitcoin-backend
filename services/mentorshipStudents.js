@@ -11,6 +11,7 @@ import MentorshipEnrolment, { OPEN_ENROLMENT } from "../models/MentorshipEnrolme
 import MentorshipLog from "../models/MentorshipLog.js";
 import AcademyInvoice from "../models/AcademyInvoice.js";
 import User from "../models/User.js";
+import { recordLevel } from "./mentorLabels.js";
 import { BOOKS, TRACKS } from "../academy/catalog.js";
 import { readingState } from "./academyReading.js";
 import { practiceSummary } from "./practiceTrading.js";
@@ -134,7 +135,7 @@ function enrolmentView(e, { student, mentor, forMentor = false } = {}) {
     endsAt: e.endsAt,
     createdAt: e.createdAt,
     // Students see their mentor's first name and last initial; mentors see their student's name.
-    mentor: mentor && { id: mentor._id, name: `${mentor.firstName || ""} ${(mentor.lastName || "").slice(0, 1)}.`.trim(), verified: Boolean(mentor.mentorship?.verified) },
+    mentor: mentor && { id: mentor._id, name: `${mentor.firstName || ""} ${(mentor.lastName || "").slice(0, 1)}.`.trim(), verified: Boolean(mentor.mentorship?.verified), recordLevel: recordLevel(mentor.mentorship) },
     student: forMentor && student ? { id: student._id, name: personName(student) } : undefined,
   };
 }
@@ -200,7 +201,7 @@ async function mentorWithSeat(mentorId) {
   checkId(mentorId);
   const mentor = await User.findById(mentorId);
   const m = mentor?.mentorship;
-  if (m?.role !== "mentor" || m.suspended) throw fail(404, "Mentor not found");
+  if (m?.role !== "mentor" || m.suspended || m.rulesPending) throw fail(404, "Mentor not found");
   if (m.accepting === false) throw fail(409, "This mentor isn't taking new students right now");
   const taken = await MentorshipEnrolment.countDocuments({ mentor: mentorId, status: { $in: OPEN_ENROLMENT } });
   if (taken >= (m.capacity || 5)) throw fail(409, "This mentor's student places are full");
