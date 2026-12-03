@@ -66,7 +66,9 @@ const userSchema = new mongoose.Schema(
     // an admin after review; `verified` is false when appointed without a passed record.
     mentorship: {
       role: { type: String, enum: ["student", "mentor", null], default: null },
-      verified: { type: Boolean, default: false },
+      verified: { type: Boolean, default: false }, // exchange record passed the standards
+      reviewed: { type: Boolean, default: false }, // owners reviewed the record themselves
+      rulesPending: { type: Boolean, default: false }, // added by the owners; hasn't accepted the rules yet
       since: { type: Date },
       suspended: { type: Boolean, default: false },
       accepting: { type: Boolean, default: true }, // mentor takes new students

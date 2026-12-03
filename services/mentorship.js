@@ -2,9 +2,12 @@
 // Mentor hiring: applications, the owners' review queue, appointments and the decision log.
 // Admins appoint mentors by hand. Appointing someone whose real-money record hasn't passed the
 // standards needs an explicit override, and that mentor is shown to students as "record not
-// verified". No money moves here: mentors are paid by the owners outside the app.
+// verified". Staff the owners hired outside the site are added directly (addExistingStaff),
+// without the online application. Owners may also review a record themselves (reviewRecord):
+// students then see "Record reviewed by MetaTrader X", never "exchange-verified".
+// No money moves here: mentors are paid by the owners outside the app.
 import mongoose from "mongoose";
-import MentorApplication from "../models/MentorApplication.js";
+import MentorApplication, { HIRE_METHODS } from "../models/MentorApplication.js";
 import MentorshipLog from "../models/MentorshipLog.js";
 import User from "../models/User.js";
 import { MENTOR_MARKETS, MENTORSHIP_RULES } from "../config/mentorshipConfig.js";
@@ -12,6 +15,7 @@ import { checkStandards, measureRecord, publicStats } from "./traderStats.js";
 import { EXCHANGES, readExchangeRecord } from "./exchangeRecords.js";
 import { open, seal } from "../utils/secretBox.js";
 import { seatsFor } from "./mentorshipStudents.js";
+import { RECORD_LABELS, recordLevel, reviewActive } from "./mentorLabels.js";
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const OPEN = ["submitted", "interview"];
@@ -35,13 +39,18 @@ const recordView = (r) => ({
   passed: Boolean(r?.passed),
 });
 
+// Owner-reviewed figures, while they stand.
+const reviewView = (r) => (reviewActive(r) ? { stats: r.stats, checked: r.checked, from: r.from, to: r.to, at: r.at } : null);
+
 // What the applicant sees of their own application (not the owners' notes).
 const applicantView = (a) => ({
   id: a._id,
+  kind: a.kind || "online",
   status: a.status,
   submittedAt: a.createdAt,
   form: a.form,
   record: recordView(a.record),
+  review: reviewView(a.review),
   identityVerified: Boolean(a.identity?.verified),
   decision: a.status === "rejected" ? { reason: a.decision?.reason || "", at: a.decision?.at } : null,
 });
@@ -51,6 +60,8 @@ export async function myMentorship(user) {
   return {
     role: user.mentorship?.role || null,
     verified: Boolean(user.mentorship?.verified),
+    recordLevel: recordLevel(user.mentorship),
+    rulesPending: Boolean(user.mentorship?.rulesPending),
     suspended: Boolean(user.mentorship?.suspended),
     application: application ? applicantView(application) : null,
     rules: MENTORSHIP_RULES,
@@ -91,6 +102,20 @@ export async function withdrawApplication(user) {
   app.status = "withdrawn";
   await app.save();
   return applicantView(app);
+}
+
+// Staff added by the owners accept the mentorship rules themselves before students can pick them.
+export async function acceptMentorRules(user, body = {}) {
+  if (user.mentorship?.role !== "mentor") throw fail(404, "Not a mentor");
+  if (body.acceptRules !== true) throw fail(400, "Please read and accept the mentorship rules");
+  const app = await recordApplication(user._id);
+  if (app) {
+    app.form = { ...(app.form?.toObject?.() || app.form || {}), acceptedRules: true, rulesVersion: MENTORSHIP_RULES.version };
+    await app.save();
+  }
+  await User.updateOne({ _id: user._id }, { $set: { "mentorship.rulesPending": false } });
+  await log(user._id, user._id, "rules-accepted", { application: app?._id, reason: `Rules version ${MENTORSHIP_RULES.version}` });
+  return myMentorship(await User.findById(user._id));
 }
 
 // ---------- Real-money record (read-only exchange connection) ----------
@@ -212,7 +237,10 @@ export async function listApplications({ status } = {}) {
     markets: a.form?.markets || [],
     recordConnected: Boolean(a.record?.connectedAt),
     recordPassed: Boolean(a.record?.passed),
+    recordReviewed: reviewActive(a.review),
     identityVerified: Boolean(a.identity?.verified),
+    kind: a.kind || "online",
+    hireMethod: a.hire?.method ? HIRE_METHODS[a.hire.method] : null,
   }));
 }
 
@@ -222,7 +250,7 @@ export async function getApplication(id) {
   if (!a) throw fail(404, "Application not found");
   const user = await User.findById(a.user).select("username firstName lastName email country createdAt mentorship");
   const history = await withNames(await MentorshipLog.find({ target: a.user }).sort({ at: -1 }).limit(50).lean());
-  return { application: a, applicant: person(user), mentorship: user?.mentorship || null, history };
+  return { application: a, applicant: person(user), mentorship: user?.mentorship || null, recordLevel: recordLevel(user?.mentorship), hireMethods: HIRE_METHODS, history };
 }
 
 async function openApplication(id, admin) {
@@ -260,18 +288,170 @@ export async function appoint(admin, id, { reason, override } = {}) {
   const a = await openApplication(id, admin);
   if (!a.identity?.verified) throw fail(400, "Verify the applicant's identity before appointing them");
   const passed = Boolean(a.record?.passed);
-  if (!passed && override !== true) {
-    throw fail(400, 'This applicant\'s trading record hasn\'t passed the standards. Appoint with an override to label them "record not verified".');
+  const reviewed = reviewActive(a.review);
+  const unchecked = !passed && !reviewed;
+  if (unchecked && override !== true) {
+    throw fail(400, 'This applicant\'s trading record hasn\'t been verified or reviewed. Appoint with an override to label them "record not verified".');
   }
   const why = text(reason, 1000);
-  if (!passed && why.length < 10) throw fail(400, "Give a reason for appointing without a verified record");
+  if (unchecked && why.length < 10) throw fail(400, "Give a reason for appointing without a verified record");
 
   const now = new Date();
-  await User.updateOne({ _id: a.user }, { $set: { mentorship: { role: "mentor", verified: passed, since: now, suspended: false } } });
+  await setMentor(a.user, { passed, reviewed, rulesPending: false, since: now });
   a.status = "appointed";
-  a.decision = { by: admin._id, at: now, reason: why, override: !passed };
+  a.decision = { by: admin._id, at: now, reason: why, override: unchecked };
   await a.save();
-  await log(admin._id, a.user, "appoint", { application: a._id, reason: why, override: !passed });
+  await log(admin._id, a.user, "appoint", { application: a._id, reason: why, override: unchecked });
+  return a;
+}
+
+// Make someone a mentor, keeping any earlier capacity settings.
+const setMentor = (userId, { passed, reviewed, rulesPending, since }) =>
+  User.updateOne(
+    { _id: userId },
+    {
+      $set: {
+        "mentorship.role": "mentor",
+        "mentorship.verified": passed,
+        "mentorship.reviewed": reviewed,
+        "mentorship.rulesPending": rulesPending,
+        "mentorship.since": since,
+        "mentorship.suspended": false,
+      },
+    }
+  );
+
+// ---------- Staff hired outside the site ----------
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Find someone's site account by email, so the owners can add them as a mentor. */
+export async function findAccount(admin, { email } = {}) {
+  const raw = text(email, 200);
+  if (!EMAIL.test(raw)) throw fail(400, "Enter the person's email address");
+  const user =
+    (await User.findOne({ email: raw.toLowerCase() }).select("username firstName lastName email country createdAt mentorship")) ||
+    (await User.findOne({ email: raw }).select("username firstName lastName email country createdAt mentorship"));
+  if (!user) throw fail(404, "No account uses that email. Ask them to sign up on the site first, then add them here.");
+  const app = await recordApplication(user._id);
+  return {
+    person: person(user),
+    self: sameId(user._id, admin._id),
+    isMentor: user.mentorship?.role === "mentor",
+    application: app ? { id: app._id, status: app.status, kind: app.kind || "online" } : null,
+  };
+}
+
+/**
+ * Appoint someone the owners already hired outside the site: an existing employee, or someone
+ * interviewed in person or met at a seminar. No application form or online interview. The owners
+ * record how they hired them and confirm their identity; students see "Record not verified"
+ * until the mentor connects an exchange record or the owners review one.
+ */
+export async function addExistingStaff(admin, body = {}) {
+  checkId(body.userId);
+  if (sameId(body.userId, admin._id)) throw fail(403, "You can't appoint yourself. Ask another owner to add you.");
+  const user = await User.findById(body.userId);
+  if (!user) throw fail(404, "Account not found");
+  if (user.mentorship?.role === "mentor") throw fail(409, "This person is already a mentor");
+  if (!HIRE_METHODS[body.method]) throw fail(400, "Choose how you hired them");
+  let since;
+  if (body.since) {
+    since = new Date(body.since);
+    if (Number.isNaN(since.getTime()) || since > new Date()) throw fail(400, "The start date isn't valid");
+  }
+  const identityNote = text(body.identityNote, 500);
+  if (identityNote.length < 10) throw fail(400, "Say how you confirmed who they are (for example: staff ID on file, met in person)");
+  const note = text(body.note, 500);
+
+  // Reuse an application they already have (keeping any connected record); otherwise start one.
+  const now = new Date();
+  let app = await recordApplication(user._id);
+  if (!app) app = await MentorApplication.create({ user: user._id, kind: "direct", form: { acceptedRules: false } });
+  app.hire = { method: body.method, since, note };
+  app.identity = { verified: true, by: admin._id, at: now, note: identityNote };
+  app.status = "appointed";
+  const passed = Boolean(app.record?.passed);
+  const reviewed = reviewActive(app.review);
+  app.decision = { by: admin._id, at: now, reason: text(`Added as existing staff. ${note}`, 1000), override: false };
+  await app.save();
+
+  const rulesPending = !(app.form?.acceptedRules && app.form?.rulesVersion === MENTORSHIP_RULES.version);
+  await setMentor(user._id, { passed, reviewed, rulesPending, since: now });
+  const sinceText = since ? `, with the owners since ${since.toISOString().slice(0, 10)}` : "";
+  await log(admin._id, user._id, "direct-appoint", {
+    application: app._id,
+    reason: text(`${HIRE_METHODS[body.method]}${sinceText}. Identity: ${identityNote}${note ? `. ${note}` : ""}`, 1000),
+  });
+  return { applicationId: app._id, recordLevel: passed ? "exchange" : reviewed ? "reviewed" : "none", rulesPending };
+}
+
+// ---------- Owner-reviewed records ----------
+const num = (v, { min, max, label, optional = false, integer = false }) => {
+  if (optional && (v === "" || v == null)) return undefined;
+  const n = Number(v);
+  if (v === "" || v == null || !Number.isFinite(n) || n < min || n > max || (integer && !Number.isInteger(n))) {
+    throw fail(400, `${label} must be ${integer ? "a whole number " : ""}between ${min} and ${max}`);
+  }
+  return n;
+};
+const fmtPct = (x) => `${Math.round(x * 1000) / 10}%`;
+
+/**
+ * The owners checked the person's trading record themselves (statements, exchange history shown
+ * in person) and enter the figures. Students see "Record reviewed by MetaTrader X", with what
+ * was checked and when. An exchange-verified record, when there is one, still takes precedence.
+ */
+export async function reviewRecord(admin, id, body = {}) {
+  checkId(id);
+  const a = await MentorApplication.findById(id);
+  if (!a) throw fail(404, "Application not found");
+  if (sameId(a.user, admin._id)) throw fail(403, "You can't review your own record");
+  if (!["submitted", "interview", "appointed"].includes(a.status)) throw fail(409, `This application is ${a.status}`);
+
+  const stats = {
+    winRate: num(body.winRate, { min: 0, max: 100, label: "Win rate" }) / 100,
+    profitFactor: num(body.profitFactor, { min: 0, max: 100, label: "Profit factor" }),
+    maxDrawdown: num(body.maxDrawdown, { min: 0, max: 100, label: "Max drawdown" }) / 100,
+    trades: num(body.trades, { min: 1, max: 1000000, label: "Trades", integer: true }),
+    months: num(body.months, { min: 1, max: 240, label: "Months", integer: true }),
+  };
+  const size = num(body.positionSize, { min: 0, max: 100, label: "Average position", optional: true });
+  if (size !== undefined) stats.positionSize = size / 100;
+  const from = new Date(body.from);
+  const to = new Date(body.to);
+  if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime()) || from >= to || to > new Date()) {
+    throw fail(400, "Give the period you checked: a start date before the end date, not in the future");
+  }
+  const checked = text(body.checked, 500);
+  if (checked.length < 15) throw fail(400, "Say what you checked (for example: Binance account statements shown in person)");
+
+  a.review = { stats, checked, from, to, by: admin._id, at: new Date(), removedAt: undefined, removedReason: undefined };
+  await a.save();
+  if (a.status === "appointed") await User.updateOne({ _id: a.user, "mentorship.role": "mentor" }, { $set: { "mentorship.reviewed": true } });
+  const day = (d) => d.toISOString().slice(0, 10);
+  await log(admin._id, a.user, "record-reviewed", {
+    application: a._id,
+    reason: text(
+      `${checked} (${day(from)} to ${day(to)}): win rate ${fmtPct(stats.winRate)}, profit factor ${stats.profitFactor}, max drawdown ${fmtPct(stats.maxDrawdown)}, ${stats.trades} trades over ${stats.months} months`,
+      1000
+    ),
+  });
+  return a;
+}
+
+export async function removeReview(admin, id, { reason } = {}) {
+  checkId(id);
+  const a = await MentorApplication.findById(id);
+  if (!a) throw fail(404, "Application not found");
+  if (sameId(a.user, admin._id)) throw fail(403, "You can't change your own record");
+  if (!reviewActive(a.review)) throw fail(409, "There's no owner review to remove");
+  const why = text(reason, 1000);
+  if (why.length < 10) throw fail(400, "Give a reason");
+  a.review.removedAt = new Date();
+  a.review.removedReason = why;
+  await a.save();
+  await User.updateOne({ _id: a.user }, { $set: { "mentorship.reviewed": false } });
+  await log(admin._id, a.user, "review-removed", { application: a._id, reason: why });
   return a;
 }
 
@@ -321,7 +501,7 @@ async function withNames(entries) {
 // ---------- Mentor directory (signed-in users) ----------
 // Ratios only: no balances, amounts or contact details.
 export async function listMentors() {
-  const mentors = await User.find({ "mentorship.role": "mentor", "mentorship.suspended": { $ne: true } })
+  const mentors = await User.find({ "mentorship.role": "mentor", "mentorship.suspended": { $ne: true }, "mentorship.rulesPending": { $ne: true } })
     .select("firstName lastName mentorship")
     .lean();
   const apps = await MentorApplication.find({ user: { $in: mentors.map((x) => x._id) }, status: "appointed" }).lean();
@@ -329,17 +509,22 @@ export async function listMentors() {
   return mentors.map((x) => {
     const app = apps.find((a) => sameId(a.user, x._id));
     const places = Math.max(0, (x.mentorship.capacity || 5) - (taken[String(x._id)] || 0));
+    const level = recordLevel(x.mentorship);
+    const review = level === "reviewed" ? reviewView(app?.review) : null;
     return {
       openPlaces: x.mentorship.accepting === false ? 0 : places,
       accepting: x.mentorship.accepting !== false && places > 0,
       id: x._id,
       name: `${x.firstName || ""} ${(x.lastName || "").slice(0, 1)}.`.trim(),
       since: x.mentorship.since,
-      recordVerified: Boolean(x.mentorship.verified),
-      label: x.mentorship.verified ? "Verified real-money record" : "Record not verified",
+      recordLevel: level,
+      recordVerified: level === "exchange",
+      label: RECORD_LABELS[level],
+      identityVerified: true, // owners check identity before appointing anyone
       markets: app?.form?.markets || [],
       experienceYears: app?.form?.experienceYears ?? null,
-      stats: x.mentorship.verified ? publicStats(app?.record?.stats) : null,
+      stats: level === "exchange" ? publicStats(app?.record?.stats) : review?.stats || null,
+      review: review && { checked: review.checked, from: review.from, to: review.to, at: review.at },
     };
   });
 }

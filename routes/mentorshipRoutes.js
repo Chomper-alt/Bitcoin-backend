@@ -28,6 +28,7 @@ router.get("/standards", handle(async () => ({ standards: MENTOR_STANDARDS })));
 router.post("/applications", handle((req) => m.submitApplication(req.user, req.body)));
 router.post("/applications/withdraw", handle((req) => m.withdrawApplication(req.user)));
 router.get("/mentors", handle(async () => ({ mentors: await m.listMentors() })));
+router.post("/rules/accept", handle((req) => m.acceptMentorRules(req.user, req.body)));
 
 // Real-money record: a read-only Binance or Bybit API key.
 router.get("/record/exchanges", handle(async () => ({ exchanges: Object.values(EXCHANGES), storesKeys: canStoreSecrets() })));
@@ -60,6 +61,10 @@ admin.post("/applications/:id/interview", handle((req) => m.markInterview(req.us
 admin.post("/applications/:id/identity", handle((req) => m.verifyIdentity(req.user, req.params.id, req.body)));
 admin.post("/applications/:id/recheck", handle((req) => m.recheckRecord({ actor: req.user._id, applicationId: req.params.id, isAdmin: true })));
 admin.post("/applications/:id/appoint", handle((req) => m.appoint(req.user, req.params.id, req.body)));
+admin.post("/applications/:id/review", handle((req) => m.reviewRecord(req.user, req.params.id, req.body)));
+admin.post("/applications/:id/review/remove", handle((req) => m.removeReview(req.user, req.params.id, req.body)));
+admin.post("/staff/find", handle((req) => m.findAccount(req.user, req.body)));
+admin.post("/staff", handle((req) => m.addExistingStaff(req.user, req.body)));
 admin.post("/applications/:id/reject", handle((req) => m.reject(req.user, req.params.id, req.body)));
 admin.post("/mentors/:userId/:action", handle((req) => m.changeMentor(req.user, req.params.userId, req.params.action, req.body)));
 admin.get("/enrolments", handle(async (req) => ({ enrolments: await st.adminEnrolments({ status: req.query.status }) })));

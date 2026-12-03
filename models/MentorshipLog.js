@@ -11,8 +11,9 @@ const mentorshipLogSchema = new mongoose.Schema({
   action: {
     type: String,
     enum: [
-      "interview", "identity-verified", "appoint", "reject", "suspend", "reinstate", "remove",
-      "record-connected", "record-rechecked", "record-disconnected",
+      "interview", "identity-verified", "appoint", "direct-appoint", "reject", "suspend", "reinstate", "remove",
+      "record-connected", "record-rechecked", "record-disconnected", "record-reviewed", "review-removed",
+      "rules-accepted",
       "student-request", "student-accepted", "student-declined", "plan-proposed", "plan-changes",
       "plan-agreed", "enrolment-paid", "enrolment-cancelled", "enrolment-ended",
     ],
