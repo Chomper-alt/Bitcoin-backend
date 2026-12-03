@@ -1,24 +1,24 @@
 // middleware/uploadMiddleware.js
+// Profile picture uploads: kept in memory (then saved to the database), never written to the
+// server's disk, which is wiped on every restart.
 import multer from "multer";
-import path from "path";
+import { MAX_PHOTO_BYTES } from "../utils/profilePhoto.js";
 
-// Storage
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, "uploads/"),
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname);
-    const name = `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`;
-    cb(null, name);
-  }
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_PHOTO_BYTES, files: 1 },
+  fileFilter: (req, file, cb) => {
+    if (["image/jpeg", "image/png", "image/jpg"].includes(file.mimetype)) cb(null, true);
+    else cb(Object.assign(new Error("Only JPG or PNG images are allowed"), { status: 400 }));
+  },
 });
 
-const fileFilter = (req, file, cb) => {
-  const allowed = ["image/jpeg", "image/png", "image/jpg"];
-  if (allowed.includes(file.mimetype)) cb(null, true);
-  else cb(new Error("Only JPG/PNG images allowed"));
-};
-
-// optional limits: { fileSize: 2 * 1024 * 1024 }
-const upload = multer({ storage, fileFilter });
+/** upload.single(field), answering upload problems with a plain 400 instead of a crash page. */
+export const singlePhoto = (field) => (req, res, next) =>
+  upload.single(field)(req, res, (err) => {
+    if (!err) return next();
+    const message = err.code === "LIMIT_FILE_SIZE" ? "That picture is too large. Please choose one under 1 MB." : err.status === 400 ? err.message : "The picture couldn't be uploaded";
+    res.status(400).json({ msg: message, message });
+  });
 
 export default upload;

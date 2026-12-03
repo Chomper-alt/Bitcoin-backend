@@ -1,12 +1,13 @@
 import express from "express";
 import { protect } from "../middleware/authMiddleware.js";
-import upload from "../middleware/uploadMiddleware.js";
+import { singlePhoto } from "../middleware/uploadMiddleware.js";
 import { redeemSignalCode } from "../controllers/signalRedemptionController.js";
 
 import {
   getMe,
   updateTheme,
   uploadProfileImage,
+  getProfilePhoto,
   changePassword,
   requestPhoneChange,
   verifyPhoneChange,
@@ -20,7 +21,8 @@ router.get("/me", protect, getMe);
 
 // settings endpoints (PATCH)
 router.patch("/settings/theme", protect, updateTheme);
-router.patch("/settings/profile-image", protect, upload.single("photo"), uploadProfileImage);
+router.patch("/settings/profile-image", protect, singlePhoto("photo"), uploadProfileImage);
+router.get("/photo/:userId", getProfilePhoto);
 router.patch("/settings/password", protect, changePassword);
 
 //signal code redemtion

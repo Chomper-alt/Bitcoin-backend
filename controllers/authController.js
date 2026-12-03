@@ -5,6 +5,7 @@ import crypto from "crypto";
 import nodemailer from "nodemailer";
 import { handleReferralEvent } from "../utils/vipHelper.js";
 import { accountBlocked, blacklistToken } from "../middleware/authMiddleware.js";
+import { profileImageUrl } from "../utils/profilePhoto.js";
 
 // ==================== TOKEN GENERATOR ====================
 const generateToken = (user) =>
@@ -159,12 +160,7 @@ export const login = async (req, res) => {
         referralCode: user.referralCode || "",
         referredBy: user.referredBy || null,
 
-        profileImage: user.profileImage
-          ? `${baseUrl}${user.profileImage.startsWith("/uploads")
-              ? user.profileImage
-              : `/uploads/${user.profileImage}`
-            }`
-          : `${baseUrl}/uploads/default-avatar.png`,
+        profileImage: profileImageUrl(user, baseUrl),
 
         role: user.role,
         isAdmin: user.role === "admin",
