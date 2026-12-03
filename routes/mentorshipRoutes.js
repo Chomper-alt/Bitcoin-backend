@@ -28,6 +28,7 @@ router.get("/standards", handle(async () => ({ standards: MENTOR_STANDARDS })));
 router.post("/applications", handle((req) => m.submitApplication(req.user, req.body)));
 router.post("/applications/withdraw", handle((req) => m.withdrawApplication(req.user)));
 router.get("/mentors", handle(async () => ({ mentors: await m.listMentors() })));
+router.put("/profile", handle((req) => m.updateMentorProfile(req.user, req.body)));
 router.post("/rules/accept", handle((req) => m.acceptMentorRules(req.user, req.body)));
 
 // Real-money record: a read-only Binance or Bybit API key.

@@ -28,6 +28,23 @@ const checkId = (id) => {
 const log = (actor, target, action, { application, reason, override = false } = {}) =>
   MentorshipLog.create({ actor, target, action, application, reason, override, at: new Date() });
 
+// ---------- Text students will see ----------
+// Mentors keep contact with students on the site (program rules), so profile text can't carry
+// links, emails, phone numbers, social handles or messaging apps.
+const CONTACT_PATTERNS = [
+  /https?:\/\//i,
+  /\bwww\./i,
+  /\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b/i,
+  /(^|\s)@[a-z0-9_.]{3,}/i,
+  /\b(t\.me|wa\.me|whats\s?app|telegram|snapchat|discord|instagram|tiktok|facebook)\b/i,
+];
+const hasPhoneNumber = (s) => (s.match(/[+\d][\d\s().-]{6,}\d/g) || []).some((m) => m.replace(/\D/g, "").length >= 9);
+function checkPublicText(value, label) {
+  if (CONTACT_PATTERNS.some((re) => re.test(value)) || hasPhoneNumber(value)) {
+    throw fail(400, `${label} can't include links, emails, phone numbers, social handles or messaging apps. Students contact mentors only on the site.`);
+  }
+}
+
 // ---------- Applicant ----------
 const recordView = (r) => ({
   connected: Boolean(r?.connectedAt && !r?.disconnectedAt),
@@ -57,6 +74,8 @@ const applicantView = (a) => ({
 
 export async function myMentorship(user) {
   const application = await MentorApplication.findOne({ user: user._id, status: { $ne: "withdrawn" } }).sort({ createdAt: -1 });
+  // What students see on this mentor's card (mentors edit it on their own page).
+  const own = user.mentorship?.role === "mentor" ? await recordApplication(user._id) : null;
   return {
     role: user.mentorship?.role || null,
     verified: Boolean(user.mentorship?.verified),
@@ -66,6 +85,9 @@ export async function myMentorship(user) {
     application: application ? applicantView(application) : null,
     rules: MENTORSHIP_RULES,
     markets: MENTOR_MARKETS,
+    profile: own
+      ? { tradingStyle: own.form?.tradingStyle || "", markets: own.form?.markets || [], experienceYears: own.form?.experienceYears ?? null }
+      : null,
   };
 }
 
@@ -90,6 +112,7 @@ export async function submitApplication(user, body = {}) {
   if (!Number.isFinite(form.experienceYears)) throw fail(400, "Please enter your years of trading experience");
   if (!form.markets.length) throw fail(400, "Please choose at least one market you trade");
   if (form.tradingStyle.length < 30) throw fail(400, "Please describe your trading style in a few sentences");
+  checkPublicText(form.tradingStyle, "Your trading style");
   if (form.statement.length < 80) throw fail(400, "Please tell us in a few sentences why you want to mentor");
 
   const app = await MentorApplication.create({ user: user._id, form });
@@ -102,6 +125,29 @@ export async function withdrawApplication(user) {
   app.status = "withdrawn";
   await app.save();
   return applicantView(app);
+}
+
+/**
+ * A mentor's own profile, shown to students on the mentor cards: trading style, markets and
+ * years of experience. Staff added by the owners start with an empty profile and fill it in here.
+ */
+export async function updateMentorProfile(user, body = {}) {
+  if (user.mentorship?.role !== "mentor") throw fail(404, "Not a mentor");
+  const app = await recordApplication(user._id);
+  if (!app) throw fail(404, "Mentor profile not found");
+  const tradingStyle = text(body.tradingStyle, 1000);
+  if (tradingStyle.length < 30) throw fail(400, "Describe your trading style in a few sentences (at least 30 characters)");
+  checkPublicText(tradingStyle, "Your trading style");
+  const markets = [...new Set((Array.isArray(body.markets) ? body.markets : []).filter((x) => MENTOR_MARKETS.includes(x)))];
+  if (!markets.length) throw fail(400, "Choose at least one market you teach");
+  const years = Number(body.experienceYears);
+  if (body.experienceYears === "" || !Number.isInteger(years) || years < 0 || years > 60) throw fail(400, "Enter your years of trading experience (0–60)");
+
+  const form = app.form?.toObject?.() || app.form || {};
+  app.form = { ...form, tradingStyle, markets, experienceYears: years };
+  await app.save();
+  await log(user._id, user._id, "profile-updated", { application: app._id, reason: "Updated their mentor profile (trading style, markets, experience)" });
+  return myMentorship(await User.findById(user._id));
 }
 
 // Staff added by the owners accept the mentorship rules themselves before students can pick them.
@@ -524,6 +570,7 @@ export async function listMentors() {
       identityVerified: true, // owners check identity before appointing anyone
       markets: app?.form?.markets || [],
       experienceYears: app?.form?.experienceYears ?? null,
+      tradingStyle: app?.form?.tradingStyle || null,
       stats: level === "exchange" ? publicStats(app?.record?.stats) : review?.stats || null,
       review: review && { checked: review.checked, from: review.from, to: review.to, at: review.at },
     };
