@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import nodemailer from "nodemailer";
 import { handleReferralEvent } from "../utils/vipHelper.js";
-import { blacklistToken } from "../middleware/authMiddleware.js";
+import { accountBlocked, blacklistToken } from "../middleware/authMiddleware.js";
 
 // ==================== TOKEN GENERATOR ====================
 const generateToken = (user) =>
@@ -110,6 +110,8 @@ export const login = async (req, res) => {
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch)
       return res.status(400).json({ message: "Invalid credentials" });
+    const blocked = accountBlocked(user);
+    if (blocked) return res.status(403).json({ message: blocked });
 
     const token = generateToken(user);
 

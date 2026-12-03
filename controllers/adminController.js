@@ -10,7 +10,9 @@ import CopyTrade from "../models/CopyTrade.js";
 export const getAllUsers = async (req, res) => {
   try {
     // Only send necessary fields to avoid leaking password hashes etc.
-    const users = await User.find().select("username email firstName lastName role");
+    const users = await User.find()
+      .select("username email firstName lastName role isActive isSuspended createdAt mentorship.role")
+      .sort({ createdAt: -1 });
 
     res.json({ users }); // ✅ Wrap in { users }
   } catch (err) {
@@ -27,6 +29,9 @@ export const updateUserRole = async (req, res) => {
     if (!["user", "admin"].includes(role)) {
       return res.status(400).json({ message: "Invalid role" });
     }
+    if (String(id) === String(req.user._id)) {
+      return res.status(403).json({ message: "You can't change your own role. Ask another admin." });
+    }
     const user = await User.findByIdAndUpdate(id, { role }, { new: true, runValidators: true })
       .select("-password -resetPasswordToken -resetPasswordExpire");
     if (!user) return res.status(404).json({ message: "User not found" });
@@ -36,25 +41,31 @@ export const updateUserRole = async (req, res) => {
   }
 };
 
-export const suspendUser = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const user = await User.findByIdAndUpdate(id, { suspended: true }, { new: true });
-    res.json(user);
-  } catch (err) {
-    res.status(500).json({ message: "Failed to suspend user" });
-  }
-};
+// Suspend or close an account, or undo it. Blocked accounts can't sign in or use the site
+// (middleware/authMiddleware.js). `{ suspended }` / `{ active }` set the state; without it the
+// state is toggled (older admin screens).
+const ACCOUNT_FIELDS = "username email firstName lastName role isActive isSuspended createdAt mentorship.role";
 
-export const deactivateUser = async (req, res) => {
+async function setAccountFlag(req, res, field, bodyKey, label) {
   try {
     const { id } = req.params;
-    const user = await User.findByIdAndUpdate(id, { active: false }, { new: true });
+    if (String(id) === String(req.user._id)) {
+      return res.status(403).json({ message: `You can't ${label} your own account` });
+    }
+    const user = await User.findById(id).select(ACCOUNT_FIELDS);
+    if (!user) return res.status(404).json({ message: "User not found" });
+    const current = field === "isActive" ? user.isActive !== false : Boolean(user.isSuspended);
+    const next = typeof req.body?.[bodyKey] === "boolean" ? req.body[bodyKey] : !current;
+    await User.updateOne({ _id: id }, { $set: { [field]: next } });
+    user[field] = next;
     res.json(user);
   } catch (err) {
-    res.status(500).json({ message: "Failed to deactivate user" });
+    res.status(500).json({ message: `Failed to ${label} user` });
   }
-};
+}
+
+export const suspendUser = (req, res) => setAccountFlag(req, res, "isSuspended", "suspended", "suspend");
+export const deactivateUser = (req, res) => setAccountFlag(req, res, "isActive", "active", "close");
 
 // ----- TRANSACTIONS -----
 export const getAllTransactions = async (req, res) => {
@@ -198,7 +209,8 @@ export const getAllTickets = async (req, res) => {
 // Reply to ticket
 export const replyTicket = async (req, res) => {
   try {
-    const { message } = req.body;
+    const message = typeof req.body?.message === "string" ? req.body.message.trim().slice(0, 4000) : "";
+    if (!message) return res.status(400).json({ message: "Write a reply first" });
     const ticket = await Ticket.findById(req.params.id);
     if (!ticket) return res.status(404).json({ message: "Ticket not found" });
 
@@ -243,7 +255,7 @@ export const getAdminStats = async (req, res) => {
     const totalUsers = await User.countDocuments();
 
     // Active users (you may define "active" differently later)
-    const activeUsers = await User.countDocuments({ active: true });
+    const activeUsers = await User.countDocuments({ isActive: { $ne: false }, isSuspended: { $ne: true } });
 
     // Transactions
     const totalTransactions = await Transaction.countDocuments();
