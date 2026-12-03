@@ -15,7 +15,7 @@ import { checkStandards, measureRecord, publicStats } from "./traderStats.js";
 import { EXCHANGES, readExchangeRecord } from "./exchangeRecords.js";
 import { open, seal } from "../utils/secretBox.js";
 import { seatsFor } from "./mentorshipStudents.js";
-import { RECORD_LABELS, recordLevel, reviewActive } from "./mentorLabels.js";
+import { RECORD_LABELS, mentorPhoto, recordLevel, reviewActive } from "./mentorLabels.js";
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const OPEN = ["submitted", "interview"];
@@ -502,7 +502,7 @@ async function withNames(entries) {
 // Ratios only: no balances, amounts or contact details.
 export async function listMentors() {
   const mentors = await User.find({ "mentorship.role": "mentor", "mentorship.suspended": { $ne: true }, "mentorship.rulesPending": { $ne: true } })
-    .select("firstName lastName mentorship")
+    .select("firstName lastName mentorship profileImage")
     .lean();
   const apps = await MentorApplication.find({ user: { $in: mentors.map((x) => x._id) }, status: "appointed" }).lean();
   const taken = await seatsFor(mentors.map((x) => x._id));
@@ -516,7 +516,8 @@ export async function listMentors() {
       accepting: x.mentorship.accepting !== false && places > 0,
       id: x._id,
       name: `${x.firstName || ""} ${(x.lastName || "").slice(0, 1)}.`.trim(),
-      since: x.mentorship.since,
+      // No start date: how long someone has mentored here says nothing about how good they are.
+      photo: mentorPhoto(x),
       recordLevel: level,
       recordVerified: level === "exchange",
       label: RECORD_LABELS[level],

@@ -13,3 +13,9 @@ export const RECORD_LABELS = {
 export const recordLevel = (mentorship) => (mentorship?.verified ? "exchange" : mentorship?.reviewed ? "reviewed" : "none");
 
 export const reviewActive = (review) => Boolean(review?.at && !review?.removedAt);
+
+/** The mentor's own profile picture (as stored), or null for the default avatar. */
+export const mentorPhoto = (user) => {
+  const src = typeof user?.profileImage === "string" ? user.profileImage.trim() : "";
+  return src && !/default-avatar/i.test(src) ? src : null;
+};

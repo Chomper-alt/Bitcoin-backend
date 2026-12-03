@@ -11,7 +11,7 @@ import MentorshipEnrolment, { OPEN_ENROLMENT } from "../models/MentorshipEnrolme
 import MentorshipLog from "../models/MentorshipLog.js";
 import AcademyInvoice from "../models/AcademyInvoice.js";
 import User from "../models/User.js";
-import { recordLevel } from "./mentorLabels.js";
+import { mentorPhoto, recordLevel } from "./mentorLabels.js";
 import { BOOKS, TRACKS } from "../academy/catalog.js";
 import { readingState } from "./academyReading.js";
 import { practiceSummary } from "./practiceTrading.js";
@@ -135,7 +135,7 @@ function enrolmentView(e, { student, mentor, forMentor = false } = {}) {
     endsAt: e.endsAt,
     createdAt: e.createdAt,
     // Students see their mentor's first name and last initial; mentors see their student's name.
-    mentor: mentor && { id: mentor._id, name: `${mentor.firstName || ""} ${(mentor.lastName || "").slice(0, 1)}.`.trim(), verified: Boolean(mentor.mentorship?.verified), recordLevel: recordLevel(mentor.mentorship) },
+    mentor: mentor && { id: mentor._id, name: `${mentor.firstName || ""} ${(mentor.lastName || "").slice(0, 1)}.`.trim(), verified: Boolean(mentor.mentorship?.verified), recordLevel: recordLevel(mentor.mentorship), photo: mentorPhoto(mentor) },
     student: forMentor && student ? { id: student._id, name: personName(student) } : undefined,
   };
 }
@@ -184,7 +184,7 @@ async function currentEnrolment(userId) {
 
 export async function studentHome(user) {
   const e = (await currentEnrolment(user._id)) || (await MentorshipEnrolment.findOne({ student: user._id }).sort({ updatedAt: -1 }));
-  const mentor = e ? await User.findById(e.mentor).select("firstName lastName mentorship") : null;
+  const mentor = e ? await User.findById(e.mentor).select("firstName lastName mentorship profileImage") : null;
   return {
     eligibility: await eligibility(user),
     enrolment: e ? enrolmentView(e, { mentor }) : null,
