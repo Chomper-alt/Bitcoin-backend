@@ -3,6 +3,14 @@ import User from "../models/User.js";
 
 const blacklistedTokens = new Set();
 
+/** Why this account can't use the site, or null. Set by admins (Users page). */
+export const accountBlocked = (user) =>
+  user?.isActive === false
+    ? "This account has been closed. Contact support if you think this is a mistake."
+    : user?.isSuspended
+      ? "This account is suspended. Contact support for help."
+      : null;
+
 export const blacklistToken = (token) => {
   blacklistedTokens.add(token);
 };
@@ -29,6 +37,8 @@ export const protect = async (req, res, next) => {
     // ✅ Consistent with login payload (_id)
     const user = await User.findById(decoded._id).select("-password");
     if (!user) return res.status(404).json({ message: "User not found" });
+    const blocked = accountBlocked(user);
+    if (blocked) return res.status(403).json({ message: blocked, blocked: true });
 
     req.user = user;
     next();
