@@ -64,9 +64,9 @@ export const BOOK_LIST = [
   B("technical-analysis", "vwap-pivots", "VWAP, Pivots and Session Levels", "Intraday reference prices professionals watch", "Advanced", "25-vwap-pivots.md"),
 
   // 3. Strategy Casebook (15)
-  B("strategies", "trend-following", "Trend Following", "Riding the big moves with simple, robust rules", "Intermediate"),
-  B("strategies", "pullback-trading", "Pullback Trading", "Entering established trends at better prices", "Intermediate"),
-  B("strategies", "breakout-trading", "Breakout Trading", "Catching expansions and avoiding fakeouts", "Intermediate"),
+  B("strategies", "trend-following", "Trend Following", "Riding the big moves with simple, robust rules", "Intermediate", "26-trend-following.md"),
+  B("strategies", "pullback-trading", "Pullback Trading", "Entering established trends at better prices", "Intermediate", "27-pullback-trading.md"),
+  B("strategies", "breakout-trading", "Breakout Trading", "Catching expansions and avoiding fakeouts", "Intermediate", "28-breakout-trading.md"),
   B("strategies", "range-trading", "Range Trading", "Buying floors and selling ceilings with discipline", "Intermediate"),
   B("strategies", "mean-reversion", "Mean Reversion", "Trading stretches back toward the average", "Advanced"),
   B("strategies", "scalping", "Scalping", "Very short-term trading, its costs and its demands", "Advanced"),
