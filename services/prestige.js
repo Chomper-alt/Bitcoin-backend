@@ -96,10 +96,15 @@ export async function prestige(userId, { activity = false } = {}) {
   return result;
 }
 
-/** The badge shown with a member's name: level number and name. */
+/** The badge shown with a member's name: level number and name. Never blocks sign-in. */
 export async function badgeFor(userId) {
-  const p = await prestige(userId);
-  return { level: p.level, name: p.name, xp: p.xp };
+  try {
+    const p = await prestige(userId);
+    return { level: p.level, name: p.name, xp: p.xp };
+  } catch (err) {
+    console.error("VIP badge error:", err.message);
+    return { level: 0, name: LEVELS[0].name, xp: 0 };
+  }
 }
 
 /** The member's chosen theme, if their level still unlocks it. */
