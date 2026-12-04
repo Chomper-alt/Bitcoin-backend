@@ -24,6 +24,7 @@ import signalRequestRoutes from "./routes/signalRequestRoutes.js";
 import academyRoutes from "./routes/academyRoutes.js";
 import mentorshipRoutes from "./routes/mentorshipRoutes.js";
 import practiceRoutes from "./routes/practiceRoutes.js";
+import reviewRoutes from "./routes/reviewRoutes.js";
 
 import path from "path";
 import { fileURLToPath } from "url";
@@ -148,6 +149,7 @@ app.use("/api/signals", signalRequestRoutes);
 app.use("/api/academy", academyRoutes);
 app.use("/api/mentorship", mentorshipRoutes);
 app.use("/api/practice", practiceRoutes);
+app.use("/api/reviews", reviewRoutes);
 
 // ---------------------------
 // 404 HANDLER

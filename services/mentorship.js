@@ -16,6 +16,7 @@ import { EXCHANGES, readExchangeRecord } from "./exchangeRecords.js";
 import { open, seal } from "../utils/secretBox.js";
 import { seatsFor } from "./mentorshipStudents.js";
 import { RECORD_LABELS, mentorPhoto, recordLevel, reviewActive } from "./mentorLabels.js";
+import { checkPublicText } from "../utils/publicText.js";
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const OPEN = ["submitted", "interview"];
@@ -27,23 +28,6 @@ const checkId = (id) => {
 
 const log = (actor, target, action, { application, reason, override = false } = {}) =>
   MentorshipLog.create({ actor, target, action, application, reason, override, at: new Date() });
-
-// ---------- Text students will see ----------
-// Mentors keep contact with students on the site (program rules), so profile text can't carry
-// links, emails, phone numbers, social handles or messaging apps.
-const CONTACT_PATTERNS = [
-  /https?:\/\//i,
-  /\bwww\./i,
-  /\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b/i,
-  /(^|\s)@[a-z0-9_.]{3,}/i,
-  /\b(t\.me|wa\.me|whats\s?app|telegram|snapchat|discord|instagram|tiktok|facebook)\b/i,
-];
-const hasPhoneNumber = (s) => (s.match(/[+\d][\d\s().-]{6,}\d/g) || []).some((m) => m.replace(/\D/g, "").length >= 9);
-function checkPublicText(value, label) {
-  if (CONTACT_PATTERNS.some((re) => re.test(value)) || hasPhoneNumber(value)) {
-    throw fail(400, `${label} can't include links, emails, phone numbers, social handles or messaging apps. Students contact mentors only on the site.`);
-  }
-}
 
 // ---------- Applicant ----------
 const recordView = (r) => ({
