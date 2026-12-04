@@ -59,9 +59,9 @@ export const BOOK_LIST = [
   B("technical-analysis", "multi-timeframe", "Multi-Timeframe Analysis", "Aligning the big picture with precise entries", "Intermediate", "20-multi-timeframe.md"),
   B("technical-analysis", "liquidity-structure", "Market Structure and Liquidity", "Swing structure, stop clusters and liquidity sweeps", "Advanced", "21-liquidity-structure.md"),
   B("technical-analysis", "divergence", "Divergence Trading", "When momentum disagrees with price", "Intermediate", "22-divergence.md"),
-  B("technical-analysis", "elliott-wave", "Elliott Wave Essentials", "Wave counts, rules and practical limits", "Advanced"),
-  B("technical-analysis", "ichimoku", "The Ichimoku Cloud", "A complete trend system in one indicator", "Advanced"),
-  B("technical-analysis", "vwap-pivots", "VWAP, Pivots and Session Levels", "Intraday reference prices professionals watch", "Advanced"),
+  B("technical-analysis", "elliott-wave", "Elliott Wave Essentials", "Wave counts, rules and practical limits", "Advanced", "23-elliott-wave.md"),
+  B("technical-analysis", "ichimoku", "The Ichimoku Cloud", "A complete trend system in one indicator", "Advanced", "24-ichimoku.md"),
+  B("technical-analysis", "vwap-pivots", "VWAP, Pivots and Session Levels", "Intraday reference prices professionals watch", "Advanced", "25-vwap-pivots.md"),
 
   // 3. Strategy Casebook (15)
   B("strategies", "trend-following", "Trend Following", "Riding the big moves with simple, robust rules", "Intermediate"),
