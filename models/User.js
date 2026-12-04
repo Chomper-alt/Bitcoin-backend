@@ -28,7 +28,8 @@ const userSchema = new mongoose.Schema(
 
 
 
-    vipLevel: { type: Number, default: 0 },   // permanent saved level
+    vipLevel: { type: Number, default: 0 },   // old points system; VIP is now worked out in services/prestige.js
+    vipTheme: { type: String }, // app theme chosen from those the member's VIP level unlocks
     vipPoints: { type: Number, default: 0 },  // points earned
 
     // ✅ Single-use signal redemption

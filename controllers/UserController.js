@@ -7,6 +7,7 @@ import PhoneToken from "../models/PhoneToken.js";
 import mongoose from "mongoose";
 import ProfilePhoto from "../models/ProfilePhoto.js";
 import { imageType, photoPath, profileImageUrl } from "../utils/profilePhoto.js";
+import { badgeFor, themeFor } from "../services/prestige.js";
 
 export const getMe = async (req, res) => {
   try {
@@ -14,19 +15,8 @@ export const getMe = async (req, res) => {
     if (!user) return res.status(404).json({ msg: "User not found" });
 
     const baseUrl = `${req.protocol}://${req.get("host")}`;
-    const vipLevel = user.vipLevel || 0;
-
-    const vipMap = [
-      "Beginner",
-      "Amateur",
-      "Senior",
-      "Talented",
-      "Expert",
-      "Professional",
-      "Master",
-      "Legendary",
-      "Eternal",
-    ];
+    // VIP is learning prestige, worked out from reading and practice (services/prestige.js).
+    const vip = await badgeFor(user._id);
 
     res.json({
       id: user._id,
@@ -39,10 +29,12 @@ export const getMe = async (req, res) => {
       role: user.role,
       isAdmin: user.role === "admin",
 
-      vipLevel: vipLevel,
-      vipLevelNumber: vipLevel,
-      vipTitle: vipMap[vipLevel],
-      vipBadge: vipMap[vipLevel],
+      vipLevel: vip.level,
+      vipLevelNumber: vip.level,
+      vipTitle: vip.name,
+      vipBadge: vip.name,
+      vipXp: vip.xp,
+      vipTheme: themeFor(user, vip.level),
 
       referralCode: user.referralCode,
       referredBy: user.referredBy,

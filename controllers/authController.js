@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import nodemailer from "nodemailer";
 import { handleReferralEvent } from "../utils/vipHelper.js";
+import { badgeFor, themeFor } from "../services/prestige.js";
 import { accountBlocked, blacklistToken } from "../middleware/authMiddleware.js";
 import { profileImageUrl } from "../utils/profilePhoto.js";
 
@@ -119,21 +120,8 @@ export const login = async (req, res) => {
     // Build base URL
     const baseUrl = `${req.protocol}://${req.get("host")}`;
 
-    // VIP names mapped by level
-    const vipNames = [
-      "Beginner",
-      "Amateur",
-      "Senior",
-      "Talented",
-      "Expert",
-      "Professional",
-      "Master",
-      "Legendary",
-      "Eternal",
-    ];
-
-    const vipLevelNumber = user.vipLevel ?? 0;
-    const vipTitle = vipNames[vipLevelNumber] || "Beginner";
+    // VIP is learning prestige, worked out from reading and practice (services/prestige.js).
+    const vip = await badgeFor(user._id);
 
     res.status(200).json({
       success: true,
@@ -149,13 +137,12 @@ export const login = async (req, res) => {
         country: user.country?.name || "",
         countryCode: user.country?.code || "",
 
-        // VIP — synced with backend numeric system
-        vipLevel: vipLevelNumber,
-        vipLevelNumber: vipLevelNumber,
-        vipTitle: vipTitle,
-        vipBadge: vipTitle,
-
-        vipPoints: user.vipPoints || 0,
+        vipLevel: vip.level,
+        vipLevelNumber: vip.level,
+        vipTitle: vip.name,
+        vipBadge: vip.name,
+        vipXp: vip.xp,
+        vipTheme: themeFor(user, vip.level),
 
         referralCode: user.referralCode || "",
         referredBy: user.referredBy || null,
