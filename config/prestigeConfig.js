@@ -18,7 +18,7 @@ export const LEVELS = [
   { level: 2, name: "Senior", xp: 1000, theme: "indigo" },
   { level: 3, name: "Talented", xp: 2500, theme: "violet" },
   { level: 4, name: "Expert", xp: 5000, theme: "amber" },
-  { level: 5, name: "Professional", xp: 10000, theme: "rose" },
+  { level: 5, name: "Professional", xp: 10000, theme: "magenta" },
   { level: 6, name: "Master", xp: 17500, theme: "gold" },
   { level: 7, name: "Legendary", xp: 27500, theme: "aurora" },
   { level: 8, name: "Eternal", xp: 40000, theme: "eternal" },
