@@ -51,7 +51,7 @@ export const ACADEMY_TERMS = {
   ],
 };
 
-// Free books (whole books, including PDFs) are set in academy/catalog.js: FREE_BOOK_IDS.
+// Free books (Track 1, including PDFs) are set in academy/catalog.js: FREE_TRACKS.
 // Unlocking five books at a time is in services/academyReading.js.
 
 // Block explorers with the same (Esplora) API, tried in order: if one is down or blocked,

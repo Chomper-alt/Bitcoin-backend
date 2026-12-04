@@ -27,8 +27,9 @@ export const TRACKS = [
   { id: "practical", title: "Safety and Practical", description: "Protecting your money, accounts and records." },
 ];
 
-// Books 1–3 are free for everyone signed in, including PDFs.
-export const FREE_BOOK_IDS = ["markets", "how-trades-work", "reading-charts"];
+// Track 1 (Foundations) is free for everyone signed in, including PDFs. Free books still open
+// five at a time, like every other book (services/academyReading.js).
+export const FREE_TRACKS = 1;
 
 const B = (track, id, title, subtitle, level, file) => ({ track, id, title, subtitle, level, file });
 
@@ -188,7 +189,7 @@ export const BOOKS = BOOK_LIST.map((meta, i) => {
     title: meta.title,
     subtitle: meta.subtitle,
     level: meta.level,
-    free: FREE_BOOK_IDS.includes(meta.id),
+    free: TRACKS.findIndex((t) => t.id === meta.track) < FREE_TRACKS,
     published: Boolean(meta.file),
     intro: "",
     chapters: [],
