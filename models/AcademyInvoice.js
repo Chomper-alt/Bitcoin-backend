@@ -20,7 +20,9 @@ const academyInvoiceSchema = new mongoose.Schema(
     // What the invoice pays for: an Academy plan, or a mentorship enrolment.
     product: { type: String, enum: ["academy", "mentorship"], default: "academy" },
     enrolment: { type: mongoose.Schema.Types.ObjectId, ref: "MentorshipEnrolment" },
-    priceUsd: { type: Number, required: true },
+    priceUsd: { type: Number, required: true }, // what the buyer pays, after any referral discount
+    listPriceUsd: { type: Number }, // the plan's normal price
+    discountPct: { type: Number, default: 0 }, // referral discount applied, in percent
     btcUsd: { type: Number, required: true }, // exchange rate locked at creation
     amountSats: { type: Number, required: true },
     chain: { type: String, required: true },

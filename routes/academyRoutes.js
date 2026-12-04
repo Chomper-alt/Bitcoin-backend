@@ -3,7 +3,7 @@
 // Bitcoin invoices and access.
 import express from "express";
 import { protect, adminOnly } from "../middleware/authMiddleware.js";
-import { catalogSummary, getBook, isFreeBook, pdfFileName, pdfPath } from "../academy/catalog.js";
+import { FREE_TRACKS, catalogSummary, getBook, isFreeBook, pdfFileName, pdfPath } from "../academy/catalog.js";
 import { ACADEMY_PLANS, ACADEMY_TERMS, academySettings } from "../config/academyConfig.js";
 import {
   canCheckout,
@@ -15,6 +15,7 @@ import {
   walletCheck,
 } from "../services/academyPayments.js";
 import { getLivePrice } from "../utils/marketPrice.js";
+import { referralDiscount, withDiscount } from "../services/referrals.js";
 import { inPlanTracks, readingState, recordFinished, recordOpened } from "../services/academyReading.js";
 import { stampedPdf } from "../utils/pdfStamp.js";
 
@@ -29,9 +30,17 @@ const send = (res, err) => res.status(err.status || 500).json({ message: err.sta
 // download PDFs of unlocked books, marked with the member's account ID.
 const isAdmin = (user) => user?.role === "admin";
 
-// The reading state for this member's plan: only the plan's tracks are in the sequence.
+// The reading state for this member: the plan's tracks are in the sequence, or the free
+// track (Track 1) without a plan. Free books open five at a time too.
 const memberReading = (req, access) =>
-  readingState(req.user._id, { allOpen: isAdmin(req.user), maxTracks: access.active ? access.tracks : null });
+  readingState(req.user._id, { allOpen: isAdmin(req.user), maxTracks: access.active ? access.tracks : FREE_TRACKS });
+
+// A free book: no plan needed, but it must be open in the member's reading sequence.
+async function freeBookBlock(req, book) {
+  const reading = await memberReading(req, await getAccess(req.user._id));
+  if (reading.openBooks.includes(book.id)) return null;
+  return { status: 423, body: { message: "This book opens after you finish the books before it", locked: true, reason: "sequence", nextUnlockAt: reading.nextUnlockAt } };
+}
 
 router.get("/catalog", async (req, res) => {
   const access = await getAccess(req.user._id);
@@ -68,7 +77,14 @@ async function readableChapter(req, res) {
     res.status(404).json({ message: "Chapter not found" });
     return null;
   }
-  if (isFreeBook(book)) return { book, chapter, free: true };
+  if (isFreeBook(book)) {
+    const blocked = await freeBookBlock(req, book);
+    if (blocked) {
+      res.status(blocked.status).json(blocked.body);
+      return null;
+    }
+    return { book, chapter, free: true };
+  }
   const check = await memberBookBlock(req, book);
   if (check.status) {
     res.status(check.status).json(check.body);
@@ -109,7 +125,11 @@ router.post("/books/:bookId/chapters/:slug/read", async (req, res) => {
 router.get("/books/:bookId/pdf", async (req, res) => {
   const book = getBook(req.params.bookId);
   if (!book?.hasPdf) return res.status(404).json({ message: "PDF not found" });
-  if (isFreeBook(book)) return res.download(pdfPath(book), pdfFileName(book));
+  if (isFreeBook(book)) {
+    const blocked = await freeBookBlock(req, book);
+    if (blocked) return res.status(blocked.status).json(blocked.body);
+    return res.download(pdfPath(book), pdfFileName(book));
+  }
 
   const check = await memberBookBlock(req, book);
   if (check.status) return res.status(check.status).json(check.body);
@@ -143,14 +163,16 @@ router.get("/plans", async (req, res) => {
   } catch {
     /* plans still show in USD */
   }
+  const discount = await referralDiscount(req.user);
   res.json({
     available: canCheckout(req.user, settings),
     testMode: settings.enabled && settings.testMode,
     chain: settings.enabled ? settings.chain : null,
     btcUsd,
-    plans: Object.values(ACADEMY_PLANS).map((p) => ({
+    referralDiscount: discount.pct,
+    plans: withDiscount(Object.values(ACADEMY_PLANS), discount.pct).map((p) => ({
       ...p,
-      approxBtc: btcUsd ? ((p.priceUsd / btcUsd) * settings.testAmountScale).toFixed(8) : null,
+      approxBtc: btcUsd ? ((p.finalUsd / btcUsd) * settings.testAmountScale).toFixed(8) : null,
     })),
     terms: ACADEMY_TERMS,
     confirmations: settings.confirmations,
