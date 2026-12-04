@@ -15,6 +15,7 @@ import {
   walletCheck,
 } from "../services/academyPayments.js";
 import { getLivePrice } from "../utils/marketPrice.js";
+import { referralDiscount, withDiscount } from "../services/referrals.js";
 import { inPlanTracks, readingState, recordFinished, recordOpened } from "../services/academyReading.js";
 import { stampedPdf } from "../utils/pdfStamp.js";
 
@@ -143,14 +144,16 @@ router.get("/plans", async (req, res) => {
   } catch {
     /* plans still show in USD */
   }
+  const discount = await referralDiscount(req.user);
   res.json({
     available: canCheckout(req.user, settings),
     testMode: settings.enabled && settings.testMode,
     chain: settings.enabled ? settings.chain : null,
     btcUsd,
-    plans: Object.values(ACADEMY_PLANS).map((p) => ({
+    referralDiscount: discount.pct,
+    plans: withDiscount(Object.values(ACADEMY_PLANS), discount.pct).map((p) => ({
       ...p,
-      approxBtc: btcUsd ? ((p.priceUsd / btcUsd) * settings.testAmountScale).toFixed(8) : null,
+      approxBtc: btcUsd ? ((p.finalUsd / btcUsd) * settings.testAmountScale).toFixed(8) : null,
     })),
     terms: ACADEMY_TERMS,
     confirmations: settings.confirmations,

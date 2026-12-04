@@ -16,6 +16,7 @@ import { ACADEMY_PLANS, ACADEMY_TERMS, academySettings } from "../config/academy
 import { MENTORSHIP_PLANS, STUDENT_TERMS } from "../config/mentorshipConfig.js";
 import { deriveReceiveAddress } from "../utils/btcAddress.js";
 import { getLivePrice } from "../utils/marketPrice.js";
+import { discounted, referralDiscount } from "./referrals.js";
 
 const SATS = 100_000_000;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -99,6 +100,8 @@ const publicInvoice = (inv, settings) => ({
   product: inv.product || "academy",
   planLabel: planLabel(inv),
   priceUsd: inv.priceUsd,
+  listPriceUsd: inv.listPriceUsd ?? inv.priceUsd,
+  discountPct: inv.discountPct || 0,
   btcUsd: inv.btcUsd,
   amountSats: inv.amountSats,
   amountBtc: (inv.amountSats / SATS).toFixed(8),
@@ -162,6 +165,10 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
   if (!plan) throw httpError(400, "Unknown plan");
   if (acceptTerms !== true) throw httpError(400, "Please accept the terms to continue");
 
+  // The referral discount is fixed when the invoice is made.
+  const { pct } = await referralDiscount(user);
+  const priceUsd = discounted(plan.priceUsd, pct);
+
   const now = new Date();
   const open = await AcademyInvoice.findOne({
     user: userId,
@@ -171,7 +178,8 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
     ...(enrolment ? { enrolment } : {}),
   }).sort({ createdAt: -1 });
   if (open) {
-    if (open.plan === planId) return publicInvoice(open, settings);
+    // Same plan and price: show the same invoice. A bigger discount since then gets a fresh one.
+    if (open.plan === planId && (open.discountPct || 0) === pct) return publicInvoice(open, settings);
     if (open.payments.length) throw httpError(409, "A payment for your current invoice is already in progress");
     open.status = "superseded";
     await open.save();
@@ -187,14 +195,16 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
   const reused = await reusableAddress(userId, settings, client);
   const addressIndex = reused ? reused.addressIndex : await nextAddressIndex(settings);
   const address = reused ? reused.address : deriveReceiveAddress(settings.xpub, addressIndex).address;
-  const amountSats = Math.ceil((plan.priceUsd / quote.price) * SATS * settings.testAmountScale);
+  const amountSats = Math.ceil((priceUsd / quote.price) * SATS * settings.testAmountScale);
 
   const invoice = await AcademyInvoice.create({
     user: userId,
     plan: plan.id,
     product,
     ...(enrolment ? { enrolment } : {}),
-    priceUsd: plan.priceUsd,
+    priceUsd,
+    listPriceUsd: plan.priceUsd,
+    discountPct: pct,
     btcUsd: quote.price,
     amountSats,
     chain: settings.chain,

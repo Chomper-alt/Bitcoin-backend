@@ -18,6 +18,7 @@ import { practiceSummary } from "./practiceTrading.js";
 import { academySettings } from "../config/academyConfig.js";
 import { MENTORSHIP_PLANS, MENTORSHIP_RULES, STUDENT_REQUIREMENTS, STUDENT_TERMS } from "../config/mentorshipConfig.js";
 import { canCheckout, createInvoice, currentInvoice, onInvoicePaid } from "./academyPayments.js";
+import { referralDiscount, withDiscount } from "./referrals.js";
 
 const DAY = 86400000;
 const LAPSE_DAYS = 30;
@@ -185,11 +186,13 @@ async function currentEnrolment(userId) {
 export async function studentHome(user) {
   const e = (await currentEnrolment(user._id)) || (await MentorshipEnrolment.findOne({ student: user._id }).sort({ updatedAt: -1 }));
   const mentor = e ? await User.findById(e.mentor).select("firstName lastName mentorship profileImage") : null;
+  const discount = await referralDiscount(user);
   return {
     eligibility: await eligibility(user),
     enrolment: e ? enrolmentView(e, { mentor }) : null,
     invoice: e && ["awaiting-payment", "active"].includes(e.status) ? await currentInvoice(user._id, { product: "mentorship", enrolment: e._id }) : null,
-    plans: Object.values(MENTORSHIP_PLANS),
+    referralDiscount: discount.pct,
+    plans: withDiscount(Object.values(MENTORSHIP_PLANS), discount.pct),
     payments: { open: canCheckout(user), testMode: academySettings().testMode },
     terms: STUDENT_TERMS,
     rules: MENTORSHIP_RULES,
