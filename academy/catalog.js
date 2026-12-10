@@ -84,9 +84,9 @@ export const BOOK_LIST = [
   B("risk", "position-sizing", "Position Sizing Methods", "Fixed fractional, volatility-based and more", "Essential", "41-position-sizing.md"),
   B("risk", "stop-loss-techniques", "Stop-Loss Techniques", "Structure, volatility, time and trailing stops", "Essential", "42-stop-loss-techniques.md"),
   B("risk", "exits", "Exits and Trade Management", "Targets, partials, break-even and letting winners run", "Essential", "43-exits.md"),
-  B("risk", "drawdowns", "Drawdowns and Recovery", "Surviving bad runs and coming back stronger", "Essential"),
-  B("risk", "correlation", "Correlation and Portfolio Risk", "When many trades are really one trade", "Advanced"),
-  B("risk", "kelly", "Kelly, Fixed Fractional and Optimal Risk", "How much to risk, mathematically and practically", "Advanced"),
+  B("risk", "drawdowns", "Drawdowns and Recovery", "Surviving bad runs and coming back stronger", "Essential", "44-drawdowns.md"),
+  B("risk", "correlation", "Correlation and Portfolio Risk", "When many trades are really one trade", "Advanced", "45-correlation.md"),
+  B("risk", "kelly", "Kelly, Fixed Fractional and Optimal Risk", "How much to risk, mathematically and practically", "Advanced", "46-kelly-optimal-risk.md"),
   B("risk", "leverage", "Leverage Without Ruin", "Using margin without letting it use you", "Essential"),
   B("risk", "risk-of-ruin", "The Mathematics of Ruin", "Probability, streaks and why size decides survival", "Advanced"),
 
