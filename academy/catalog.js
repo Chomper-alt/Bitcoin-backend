@@ -76,9 +76,9 @@ export const BOOK_LIST = [
   B("strategies", "news-trading", "Trading Around the News", "Before, during and after scheduled events", "Advanced", "35-news-trading.md"),
   B("strategies", "gap-trading", "Gap Trading", "Opening gaps in stocks and weekend moves in crypto", "Advanced", "36-gap-trading.md"),
   B("strategies", "momentum-trading", "Momentum Trading", "Joining strength and exiting before it fades", "Intermediate", "37-momentum-trading.md"),
-  B("strategies", "counter-trend", "Counter-Trend Trading", "Fading exhaustion, carefully", "Advanced"),
-  B("strategies", "session-trading", "Session Trading", "Asian, London and New York session behaviour", "Intermediate"),
-  B("strategies", "build-a-strategy", "Building Your Own Strategy", "From idea to tested, written rules", "Advanced"),
+  B("strategies", "counter-trend", "Counter-Trend Trading", "Fading exhaustion, carefully", "Advanced", "38-counter-trend.md"),
+  B("strategies", "session-trading", "Session Trading", "Asian, London and New York session behaviour", "Intermediate", "39-session-trading.md"),
+  B("strategies", "build-a-strategy", "Building Your Own Strategy", "From idea to tested, written rules", "Advanced", "40-build-a-strategy.md"),
 
   // 4. Risk and Money Management (8)
   B("risk", "position-sizing", "Position Sizing Methods", "Fixed fractional, volatility-based and more", "Essential"),
