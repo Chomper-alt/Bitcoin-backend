@@ -256,11 +256,11 @@ Here is a complete, simple trend-following system that brings the previous chapt
 ### A sequence of trades
 
 > **Example:** Five consecutive trades from the system, in R:
-> 1. Breakout fails within a week; stopped out: **−1R**
-> 2. Breakout runs a little, then closes below the 20-day low: **−0.6R**
-> 3. Breakout fails: **−1R**
-> 4. Small trend, exited near entry: **−0.1R**
-> 5. The BTC trend from the earlier chapters: **+3.4R**
+> - Trade 1: Breakout fails within a week; stopped out: **−1R**
+> - Trade 2: Breakout runs a little, then closes below the 20-day low: **−0.6R**
+> - Trade 3: Breakout fails: **−1R**
+> - Trade 4: Small trend, exited near entry: **−0.1R**
+> - Trade 5: The BTC trend from the earlier chapters: **+3.4R**
 >
 > Net result: **+0.7R**. Four of the five trades lost money, and the sequence was still profitable. A trader who stopped after trade 3 would have locked in the losses and missed the trade that paid for them.
 
