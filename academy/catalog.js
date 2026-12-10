@@ -81,9 +81,9 @@ export const BOOK_LIST = [
   B("strategies", "build-a-strategy", "Building Your Own Strategy", "From idea to tested, written rules", "Advanced", "40-build-a-strategy.md"),
 
   // 4. Risk and Money Management (8)
-  B("risk", "position-sizing", "Position Sizing Methods", "Fixed fractional, volatility-based and more", "Essential"),
-  B("risk", "stop-loss-techniques", "Stop-Loss Techniques", "Structure, volatility, time and trailing stops", "Essential"),
-  B("risk", "exits", "Exits and Trade Management", "Targets, partials, break-even and letting winners run", "Essential"),
+  B("risk", "position-sizing", "Position Sizing Methods", "Fixed fractional, volatility-based and more", "Essential", "41-position-sizing.md"),
+  B("risk", "stop-loss-techniques", "Stop-Loss Techniques", "Structure, volatility, time and trailing stops", "Essential", "42-stop-loss-techniques.md"),
+  B("risk", "exits", "Exits and Trade Management", "Targets, partials, break-even and letting winners run", "Essential", "43-exits.md"),
   B("risk", "drawdowns", "Drawdowns and Recovery", "Surviving bad runs and coming back stronger", "Essential"),
   B("risk", "correlation", "Correlation and Portfolio Risk", "When many trades are really one trade", "Advanced"),
   B("risk", "kelly", "Kelly, Fixed Fractional and Optimal Risk", "How much to risk, mathematically and practically", "Advanced"),
