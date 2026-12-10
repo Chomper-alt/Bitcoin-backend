@@ -92,9 +92,9 @@ export const BOOK_LIST = [
 
   // 5. Psychology and Performance (8)
   B("psychology", "discipline", "Discipline by Design", "Building rules and habits that hold under pressure", "Essential", "49-discipline-by-design.md"),
-  B("psychology", "journal", "The Trading Journal in Depth", "What to record and how to learn from it", "Essential"),
-  B("psychology", "biases", "Cognitive Biases in Trading", "The mental shortcuts that cost traders money", "Essential"),
-  B("psychology", "losses", "Handling Losses", "Accepting, reviewing and recovering from losing trades", "Essential"),
+  B("psychology", "journal", "The Trading Journal in Depth", "What to record and how to learn from it", "Essential", "50-trading-journal.md"),
+  B("psychology", "biases", "Cognitive Biases in Trading", "The mental shortcuts that cost traders money", "Essential", "51-cognitive-biases.md"),
+  B("psychology", "losses", "Handling Losses", "Accepting, reviewing and recovering from losing trades", "Essential", "52-handling-losses.md"),
   B("psychology", "routines", "Routines of Consistent Traders", "Preparation, execution and review cycles", "Intermediate"),
   B("psychology", "performance-stats", "Measuring Your Performance", "The statistics that show whether you are improving", "Intermediate"),
   B("psychology", "confidence", "Building Real Confidence", "Earning trust in your process with evidence", "Intermediate"),
