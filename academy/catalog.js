@@ -87,11 +87,11 @@ export const BOOK_LIST = [
   B("risk", "drawdowns", "Drawdowns and Recovery", "Surviving bad runs and coming back stronger", "Essential", "44-drawdowns.md"),
   B("risk", "correlation", "Correlation and Portfolio Risk", "When many trades are really one trade", "Advanced", "45-correlation.md"),
   B("risk", "kelly", "Kelly, Fixed Fractional and Optimal Risk", "How much to risk, mathematically and practically", "Advanced", "46-kelly-optimal-risk.md"),
-  B("risk", "leverage", "Leverage Without Ruin", "Using margin without letting it use you", "Essential"),
-  B("risk", "risk-of-ruin", "The Mathematics of Ruin", "Probability, streaks and why size decides survival", "Advanced"),
+  B("risk", "leverage", "Leverage Without Ruin", "Using margin without letting it use you", "Essential", "47-leverage.md"),
+  B("risk", "risk-of-ruin", "The Mathematics of Ruin", "Probability, streaks and why size decides survival", "Advanced", "48-mathematics-of-ruin.md"),
 
   // 5. Psychology and Performance (8)
-  B("psychology", "discipline", "Discipline by Design", "Building rules and habits that hold under pressure", "Essential"),
+  B("psychology", "discipline", "Discipline by Design", "Building rules and habits that hold under pressure", "Essential", "49-discipline-by-design.md"),
   B("psychology", "journal", "The Trading Journal in Depth", "What to record and how to learn from it", "Essential"),
   B("psychology", "biases", "Cognitive Biases in Trading", "The mental shortcuts that cost traders money", "Essential"),
   B("psychology", "losses", "Handling Losses", "Accepting, reviewing and recovering from losing trades", "Essential"),
