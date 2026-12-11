@@ -120,9 +120,9 @@ export const BOOK_LIST = [
 
   // 7. Derivatives (8)
   B("derivatives", "futures", "Futures Basics", "Contracts, expiry, margin and settlement", "Intermediate", "73-futures-basics.md"),
-  B("derivatives", "perpetuals", "Perpetual Swaps and Funding", "The most traded crypto derivative, explained", "Intermediate"),
-  B("derivatives", "options-basics", "Options Basics", "Calls, puts, premiums and payoffs", "Intermediate"),
-  B("derivatives", "options-greeks", "The Options Greeks", "Delta, gamma, theta, vega and what they mean for you", "Advanced"),
+  B("derivatives", "perpetuals", "Perpetual Swaps and Funding", "The most traded crypto derivative, explained", "Intermediate", "74-perpetual-swaps-funding.md"),
+  B("derivatives", "options-basics", "Options Basics", "Calls, puts, premiums and payoffs", "Intermediate", "75-options-basics.md"),
+  B("derivatives", "options-greeks", "The Options Greeks", "Delta, gamma, theta, vega and what they mean for you", "Advanced", "76-options-greeks.md"),
   B("derivatives", "options-strategies", "Options Strategies", "Spreads, covered calls and protective positions", "Advanced"),
   B("derivatives", "hedging", "Hedging", "Reducing risk on positions you already hold", "Advanced"),
   B("derivatives", "margin-liquidation", "Margin and Liquidation", "How leveraged accounts are closed, and how to avoid it", "Essential"),
