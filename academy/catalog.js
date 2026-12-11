@@ -126,11 +126,11 @@ export const BOOK_LIST = [
   B("derivatives", "options-strategies", "Options Strategies", "Spreads, covered calls and protective positions", "Advanced", "77-options-strategies.md"),
   B("derivatives", "hedging", "Hedging", "Reducing risk on positions you already hold", "Advanced", "78-hedging.md"),
   B("derivatives", "margin-liquidation", "Margin and Liquidation", "How leveraged accounts are closed, and how to avoid it", "Essential", "79-margin-liquidation.md"),
-  B("derivatives", "spreads-basis", "Spreads and Basis Trading", "Trading the gap between related prices", "Advanced"),
+  B("derivatives", "spreads-basis", "Spreads and Basis Trading", "Trading the gap between related prices", "Advanced", "80-spreads-basis-trading.md"),
 
   // 8. Fundamentals and Macro (8)
-  B("macro", "economic-indicators", "Economic Indicators", "GDP, employment, PMIs and what markets watch", "Intermediate"),
-  B("macro", "monetary-policy", "Central Banks and Monetary Policy", "How rate decisions ripple through markets", "Intermediate"),
+  B("macro", "economic-indicators", "Economic Indicators", "GDP, employment, PMIs and what markets watch", "Intermediate", "81-economic-indicators.md"),
+  B("macro", "monetary-policy", "Central Banks and Monetary Policy", "How rate decisions ripple through markets", "Intermediate", "82-monetary-policy.md"),
   B("macro", "inflation", "Inflation", "Measuring it, causes and its effect on assets", "Intermediate"),
   B("macro", "economic-calendar", "Using the Economic Calendar", "Planning trades around scheduled data", "Beginner"),
   B("macro", "intermarket", "Intermarket Analysis", "How stocks, bonds, dollar and commodities interact", "Advanced"),
