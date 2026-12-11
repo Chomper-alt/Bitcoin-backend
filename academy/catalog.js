@@ -98,11 +98,11 @@ export const BOOK_LIST = [
   B("psychology", "routines", "Routines of Consistent Traders", "Preparation, execution and review cycles", "Intermediate", "53-routines.md"),
   B("psychology", "performance-stats", "Measuring Your Performance", "The statistics that show whether you are improving", "Intermediate", "54-measuring-performance.md"),
   B("psychology", "confidence", "Building Real Confidence", "Earning trust in your process with evidence", "Intermediate", "55-building-confidence.md"),
-  B("psychology", "trading-business", "Trading as a Business", "Capital, costs, goals and sustainability", "Advanced"),
+  B("psychology", "trading-business", "Trading as a Business", "Capital, costs, goals and sustainability", "Advanced", "56-trading-business.md"),
 
   // 6. Markets (16)
-  B("markets", "bitcoin", "Bitcoin Explained", "How Bitcoin works and what moves its price", "Beginner"),
-  B("markets", "ethereum", "Ethereum and Smart Contracts", "The platform, its token and its economics", "Intermediate"),
+  B("markets", "bitcoin", "Bitcoin Explained", "How Bitcoin works and what moves its price", "Beginner", "57-bitcoin-explained.md"),
+  B("markets", "ethereum", "Ethereum and Smart Contracts", "The platform, its token and its economics", "Intermediate", "58-ethereum.md"),
   B("markets", "tokenomics", "Altcoins and Tokenomics", "Supply, unlocks, incentives and red flags", "Intermediate"),
   B("markets", "stablecoins", "Stablecoins", "How they hold their value, and how they fail", "Intermediate"),
   B("markets", "on-chain", "On-Chain Analysis", "Reading blockchain data for market insight", "Advanced"),
