@@ -115,11 +115,11 @@ export const BOOK_LIST = [
   B("markets", "indices", "Indices and Sectors", "Market-wide moves and sector rotation", "Intermediate", "68-indices-sectors.md"),
   B("markets", "gold", "Gold and Precious Metals", "Safe havens, real rates and the dollar", "Intermediate", "69-gold-precious-metals.md"),
   B("markets", "energy", "Oil and Energy Markets", "Supply, demand, inventories and geopolitics", "Intermediate", "70-oil-energy-markets.md"),
-  B("markets", "bonds", "Bonds and Interest Rates", "Yields, curves and why they move everything", "Intermediate"),
-  B("markets", "comparing-markets", "Choosing Your Market", "Matching a market to your schedule and style", "Beginner"),
+  B("markets", "bonds", "Bonds and Interest Rates", "Yields, curves and why they move everything", "Intermediate", "71-bonds-interest-rates.md"),
+  B("markets", "comparing-markets", "Choosing Your Market", "Matching a market to your schedule and style", "Beginner", "72-choosing-your-market.md"),
 
   // 7. Derivatives (8)
-  B("derivatives", "futures", "Futures Basics", "Contracts, expiry, margin and settlement", "Intermediate"),
+  B("derivatives", "futures", "Futures Basics", "Contracts, expiry, margin and settlement", "Intermediate", "73-futures-basics.md"),
   B("derivatives", "perpetuals", "Perpetual Swaps and Funding", "The most traded crypto derivative, explained", "Intermediate"),
   B("derivatives", "options-basics", "Options Basics", "Calls, puts, premiums and payoffs", "Intermediate"),
   B("derivatives", "options-greeks", "The Options Greeks", "Delta, gamma, theta, vega and what they mean for you", "Advanced"),
