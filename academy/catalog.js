@@ -123,9 +123,9 @@ export const BOOK_LIST = [
   B("derivatives", "perpetuals", "Perpetual Swaps and Funding", "The most traded crypto derivative, explained", "Intermediate", "74-perpetual-swaps-funding.md"),
   B("derivatives", "options-basics", "Options Basics", "Calls, puts, premiums and payoffs", "Intermediate", "75-options-basics.md"),
   B("derivatives", "options-greeks", "The Options Greeks", "Delta, gamma, theta, vega and what they mean for you", "Advanced", "76-options-greeks.md"),
-  B("derivatives", "options-strategies", "Options Strategies", "Spreads, covered calls and protective positions", "Advanced"),
-  B("derivatives", "hedging", "Hedging", "Reducing risk on positions you already hold", "Advanced"),
-  B("derivatives", "margin-liquidation", "Margin and Liquidation", "How leveraged accounts are closed, and how to avoid it", "Essential"),
+  B("derivatives", "options-strategies", "Options Strategies", "Spreads, covered calls and protective positions", "Advanced", "77-options-strategies.md"),
+  B("derivatives", "hedging", "Hedging", "Reducing risk on positions you already hold", "Advanced", "78-hedging.md"),
+  B("derivatives", "margin-liquidation", "Margin and Liquidation", "How leveraged accounts are closed, and how to avoid it", "Essential", "79-margin-liquidation.md"),
   B("derivatives", "spreads-basis", "Spreads and Basis Trading", "Trading the gap between related prices", "Advanced"),
 
   // 8. Fundamentals and Macro (8)
