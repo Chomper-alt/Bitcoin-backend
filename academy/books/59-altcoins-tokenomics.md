@@ -276,7 +276,7 @@ Some new tokens advertise that their liquidity is "locked", meaning the pool can
 
 ### Protecting yourself
 
-Check contract addresses against official sources, avoid tokens you can't research, never connect a wallet to unknown sites and treat urgency as a warning sign (Book 10). On the demo account, you can practise trading altcoin price action without any of these risks.
+Check contract addresses against official sources, avoid tokens you can't research, never connect a wallet to unknown sites and treat urgency as a warning sign (Book 10). If a token or offer seems too good to be true, assume it is, and walk away.
 
 > **Practice:** Choose a recently launched token. Check it against both red-flag lists and record how many warning signs you find.
 
