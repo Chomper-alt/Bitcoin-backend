@@ -103,9 +103,9 @@ export const BOOK_LIST = [
   // 6. Markets (16)
   B("markets", "bitcoin", "Bitcoin Explained", "How Bitcoin works and what moves its price", "Beginner", "57-bitcoin-explained.md"),
   B("markets", "ethereum", "Ethereum and Smart Contracts", "The platform, its token and its economics", "Intermediate", "58-ethereum.md"),
-  B("markets", "tokenomics", "Altcoins and Tokenomics", "Supply, unlocks, incentives and red flags", "Intermediate"),
-  B("markets", "stablecoins", "Stablecoins", "How they hold their value, and how they fail", "Intermediate"),
-  B("markets", "on-chain", "On-Chain Analysis", "Reading blockchain data for market insight", "Advanced"),
+  B("markets", "tokenomics", "Altcoins and Tokenomics", "Supply, unlocks, incentives and red flags", "Intermediate", "59-altcoins-tokenomics.md"),
+  B("markets", "stablecoins", "Stablecoins", "How they hold their value, and how they fail", "Intermediate", "60-stablecoins.md"),
+  B("markets", "on-chain", "On-Chain Analysis", "Reading blockchain data for market insight", "Advanced", "61-on-chain-analysis.md"),
   B("markets", "defi", "DeFi Fundamentals", "Exchanges, lending and yields without intermediaries", "Advanced"),
   B("markets", "forex-fundamentals", "Forex Fundamentals", "How currency markets work", "Beginner"),
   B("markets", "currency-pairs", "Currency Pairs and Sessions", "Majors, crosses, pips and the trading day", "Intermediate"),
