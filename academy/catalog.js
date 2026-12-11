@@ -134,9 +134,9 @@ export const BOOK_LIST = [
   B("macro", "inflation", "Inflation", "Measuring it, causes and its effect on assets", "Intermediate", "83-inflation.md"),
   B("macro", "economic-calendar", "Using the Economic Calendar", "Planning trades around scheduled data", "Beginner", "84-economic-calendar.md"),
   B("macro", "intermarket", "Intermarket Analysis", "How stocks, bonds, dollar and commodities interact", "Advanced", "85-intermarket-analysis.md"),
-  B("macro", "sentiment", "Sentiment Analysis", "Positioning, surveys and crowd extremes", "Intermediate"),
-  B("macro", "business-cycles", "Business Cycles", "Expansion, slowdown, recession and recovery", "Intermediate"),
-  B("macro", "geopolitics", "Geopolitics and Markets", "Elections, conflict and policy shocks", "Intermediate"),
+  B("macro", "sentiment", "Sentiment Analysis", "Positioning, surveys and crowd extremes", "Intermediate", "86-sentiment-analysis.md"),
+  B("macro", "business-cycles", "Business Cycles", "Expansion, slowdown, recession and recovery", "Intermediate", "87-business-cycles.md"),
+  B("macro", "geopolitics", "Geopolitics and Markets", "Elections, conflict and policy shocks", "Intermediate", "88-geopolitics-markets.md"),
 
   // 9. Advanced and Professional (8)
   B("advanced", "backtesting", "Backtesting Properly", "Avoiding the traps that make bad strategies look good", "Advanced"),
