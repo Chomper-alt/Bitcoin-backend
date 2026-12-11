@@ -112,9 +112,9 @@ export const BOOK_LIST = [
   B("markets", "central-banks-fx", "Central Banks and Currencies", "Rates, policy and exchange-rate moves", "Intermediate", "65-central-banks-currencies.md"),
   B("markets", "stocks", "How Stocks Work", "Shares, exchanges, dividends and valuation basics", "Beginner", "66-how-stocks-work.md"),
   B("markets", "earnings", "Earnings and Company Results", "Reading reports and trading the reaction", "Intermediate", "67-earnings-company-results.md"),
-  B("markets", "indices", "Indices and Sectors", "Market-wide moves and sector rotation", "Intermediate"),
-  B("markets", "gold", "Gold and Precious Metals", "Safe havens, real rates and the dollar", "Intermediate"),
-  B("markets", "energy", "Oil and Energy Markets", "Supply, demand, inventories and geopolitics", "Intermediate"),
+  B("markets", "indices", "Indices and Sectors", "Market-wide moves and sector rotation", "Intermediate", "68-indices-sectors.md"),
+  B("markets", "gold", "Gold and Precious Metals", "Safe havens, real rates and the dollar", "Intermediate", "69-gold-precious-metals.md"),
+  B("markets", "energy", "Oil and Energy Markets", "Supply, demand, inventories and geopolitics", "Intermediate", "70-oil-energy-markets.md"),
   B("markets", "bonds", "Bonds and Interest Rates", "Yields, curves and why they move everything", "Intermediate"),
   B("markets", "comparing-markets", "Choosing Your Market", "Matching a market to your schedule and style", "Beginner"),
 
