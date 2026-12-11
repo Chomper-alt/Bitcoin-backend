@@ -131,9 +131,9 @@ export const BOOK_LIST = [
   // 8. Fundamentals and Macro (8)
   B("macro", "economic-indicators", "Economic Indicators", "GDP, employment, PMIs and what markets watch", "Intermediate", "81-economic-indicators.md"),
   B("macro", "monetary-policy", "Central Banks and Monetary Policy", "How rate decisions ripple through markets", "Intermediate", "82-monetary-policy.md"),
-  B("macro", "inflation", "Inflation", "Measuring it, causes and its effect on assets", "Intermediate"),
-  B("macro", "economic-calendar", "Using the Economic Calendar", "Planning trades around scheduled data", "Beginner"),
-  B("macro", "intermarket", "Intermarket Analysis", "How stocks, bonds, dollar and commodities interact", "Advanced"),
+  B("macro", "inflation", "Inflation", "Measuring it, causes and its effect on assets", "Intermediate", "83-inflation.md"),
+  B("macro", "economic-calendar", "Using the Economic Calendar", "Planning trades around scheduled data", "Beginner", "84-economic-calendar.md"),
+  B("macro", "intermarket", "Intermarket Analysis", "How stocks, bonds, dollar and commodities interact", "Advanced", "85-intermarket-analysis.md"),
   B("macro", "sentiment", "Sentiment Analysis", "Positioning, surveys and crowd extremes", "Intermediate"),
   B("macro", "business-cycles", "Business Cycles", "Expansion, slowdown, recession and recovery", "Intermediate"),
   B("macro", "geopolitics", "Geopolitics and Markets", "Elections, conflict and policy shocks", "Intermediate"),
