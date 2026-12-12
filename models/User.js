@@ -74,6 +74,7 @@ const userSchema = new mongoose.Schema(
       suspended: { type: Boolean, default: false },
       accepting: { type: Boolean, default: true }, // mentor takes new students
       capacity: { type: Number, default: 5, min: 1, max: 30 }, // students at once
+      chatLanguage: { type: String, maxlength: 8 }, // for the chat's Translate button
     },
 
     isActive: { type: Boolean, default: true },
