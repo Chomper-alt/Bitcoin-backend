@@ -145,8 +145,8 @@ export const BOOK_LIST = [
   B("advanced", "system-design", "Designing a Trading System", "Combining entries, exits, sizing and filters", "Advanced", "92-designing-trading-system.md"),
   B("advanced", "order-flow", "Order Flow and Market Microstructure", "The order book, tape and how prices really form", "Advanced", "93-order-flow-microstructure.md"),
   B("advanced", "quant-basics", "Quantitative Trading Basics", "Data, factors and systematic thinking", "Advanced", "94-quantitative-trading-basics.md"),
-  B("advanced", "execution", "Execution and Slippage", "Getting good fills and measuring trading costs", "Advanced"),
-  B("advanced", "careers", "Professional Trading Careers", "How the industry works and the paths into it", "Intermediate"),
+  B("advanced", "execution", "Execution and Slippage", "Getting good fills and measuring trading costs", "Advanced", "95-execution-slippage.md"),
+  B("advanced", "careers", "Professional Trading Careers", "How the industry works and the paths into it", "Intermediate", "96-professional-trading-careers.md"),
 
   // 10. Safety and Practical (4)
   B("practical", "scams", "Trading Scams in Depth", "How fraud works and how to protect yourself and others", "Essential"),
