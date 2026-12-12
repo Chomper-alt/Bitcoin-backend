@@ -149,10 +149,10 @@ export const BOOK_LIST = [
   B("advanced", "careers", "Professional Trading Careers", "How the industry works and the paths into it", "Intermediate", "96-professional-trading-careers.md"),
 
   // 10. Safety and Practical (4)
-  B("practical", "scams", "Trading Scams in Depth", "How fraud works and how to protect yourself and others", "Essential"),
-  B("practical", "security", "Exchange and Wallet Security", "Keeping accounts and coins safe", "Essential"),
-  B("practical", "records-tax", "Records and Tax Basics", "Keeping the records your tax return will need", "Essential"),
-  B("practical", "choosing-a-broker", "Choosing a Broker or Exchange", "Regulation, costs, safety and red flags", "Essential"),
+  B("practical", "scams", "Trading Scams in Depth", "How fraud works and how to protect yourself and others", "Essential", "97-trading-scams-in-depth.md"),
+  B("practical", "security", "Exchange and Wallet Security", "Keeping accounts and coins safe", "Essential", "98-exchange-wallet-security.md"),
+  B("practical", "records-tax", "Records and Tax Basics", "Keeping the records your tax return will need", "Essential", "99-records-tax-basics.md"),
+  B("practical", "choosing-a-broker", "Choosing a Broker or Exchange", "Regulation, costs, safety and red flags", "Essential", "100-choosing-broker-exchange.md"),
 ];
 
 const slugify = (text) =>
