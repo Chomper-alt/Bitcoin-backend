@@ -142,9 +142,9 @@ export const BOOK_LIST = [
   B("advanced", "backtesting", "Backtesting Properly", "Avoiding the traps that make bad strategies look good", "Advanced", "89-backtesting-properly.md"),
   B("advanced", "statistics", "Statistics for Traders", "Distributions, samples and significance in plain language", "Advanced", "90-statistics-for-traders.md"),
   B("advanced", "algorithmic-trading", "Algorithmic Trading Concepts", "From rules to code, and what automation changes", "Advanced", "91-algorithmic-trading.md"),
-  B("advanced", "system-design", "Designing a Trading System", "Combining entries, exits, sizing and filters", "Advanced"),
-  B("advanced", "order-flow", "Order Flow and Market Microstructure", "The order book, tape and how prices really form", "Advanced"),
-  B("advanced", "quant-basics", "Quantitative Trading Basics", "Data, factors and systematic thinking", "Advanced"),
+  B("advanced", "system-design", "Designing a Trading System", "Combining entries, exits, sizing and filters", "Advanced", "92-designing-trading-system.md"),
+  B("advanced", "order-flow", "Order Flow and Market Microstructure", "The order book, tape and how prices really form", "Advanced", "93-order-flow-microstructure.md"),
+  B("advanced", "quant-basics", "Quantitative Trading Basics", "Data, factors and systematic thinking", "Advanced", "94-quantitative-trading-basics.md"),
   B("advanced", "execution", "Execution and Slippage", "Getting good fills and measuring trading costs", "Advanced"),
   B("advanced", "careers", "Professional Trading Careers", "How the industry works and the paths into it", "Intermediate"),
 
