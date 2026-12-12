@@ -67,7 +67,7 @@ const minutes = (hhmm) => {
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 };
 
-function cleanAvailability(a = {}) {
+export function cleanAvailability(a = {}) {
   const timezone = text(a.timezone, 64);
   if (!timezone) throw fail(400, "Choose your time zone");
   try {
@@ -88,7 +88,7 @@ function cleanAvailability(a = {}) {
 }
 
 // Sessions must fit inside the times the student said they're free.
-function cleanPlan(body, availability) {
+export function cleanPlan(body, availability) {
   const sessions = (Array.isArray(body.sessions) ? body.sessions : []).slice(0, 14).map((s) => ({
     day: Number(s.day),
     start: String(s.start || ""),
@@ -124,7 +124,8 @@ function enrolmentView(e, { student, mentor, forMentor = false } = {}) {
     active: activeNow(e),
     planId: e.planId,
     planLabel: MENTORSHIP_PLANS[e.planId]?.label || e.planId,
-    priceUsd: MENTORSHIP_PLANS[e.planId]?.priceUsd,
+    // Mentors are paid by the owners off the site and don't see what students pay.
+    priceUsd: forMentor ? undefined : MENTORSHIP_PLANS[e.planId]?.priceUsd,
     availability: e.availability,
     studentNote: e.studentNote,
     plan: e.plan,

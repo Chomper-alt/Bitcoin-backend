@@ -5,6 +5,7 @@ import express from "express";
 import { protect, adminOnly } from "../middleware/authMiddleware.js";
 import * as m from "../services/mentorship.js";
 import * as st from "../services/mentorshipStudents.js";
+import * as hp from "../services/hpdm.js";
 import { MENTOR_STANDARDS } from "../services/traderStats.js";
 import { EXCHANGES } from "../services/exchangeRecords.js";
 import { canStoreSecrets } from "../utils/secretBox.js";
@@ -53,6 +54,25 @@ router.post("/teaching/enrolments/:id/accept", handle((req) => st.acceptStudent(
 router.post("/teaching/enrolments/:id/decline", handle((req) => st.declineStudent(req.user, req.params.id, req.body)));
 router.post("/teaching/enrolments/:id/plan", handle((req) => st.proposePlan(req.user, req.params.id, req.body)));
 
+// ---------- HPDM: student ----------
+router.get("/hpdm", handle((req) => hp.studentHome(req.user)));
+router.post("/hpdm", handle((req) => hp.submitRequest(req.user, req.body)));
+router.post("/hpdm/:id/assessment-invoice", handle((req) => hp.payAssessment(req.user, req.params.id, req.body)));
+router.post("/hpdm/:id/cancel", handle((req) => hp.cancelRequest(req.user, req.params.id)));
+router.post("/hpdm/:id/accept-offer", handle((req) => hp.acceptOffer(req.user, req.params.id, req.body)));
+router.post("/hpdm/:id/withdraw", handle((req) => hp.withdraw(req.user, req.params.id, req.body)));
+router.post("/hpdm/:id/agree", handle((req) => hp.agreePlan(req.user, req.params.id)));
+router.post("/hpdm/:id/changes", handle((req) => hp.requestChanges(req.user, req.params.id, req.body)));
+router.post("/hpdm/:id/sign", handle((req) => hp.studentSign(req.user, req.params.id, req.body, req.ip)));
+router.post("/hpdm/:id/month-invoice", handle((req) => hp.payMonth(req.user, req.params.id, req.body)));
+router.post("/hpdm/:id/refund-address", handle((req) => hp.refundAddress(req.user, req.params.id, req.body)));
+
+// ---------- HPDM: mentor ----------
+router.get("/teaching/hpdm", handle((req) => hp.teachingPrograms(req.user)));
+router.get("/teaching/hpdm/:id", handle((req) => hp.teachingProgram(req.user, req.params.id)));
+router.post("/teaching/hpdm/:id/plan", handle((req) => hp.proposePlan(req.user, req.params.id, req.body)));
+router.post("/teaching/hpdm/:id/sign", handle((req) => hp.mentorSign(req.user, req.params.id, req.body, req.ip)));
+
 // ---------- Owners' hiring queue ----------
 const admin = express.Router();
 admin.use(adminOnly);
@@ -70,6 +90,14 @@ admin.post("/applications/:id/reject", handle((req) => m.reject(req.user, req.pa
 admin.post("/mentors/:userId/:action", handle((req) => m.changeMentor(req.user, req.params.userId, req.params.action, req.body)));
 admin.get("/enrolments", handle(async (req) => ({ enrolments: await st.adminEnrolments({ status: req.query.status }) })));
 admin.post("/enrolments/:id/end", handle((req) => st.adminEndEnrolment(req.user, req.params.id, req.body)));
+admin.get("/hpdm", handle(async (req) => ({ programs: await hp.adminList({ status: req.query.status }) })));
+admin.get("/hpdm-mentors", handle(async () => ({ mentors: await hp.adminMentors() })));
+admin.get("/hpdm/:id", handle((req) => hp.adminGet(req.params.id)));
+admin.put("/hpdm/:id/notes", handle((req) => hp.adminNotes(req.user, req.params.id, req.body)));
+admin.post("/hpdm/:id/offer", handle((req) => hp.adminOffer(req.user, req.params.id, req.body)));
+admin.post("/hpdm/:id/decline", handle((req) => hp.adminDecline(req.user, req.params.id, req.body)));
+admin.post("/hpdm/:id/refunded", handle((req) => hp.adminRefunded(req.user, req.params.id, req.body)));
+admin.post("/hpdm/:id/end", handle((req) => hp.adminEnd(req.user, req.params.id, req.body)));
 admin.get("/exchange-check", handle(() => checkExchangeAccess()));
 admin.get("/log", handle(async (req) => ({ log: await m.decisionLog({ limit: req.query.limit }) })));
 router.use("/admin", admin);
