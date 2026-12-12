@@ -14,6 +14,7 @@ import AcademySubscription from "../models/AcademySubscription.js";
 import AcademyAddressCounter from "../models/AcademyAddressCounter.js";
 import { ACADEMY_PLANS, ACADEMY_TERMS, academySettings } from "../config/academyConfig.js";
 import { MENTORSHIP_PLANS, STUDENT_TERMS } from "../config/mentorshipConfig.js";
+import { HPDM_TERMS } from "../config/hpdmConfig.js";
 import { deriveReceiveAddress } from "../utils/btcAddress.js";
 import { getLivePrice } from "../utils/marketPrice.js";
 import { discounted, referralDiscount } from "./referrals.js";
@@ -28,14 +29,17 @@ const httpError = (status, message) => Object.assign(new Error(message), { statu
 const PRODUCTS = {
   academy: { plans: ACADEMY_PLANS, termsVersion: () => ACADEMY_TERMS.version },
   mentorship: { plans: MENTORSHIP_PLANS, termsVersion: () => STUDENT_TERMS.version },
+  // HPDM invoices are priced per program, so they pass their own plan (see `custom` below).
+  hpdm: { plans: {}, termsVersion: () => HPDM_TERMS.version },
 };
 const paidHandlers = {};
 export const onInvoicePaid = (product, handler) => {
   paidHandlers[product] = handler;
 };
 // Invoices made before products existed have no product field: they're Academy invoices.
-const productQuery = (product) => (product === "academy" ? { product: { $ne: "mentorship" } } : { product });
-const planLabel = (inv) => (PRODUCTS[inv.product || "academy"]?.plans[inv.plan]?.label || inv.plan);
+const OTHER_PRODUCTS = Object.keys(PRODUCTS).filter((p) => p !== "academy");
+const productQuery = (product) => (product === "academy" ? { product: { $nin: OTHER_PRODUCTS } } : { product });
+const planLabel = (inv) => inv.planLabel || PRODUCTS[inv.product || "academy"]?.plans[inv.plan]?.label || inv.plan;
 
 // ---------- Blockchain reads (Esplora API: mempool.space, blockstream.info) ----------
 // Each read tries the configured explorers in order and uses the first that answers.
@@ -154,20 +158,23 @@ async function reusableAddress(userId, settings, client) {
 export const canCheckout = (user, settings = academySettings()) =>
   settings.enabled && (!settings.testMode || user?.role === "admin");
 
-export async function createInvoice(user, planId, { acceptTerms, client = chainClient, product = "academy", enrolment = null } = {}) {
+// `custom` prices an invoice that isn't on a plan list: { id, label, priceUsd, listPriceUsd, discountPct }.
+// Its price is final (any discount already applied by the caller).
+export async function createInvoice(user, planId, { acceptTerms, client = chainClient, product = "academy", enrolment = null, hpdm = null, custom = null } = {}) {
   const settings = academySettings();
   const kind = PRODUCTS[product];
   if (!kind) throw httpError(400, "Unknown product");
   if (!settings.enabled) throw httpError(503, "Payments are not available right now.");
   if (!canCheckout(user, settings)) throw httpError(403, product === "academy" ? "Academy plans aren't available yet." : "Mentorship plans aren't available yet.");
   const userId = user._id;
-  const plan = kind.plans[planId];
+  const plan = custom ? { id: custom.id, label: custom.label, priceUsd: custom.listPriceUsd ?? custom.priceUsd } : kind.plans[planId];
   if (!plan) throw httpError(400, "Unknown plan");
   if (acceptTerms !== true) throw httpError(400, "Please accept the terms to continue");
 
   // The referral discount is fixed when the invoice is made.
-  const { pct } = await referralDiscount(user);
-  const priceUsd = discounted(plan.priceUsd, pct);
+  const pct = custom ? custom.discountPct || 0 : (await referralDiscount(user)).pct;
+  const priceUsd = custom ? custom.priceUsd : discounted(plan.priceUsd, pct);
+  if (!(priceUsd > 0)) throw httpError(400, "Nothing to pay");
 
   const now = new Date();
   const open = await AcademyInvoice.findOne({
@@ -176,10 +183,11 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
     expiresAt: { $gt: now },
     ...productQuery(product),
     ...(enrolment ? { enrolment } : {}),
+    ...(hpdm ? { hpdm } : {}),
   }).sort({ createdAt: -1 });
   if (open) {
     // Same plan and price: show the same invoice. A bigger discount since then gets a fresh one.
-    if (open.plan === planId && (open.discountPct || 0) === pct) return publicInvoice(open, settings);
+    if (open.plan === plan.id && (open.discountPct || 0) === pct && open.priceUsd === priceUsd) return publicInvoice(open, settings);
     if (open.payments.length) throw httpError(409, "A payment for your current invoice is already in progress");
     open.status = "superseded";
     await open.save();
@@ -202,6 +210,8 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
     plan: plan.id,
     product,
     ...(enrolment ? { enrolment } : {}),
+    ...(hpdm ? { hpdm } : {}),
+    ...(custom ? { planLabel: custom.label } : {}),
     priceUsd,
     listPriceUsd: plan.priceUsd,
     discountPct: pct,
@@ -219,13 +229,15 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
   return publicInvoice(invoice, settings);
 }
 
-export async function currentInvoice(userId, { product = "academy", enrolment = null } = {}) {
+export async function currentInvoice(userId, { product = "academy", enrolment = null, hpdm = null, plan = null } = {}) {
   const settings = academySettings();
   const inv = await AcademyInvoice.findOne({
     user: userId,
     chain: settings.chain,
     ...productQuery(product),
     ...(enrolment ? { enrolment } : {}),
+    ...(hpdm ? { hpdm } : {}),
+    ...(plan ? { plan } : {}),
     $or: [{ status: "pending" }, { status: "expired", watchUntil: { $gt: new Date() }, "payments.0": { $exists: true } }],
   }).sort({ createdAt: -1 });
   return inv ? publicInvoice(inv, settings) : null;

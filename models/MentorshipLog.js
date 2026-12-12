@@ -8,6 +8,7 @@ const mentorshipLogSchema = new mongoose.Schema({
   target: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
   application: { type: mongoose.Schema.Types.ObjectId, ref: "MentorApplication" },
   enrolment: { type: mongoose.Schema.Types.ObjectId, ref: "MentorshipEnrolment" },
+  hpdm: { type: mongoose.Schema.Types.ObjectId, ref: "HpdmProgram" },
   action: {
     type: String,
     enum: [
@@ -16,6 +17,9 @@ const mentorshipLogSchema = new mongoose.Schema({
       "rules-accepted", "profile-updated",
       "student-request", "student-accepted", "student-declined", "plan-proposed", "plan-changes",
       "plan-agreed", "enrolment-paid", "enrolment-cancelled", "enrolment-ended",
+      "hpdm-request", "hpdm-assessment-paid", "hpdm-offer", "hpdm-declined", "hpdm-refunded", "hpdm-offer-accepted",
+      "hpdm-plan-proposed", "hpdm-plan-changes", "hpdm-plan-agreed", "hpdm-signed", "hpdm-month-paid",
+      "hpdm-withdrawn", "hpdm-cancelled", "hpdm-ended", "hpdm-notes",
     ],
     required: true,
   },
