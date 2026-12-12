@@ -139,9 +139,9 @@ export const BOOK_LIST = [
   B("macro", "geopolitics", "Geopolitics and Markets", "Elections, conflict and policy shocks", "Intermediate", "88-geopolitics-markets.md"),
 
   // 9. Advanced and Professional (8)
-  B("advanced", "backtesting", "Backtesting Properly", "Avoiding the traps that make bad strategies look good", "Advanced"),
-  B("advanced", "statistics", "Statistics for Traders", "Distributions, samples and significance in plain language", "Advanced"),
-  B("advanced", "algorithmic-trading", "Algorithmic Trading Concepts", "From rules to code, and what automation changes", "Advanced"),
+  B("advanced", "backtesting", "Backtesting Properly", "Avoiding the traps that make bad strategies look good", "Advanced", "89-backtesting-properly.md"),
+  B("advanced", "statistics", "Statistics for Traders", "Distributions, samples and significance in plain language", "Advanced", "90-statistics-for-traders.md"),
+  B("advanced", "algorithmic-trading", "Algorithmic Trading Concepts", "From rules to code, and what automation changes", "Advanced", "91-algorithmic-trading.md"),
   B("advanced", "system-design", "Designing a Trading System", "Combining entries, exits, sizing and filters", "Advanced"),
   B("advanced", "order-flow", "Order Flow and Market Microstructure", "The order book, tape and how prices really form", "Advanced"),
   B("advanced", "quant-basics", "Quantitative Trading Basics", "Data, factors and systematic thinking", "Advanced"),
