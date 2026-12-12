@@ -20,6 +20,7 @@ const mentorshipLogSchema = new mongoose.Schema({
       "hpdm-request", "hpdm-assessment-paid", "hpdm-offer", "hpdm-declined", "hpdm-refunded", "hpdm-offer-accepted",
       "hpdm-plan-proposed", "hpdm-plan-changes", "hpdm-plan-agreed", "hpdm-signed", "hpdm-month-paid",
       "hpdm-withdrawn", "hpdm-cancelled", "hpdm-ended", "hpdm-notes",
+      "chat-opened", "chat-flag-reviewed", "chat-moderator-message",
     ],
     required: true,
   },

@@ -6,6 +6,7 @@ import { protect, adminOnly } from "../middleware/authMiddleware.js";
 import * as m from "../services/mentorship.js";
 import * as st from "../services/mentorshipStudents.js";
 import * as hp from "../services/hpdm.js";
+import * as chat from "../services/mentorshipChat.js";
 import { MENTOR_STANDARDS } from "../services/traderStats.js";
 import { EXCHANGES } from "../services/exchangeRecords.js";
 import { canStoreSecrets } from "../utils/secretBox.js";
@@ -55,7 +56,13 @@ router.post("/teaching/enrolments/:id/decline", handle((req) => st.declineStuden
 router.post("/teaching/enrolments/:id/plan", handle((req) => st.proposePlan(req.user, req.params.id, req.body)));
 
 // ---------- HPDM: student ----------
-router.get("/summary", handle((req) => hp.summary(req.user)));
+router.get("/summary", handle(async (req) => ({ ...(await hp.summary(req.user)), unread: await chat.unreadCount(req.user) })));
+
+// ---------- Chat (mentor and student) ----------
+router.get("/chat", handle((req) => chat.listChats(req.user)));
+router.put("/chat/language", handle((req) => chat.setLanguage(req.user, req.body)));
+router.get("/chat/:id", handle((req) => chat.getChat(req.user, req.params.id, { after: req.query.after })));
+router.post("/chat/:id", handle((req) => chat.sendMessage(req.user, req.params.id, req.body)));
 router.get("/hpdm", handle((req) => hp.studentHome(req.user)));
 router.post("/hpdm", handle((req) => hp.submitRequest(req.user, req.body)));
 router.post("/hpdm/:id/assessment-invoice", handle((req) => hp.payAssessment(req.user, req.params.id, req.body)));
@@ -99,6 +106,10 @@ admin.post("/hpdm/:id/offer", handle((req) => hp.adminOffer(req.user, req.params
 admin.post("/hpdm/:id/decline", handle((req) => hp.adminDecline(req.user, req.params.id, req.body)));
 admin.post("/hpdm/:id/refunded", handle((req) => hp.adminRefunded(req.user, req.params.id, req.body)));
 admin.post("/hpdm/:id/end", handle((req) => hp.adminEnd(req.user, req.params.id, req.body)));
+admin.get("/chat-flags", handle((req) => chat.flaggedMessages({ status: req.query.status })));
+admin.get("/chat/:id", handle((req) => chat.moderateChat(req.user, req.params.id)));
+admin.post("/chat/:id", handle((req) => chat.moderatorMessage(req.user, req.params.id, req.body)));
+admin.post("/chat-messages/:id/review", handle((req) => chat.reviewMessage(req.user, req.params.id, req.body)));
 admin.get("/exchange-check", handle(() => checkExchangeAccess()));
 admin.get("/log", handle(async (req) => ({ log: await m.decisionLog({ limit: req.query.limit }) })));
 router.use("/admin", admin);
