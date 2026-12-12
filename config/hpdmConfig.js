@@ -24,7 +24,7 @@ export const HPDM_TERMS = {
     "If you're accepted, the $2,000 is an advance: it's taken off your first month's invoice.",
     "Your offer sets the monthly price (from $5,000 a month) and the program length. Your referral discount applies to the monthly price.",
     "Every month is paid only through this website. Never pay a mentor, or anyone else, directly.",
-    "If you turn down an offer, or withdraw after the review, the assessment fee covers the review and isn't refunded.",
+    "You're free to turn down an offer you don't want, or to withdraw at any point before your first month is paid. If you do, the full $2,000 is refunded in Bitcoin.",
     "Each paid month runs for 30 days. If your mentor stops mentoring during your program, the owners will assign a new mentor or refund the unused time. Fees are otherwise non-refundable once a month has started.",
     "HPDM is education only. It is not an investment, pays no returns and promises no profits. Your program sets learning goals, not income targets.",
   ],
