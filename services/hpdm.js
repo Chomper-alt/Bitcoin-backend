@@ -4,6 +4,7 @@
 // invoices; mentors are paid by the owners off the site and never see any price.
 import mongoose from "mongoose";
 import HpdmProgram, { OPEN_HPDM } from "../models/HpdmProgram.js";
+import MentorshipEnrolment, { OPEN_ENROLMENT } from "../models/MentorshipEnrolment.js";
 import MentorshipLog from "../models/MentorshipLog.js";
 import AcademyInvoice from "../models/AcademyInvoice.js";
 import User from "../models/User.js";
@@ -675,4 +676,25 @@ export async function adminMentors() {
   const list = await User.find({ "mentorship.role": "mentor", "mentorship.suspended": { $ne: true } }).select("firstName lastName username mentorship").lean();
   const busy = await HpdmProgram.find({ "review.mentor": { $in: list.map((m) => m._id) }, status: { $in: OPEN_HPDM } }).select("review.mentor").lean();
   return list.map((m) => ({ id: m._id, name: personName(m), recordLevel: recordLevel(m.mentorship), hpdmStudents: busy.filter((b) => sameId(b.review?.mentor, m._id)).length }));
+}
+
+// ---------- Where the member stands (for the mentorship menu) ----------
+/** A light summary: the member's open general mentorship and HPDM program, if any. */
+export async function summary(user) {
+  const now = new Date();
+  const [e, h] = await Promise.all([
+    MentorshipEnrolment.findOne({ student: user._id, status: { $in: OPEN_ENROLMENT } }).sort({ createdAt: -1 }).lean(),
+    HpdmProgram.findOne({
+      student: user._id,
+      $or: [{ status: { $in: OPEN_HPDM } }, { "refund.due": true, "refund.refundedAt": { $exists: false } }],
+    })
+      .sort({ createdAt: -1 })
+      .lean(),
+  ]);
+  const live = (x) => x.status === "active" && x.endsAt && new Date(x.endsAt) > now;
+  return {
+    isMentor: user.mentorship?.role === "mentor",
+    general: e ? { status: e.status, active: live(e) } : null,
+    hpdm: h ? { status: h.status, active: live(h), refundDue: Boolean(h.refund?.due && !h.refund?.refundedAt) } : null,
+  };
 }

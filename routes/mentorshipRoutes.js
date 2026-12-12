@@ -55,6 +55,7 @@ router.post("/teaching/enrolments/:id/decline", handle((req) => st.declineStuden
 router.post("/teaching/enrolments/:id/plan", handle((req) => st.proposePlan(req.user, req.params.id, req.body)));
 
 // ---------- HPDM: student ----------
+router.get("/summary", handle((req) => hp.summary(req.user)));
 router.get("/hpdm", handle((req) => hp.studentHome(req.user)));
 router.post("/hpdm", handle((req) => hp.submitRequest(req.user, req.body)));
 router.post("/hpdm/:id/assessment-invoice", handle((req) => hp.payAssessment(req.user, req.params.id, req.body)));
