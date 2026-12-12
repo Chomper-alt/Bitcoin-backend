@@ -310,7 +310,7 @@ export async function studentHome(user) {
 export async function submitRequest(user, body = {}) {
   if (user.mentorship?.role === "mentor") throw fail(409, "Mentors can't join as students");
   if (await HpdmProgram.exists({ student: user._id, status: { $in: OPEN_HPDM } })) throw fail(409, "You already have an HPDM request in progress");
-  if (await HpdmProgram.exists({ student: user._id, status: "declined", "refund.due": true, "refund.address": { $exists: false } })) {
+  if (await HpdmProgram.exists({ student: user._id, status: { $in: ["declined", "withdrawn"] }, "refund.due": true, "refund.address": { $exists: false } })) {
     throw fail(409, "Give us an address for your refund first");
   }
   if (body.acceptTerms !== true) throw fail(400, "Please read and accept the HPDM terms");
@@ -362,10 +362,16 @@ export async function withdraw(user, id, body = {}) {
   const p = await ownProgram(user, id);
   if (!["offered", "planning", "proposed", "signing", "awaiting-payment"].includes(p.status)) throw fail(409, "This program can't be withdrawn here. Contact support.");
   if ((p.monthsPaid || 0) > 0) throw fail(409, "This program has started. Contact support.");
+  const turnedDown = p.status === "offered";
+  // Nothing has been taught yet, so the assessment fee is refunded in full.
   p.status = "withdrawn";
   p.withdrawReason = text(body.reason, 1000);
+  p.set("refund.due", true);
   await p.save();
-  await log(user._id, user._id, "hpdm-withdrawn", { hpdm: p._id, reason: p.withdrawReason || "Withdrawn by the student" });
+  await log(user._id, user._id, "hpdm-withdrawn", {
+    hpdm: p._id,
+    reason: `${turnedDown ? "Offer turned down" : "Withdrawn"} by the student; assessment fee to be refunded${p.withdrawReason ? `: ${p.withdrawReason}` : ""}`,
+  });
   return studentHome(user);
 }
 
