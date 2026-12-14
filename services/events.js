@@ -34,7 +34,7 @@ const seatTiers = (kind) => Object.entries(PASSES[kind] || {}).filter(([, t]) =>
 /** The passes on sale for an event: seat tiers need a venue; travel packs need the owners' refund terms. */
 function tiersOf(e) {
   const all = PASSES[e.kind] || {};
-  const chosen = e.tiers?.length ? e.tiers.filter((t) => all[t]) : Object.keys(all);
+  const chosen = (e.tiers?.length ? e.tiers.filter((t) => all[t]) : Object.keys(all)).filter((t) => !all[t].retired);
   return chosen.filter((t) => (!all[t].seat || e.venue) && (!all[t].travel || (e.venue && e.travelTerms)));
 }
 
@@ -91,7 +91,7 @@ async function memberView(user, e, { full = false } = {}) {
     const t = PASSES[e.kind][tier];
     const owned = passes.some((p) => p.tier === tier);
     // Seminar tiers include the ones below: no point buying one at or under what you have.
-    const covered = e.kind === "seminar" && t.rank <= ownedRank && !owned;
+    const covered = (e.kind === "seminar" || e.kind === "class") && t.rank <= ownedRank && !owned;
     const soldOut = Boolean(t.seat && seatsLeft === 0);
     return {
       tier,
@@ -197,9 +197,9 @@ export async function priceCartPasses(user, items) {
     out.push({ id: item, label: `${e.title}: ${t.label}`, priceUsd: t.priceUsd });
   }
   const events = new Set(items.map((i) => parseItem(i).eventId));
-  const seminarTiers = items.map(parseItem).filter((x) => PASSES.seminar[x.tier]);
+  const parsed = items.map(parseItem);
   for (const ev of events) {
-    if (seminarTiers.filter((x) => x.eventId === ev).length > 1) throw fail(400, "Choose one access level for each seminar");
+    if (parsed.filter((x) => x.eventId === ev).length > 1) throw fail(400, "Choose one pass for each event or class");
   }
   return out;
 }
@@ -229,6 +229,7 @@ export async function deliverPasses(invoice) {
 }
 
 // ---------- Owners (admins) ----------
+const forSale = () => Object.fromEntries(Object.entries(PASSES).map(([k, tiers]) => [k, Object.fromEntries(Object.entries(tiers).filter(([, t]) => !t.retired))]));
 const slugify = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 100) || "event";
 async function uniqueSlug(title, exceptId = null) {
   const base = slugify(title);
@@ -287,7 +288,7 @@ function cleanEvent(body, { partial = false, kind } = {}) {
   }
   if (has("tiers")) {
     const k = kind || body.kind;
-    const allowed = Object.keys(PASSES[k] || {});
+    const allowed = Object.keys(PASSES[k] || {}).filter((t) => !PASSES[k][t].retired);
     out.tiers = (Array.isArray(body.tiers) ? body.tiers : []).filter((t) => allowed.includes(t));
   }
   if (has("content")) {
@@ -324,7 +325,7 @@ export async function adminList() {
   const issues = await AcademyInvoice.find({ "shopIssues.0": { $exists: true } }).select("user shopIssues receiptNumber paidAt").lean();
   const users = await User.find({ _id: { $in: issues.map((i) => i.user) } }).select("firstName lastName username email").lean();
   return {
-    passes: PASSES,
+    passes: forSale(),
     events: await Promise.all(list.map(adminView)),
     issues: issues.flatMap((inv) =>
       inv.shopIssues
@@ -338,7 +339,7 @@ export async function adminGet(id) {
   if (!validId(id)) throw fail(404, "Event not found");
   const e = await Event.findById(id).lean();
   if (!e) throw fail(404, "Event not found");
-  return { event: await adminView(e), passes: PASSES };
+  return { event: await adminView(e), passes: forSale() };
 }
 
 export async function adminCreate(admin, body = {}) {
