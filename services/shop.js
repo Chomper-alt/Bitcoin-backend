@@ -7,11 +7,16 @@ import { academySettings } from "../config/academyConfig.js";
 import { SHOP_ITEMS, SHOP_TERMS, XP_BOOST_MULTIPLIER } from "../config/shopConfig.js";
 import { canCheckout, createInvoice, currentInvoice, onInvoicePaid } from "./academyPayments.js";
 import { deliverCollectibles, isNftItem, priceCartCollectibles } from "./collectibles.js";
+import { deliverPasses, isPassItem, priceCartPasses } from "./events.js";
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
 // Ownership of shop items comes from the paid invoice itself; collectibles get a numbered copy.
-onInvoicePaid("shop", (invoice) => deliverCollectibles(invoice));
+// Event and class passes are recorded for the member.
+onInvoicePaid("shop", async (invoice) => {
+  await deliverCollectibles(invoice);
+  await deliverPasses(invoice);
+});
 
 /** Items the member owns: { [itemId]: paidAt }. */
 export async function ownedItems(userId) {
@@ -59,13 +64,13 @@ export async function buy(user, body = {}) {
   const ids = Array.isArray(body.items) ? body.items : body.item ? [body.item] : [];
   if (!ids.length) throw fail(400, "Your cart is empty");
   if (ids.length > MAX_CART || new Set(ids).size !== ids.length) throw fail(400, "Each item can be in your cart once");
-  const shopIds = ids.filter((id) => !isNftItem(id));
+  const shopIds = ids.filter((id) => !isNftItem(id) && !isPassItem(id));
   const items = shopIds.map((id) => SHOP_ITEMS[id]);
   if (items.some((i) => !i)) throw fail(400, "Choose items from the catalogue");
   const owned = await ownedItems(user._id);
   const already = items.filter((i) => owned[i.id]);
   if (already.length) throw fail(409, `You already own the ${already.map((i) => i.label).join(", ")}`);
-  const collectibles = await priceCartCollectibles(user, ids.filter(isNftItem));
+  const collectibles = [...(await priceCartCollectibles(user, ids.filter(isNftItem))), ...(await priceCartPasses(user, ids.filter(isPassItem)))];
   // Same order every time, so the same cart finds the same unpaid invoice.
   const sorted = [...Object.keys(SHOP_ITEMS).filter((id) => shopIds.includes(id)), ...collectibles.map((c) => c.id).sort()];
   const list = [...Object.keys(SHOP_ITEMS).filter((id) => shopIds.includes(id)).map((id) => SHOP_ITEMS[id]), ...collectibles.sort((a, b) => (a.id < b.id ? -1 : 1))];
