@@ -21,6 +21,8 @@ const academyInvoiceSchema = new mongoose.Schema(
     // (its assessment fee or one month).
     product: { type: String, enum: ["academy", "mentorship", "hpdm", "shop"], default: "academy" },
     shopItems: [{ type: String }], // shop: every item in the cart this invoice pays for
+    // Shop: cart items that couldn't be delivered after payment (a collectible sold out first). Refund them.
+    shopIssues: [{ item: String, name: String, priceUsd: Number, reason: String, at: Date, resolved: { type: Boolean, default: false } }],
     enrolment: { type: mongoose.Schema.Types.ObjectId, ref: "MentorshipEnrolment" },
     hpdm: { type: mongoose.Schema.Types.ObjectId, ref: "HpdmProgram" },
     planLabel: { type: String }, // for invoices priced per program (HPDM) rather than from a plan list
