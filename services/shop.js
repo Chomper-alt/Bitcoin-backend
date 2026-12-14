@@ -79,7 +79,7 @@ export async function buy(user, body = {}) {
   if (ids.length > MAX_CART || new Set(ids).size !== ids.length) throw fail(400, "Each item can be in your cart once");
   const shopIds = ids.filter((id) => !isNftItem(id) && !isPassItem(id));
   const items = shopIds.map((id) => SHOP_ITEMS[id]);
-  if (items.some((i) => !i)) throw fail(400, "Choose items from the catalogue");
+  if (items.some((i) => !i)) throw fail(400, "Choose items from the shop");
   const owned = await ownedItems(user._id);
   const already = items.filter((i) => owned[i.id]);
   if (already.length) throw fail(409, `You already own the ${already.map((i) => i.label).join(", ")}`);
