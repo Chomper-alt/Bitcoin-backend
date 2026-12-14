@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import nodemailer from "nodemailer";
 import { handleReferralEvent } from "../utils/vipHelper.js";
-import { badgeFor, themeFor } from "../services/prestige.js";
+import { badgeFor, currentTheme } from "../services/prestige.js";
 import { accountBlocked, blacklistToken } from "../middleware/authMiddleware.js";
 import { profileImageUrl } from "../utils/profilePhoto.js";
 
@@ -142,7 +142,7 @@ export const login = async (req, res) => {
         vipTitle: vip.name,
         vipBadge: vip.name,
         vipXp: vip.xp,
-        vipTheme: themeFor(user, vip.level),
+        vipTheme: await currentTheme(user, vip.level),
 
         referralCode: user.referralCode || "",
         referredBy: user.referredBy || null,

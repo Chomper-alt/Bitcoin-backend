@@ -15,6 +15,7 @@ import AcademyAddressCounter from "../models/AcademyAddressCounter.js";
 import { ACADEMY_PLANS, ACADEMY_TERMS, academySettings } from "../config/academyConfig.js";
 import { MENTORSHIP_PLANS, STUDENT_TERMS } from "../config/mentorshipConfig.js";
 import { HPDM_TERMS } from "../config/hpdmConfig.js";
+import { SHOP_ITEMS, SHOP_TERMS } from "../config/shopConfig.js";
 import { deriveReceiveAddress } from "../utils/btcAddress.js";
 import { getLivePrice } from "../utils/marketPrice.js";
 import { discounted, referralDiscount } from "./referrals.js";
@@ -31,6 +32,8 @@ const PRODUCTS = {
   mentorship: { plans: MENTORSHIP_PLANS, termsVersion: () => STUDENT_TERMS.version },
   // HPDM invoices are priced per program, so they pass their own plan (see `custom` below).
   hpdm: { plans: {}, termsVersion: () => HPDM_TERMS.version },
+  // Shop items are owned once paid: nothing else happens when the invoice is paid (see services/shop.js).
+  shop: { plans: SHOP_ITEMS, termsVersion: () => SHOP_TERMS.version },
 };
 const paidHandlers = {};
 export const onInvoicePaid = (product, handler) => {
@@ -165,7 +168,7 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
   const kind = PRODUCTS[product];
   if (!kind) throw httpError(400, "Unknown product");
   if (!settings.enabled) throw httpError(503, "Payments are not available right now.");
-  if (!canCheckout(user, settings)) throw httpError(403, product === "academy" ? "Academy plans aren't available yet." : "Mentorship plans aren't available yet.");
+  if (!canCheckout(user, settings)) throw httpError(403, { academy: "Academy plans aren't available yet.", shop: "The shop isn't open yet." }[product] || "Mentorship plans aren't available yet.");
   const userId = user._id;
   const plan = custom ? { id: custom.id, label: custom.label, priceUsd: custom.listPriceUsd ?? custom.priceUsd } : kind.plans[planId];
   if (!plan) throw httpError(400, "Unknown plan");

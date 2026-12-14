@@ -13,22 +13,20 @@ import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/UserRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import cookieParser from "cookie-parser";
-import walletRoutes from "./routes/walletRoutes.js";
 
-import liveTradeRoutes from "./routes/liveTradeRoutes.js";
 import mockMarketRoutes from "./routes/mockMarketRoutes.js";
 
-import copyTradeRoutes from "./routes/copyTradeRoutes.js";
 import adminSignalRoutes from "./routes/adminSignalRoutes.js";
 import signalRequestRoutes from "./routes/signalRequestRoutes.js";
 import academyRoutes from "./routes/academyRoutes.js";
 import mentorshipRoutes from "./routes/mentorshipRoutes.js";
 import practiceRoutes from "./routes/practiceRoutes.js";
+import shopRoutes from "./routes/shopRoutes.js";
+import overviewRoutes from "./routes/overviewRoutes.js";
 
 import path from "path";
 import { fileURLToPath } from "url";
 
-import "./schedulers/autoCloseTrades.js";
 import "./schedulers/academyPayments.js";
 
 dotenv.config();
@@ -139,15 +137,14 @@ app.use("/api/tickets", ticketRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/vip", vipRoutes);
 app.use("/api/users", userRoutes);
-app.use("/api/wallet", walletRoutes);
-app.use("/api/livetrading", liveTradeRoutes);
 app.use("/api/mock", mockMarketRoutes);
-app.use("/api/copytrading", copyTradeRoutes);
 app.use("/api/admin/signal", adminSignalRoutes);
 app.use("/api/signals", signalRequestRoutes);
 app.use("/api/academy", academyRoutes);
 app.use("/api/mentorship", mentorshipRoutes);
 app.use("/api/practice", practiceRoutes);
+app.use("/api/shop", shopRoutes);
+app.use("/api/overview", overviewRoutes);
 
 // ---------------------------
 // 404 HANDLER

@@ -7,7 +7,7 @@ import PhoneToken from "../models/PhoneToken.js";
 import mongoose from "mongoose";
 import ProfilePhoto from "../models/ProfilePhoto.js";
 import { imageType, photoPath, profileImageUrl } from "../utils/profilePhoto.js";
-import { badgeFor, themeFor } from "../services/prestige.js";
+import { badgeFor, currentTheme } from "../services/prestige.js";
 
 export const getMe = async (req, res) => {
   try {
@@ -34,7 +34,7 @@ export const getMe = async (req, res) => {
       vipTitle: vip.name,
       vipBadge: vip.name,
       vipXp: vip.xp,
-      vipTheme: themeFor(user, vip.level),
+      vipTheme: await currentTheme(user, vip.level),
 
       referralCode: user.referralCode,
       referredBy: user.referredBy,

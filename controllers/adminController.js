@@ -1,9 +1,8 @@
 import User from "../models/User.js";
-import Transaction from "../models/Transaction.js";
+import AcademyInvoice from "../models/AcademyInvoice.js";
+import { academySettings } from "../config/academyConfig.js";
 import SignalCode from "../models/SignalCode.js";
-import Wallet from "../models/wallet.js"
 import Ticket from "../models/Ticket.js";
-import CopyTrade from "../models/CopyTrade.js";
 
 
 // ----- USERS -----
@@ -67,68 +66,7 @@ async function setAccountFlag(req, res, field, bodyKey, label) {
 export const suspendUser = (req, res) => setAccountFlag(req, res, "isSuspended", "suspended", "suspend");
 export const deactivateUser = (req, res) => setAccountFlag(req, res, "isActive", "active", "close");
 
-// ----- TRANSACTIONS -----
-export const getAllTransactions = async (req, res) => {
-  try {
-    const transactions = await Transaction.find()
-      .populate("user", "username email walletBalance")
-      .sort({ createdAt: -1 });
-
-    res.json({ transactions });
-  } catch (err) {
-    res.status(500).json({ message: "Failed to fetch transactions" });
-  }
-};
-
-export const updateTransactionStatus = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { status } = req.body; // "Approved" | "Rejected"
-
-    if (!["Approved", "Rejected"].includes(status)) {
-      return res.status(400).json({ message: "Invalid status" });
-    }
-
-    const transaction = await Transaction.findById(id).populate("user");
-    if (!transaction) {
-      return res.status(404).json({ message: "Transaction not found" });
-    }
-
-    // Only pending requests can be decided; re-approving used to change the balance again.
-    if (transaction.status !== "Pending") {
-      return res.status(400).json({ message: `Transaction is already ${transaction.status}` });
-    }
-
-    // Admins can no longer credit balances, so deposit requests can only be rejected.
-    if (status === "Approved" && transaction.type === "Deposit") {
-      return res.status(400).json({ message: "Deposits can't be approved: admins can no longer credit balances." });
-    }
-
-    // Approving a withdrawal deducts it, and only if the balance still covers it.
-    if (status === "Approved" && transaction.type === "Withdraw") {
-      const wallet = await Wallet.findOneAndUpdate(
-        { user: transaction.user._id, balance: { $gte: transaction.amount } },
-        { $inc: { balance: -transaction.amount } },
-        { new: true }
-      );
-      if (!wallet) {
-        return res.status(400).json({ message: "Insufficient funds for withdrawal" });
-      }
-    }
-
-    transaction.status = status;
-    await transaction.save();
-
-    res.json({ message: `Transaction ${status}`, transaction });
-  } catch (err) {
-    console.error("❌ Transaction update failed:", err);
-    res.status(500).json({ message: "Failed to update transaction" });
-  }
-};
-
 // ----- SIGNAL CODES -----
-import { v4 as uuidv4 } from "uuid"; // for generating unique codes
-
 export const getAllSignalCodes = async (req, res) => {
   try {
     const codes = await SignalCode.find()
@@ -251,44 +189,21 @@ export const closeTicket = async (req, res) => {
 
 export const getAdminStats = async (req, res) => {
   try {
-    // Total users
-    const totalUsers = await User.countDocuments();
-
-    // Active users (you may define "active" differently later)
-    const activeUsers = await User.countDocuments({ isActive: { $ne: false }, isSuspended: { $ne: true } });
-
-    // Transactions
-    const totalTransactions = await Transaction.countDocuments();
-
-    // Pending withdrawals
-    const pendingWithdrawals = await Transaction.countDocuments({
-      type: "Withdraw",
-      status: "Pending",
-    });
-
-    // Total deposits
-    const depositsAgg = await Transaction.aggregate([
-      { $match: { type: "Deposit", status: "Approved" } },
-      { $group: { _id: null, total: { $sum: "$amount" } } },
+    const settings = academySettings();
+    const [totalUsers, activeUsers, paid] = await Promise.all([
+      User.countDocuments(),
+      User.countDocuments({ isActive: { $ne: false }, isSuspended: { $ne: true } }),
+      AcademyInvoice.find({ status: "paid", chain: settings.chain }).select("priceUsd").lean(),
     ]);
-    const totalDeposits = depositsAgg.length > 0 ? depositsAgg[0].total : 0;
-
-    // Revenue (sum of commissions from completed copy trades)
-    const revenueAgg = await CopyTrade.aggregate([
-      { $match: { status: "completed" } },
-      { $group: { _id: null, total: { $sum: "$commission" } } },
-    ]);
-    const revenue = revenueAgg.length > 0 ? revenueAgg[0].total : 0;
-
     res.json({
       ok: true,
       stats: {
         totalUsers,
         activeUsers,
-        totalTransactions,
-        pendingWithdrawals,
-        totalDeposits,
-        revenue,
+        paidInvoices: paid.length,
+        // What members paid for Academy plans, mentorship, HPDM and the shop, on the current network.
+        revenueUsd: Math.round(paid.reduce((sum, i) => sum + (i.priceUsd || 0), 0) * 100) / 100,
+        testMode: settings.testMode,
       },
     });
   } catch (err) {
@@ -296,4 +211,3 @@ export const getAdminStats = async (req, res) => {
     res.status(500).json({ message: "Failed to fetch stats" });
   }
 };
-

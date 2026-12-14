@@ -5,7 +5,15 @@
 import PracticeAccount from "../models/PracticeAccount.js";
 import PracticeTrade from "../models/PracticeTrade.js";
 import { getLivePrice, isSupportedPair, normalizeSymbol } from "../utils/marketPrice.js";
-import { calculateProfitLoss } from "../controllers/liveTradeController.js";
+
+const roundMoney = (value) => Math.round(value * 100) / 100;
+/** Profit or loss on a closed trade: the price move as a share of the open price, times the capital. Never more than the capital is lost. */
+export const calculateProfitLoss = ({ direction, openPrice, closePrice, capital }) => {
+  const priceDiff = direction === "buy" ? closePrice - openPrice : openPrice - closePrice;
+  const raw = (priceDiff / openPrice) * capital;
+  if (!Number.isFinite(raw)) throw new Error("Invalid profit calculation");
+  return roundMoney(Math.max(raw, -capital));
+};
 
 export const PRACTICE_SIZES = [1000, 10000, 100000, 500000];
 export const DEFAULT_SIZE = 10000;
