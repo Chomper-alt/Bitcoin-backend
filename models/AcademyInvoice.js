@@ -19,7 +19,7 @@ const academyInvoiceSchema = new mongoose.Schema(
     plan: { type: String, required: true },
     // What the invoice pays for: an Academy plan, a mentorship enrolment, or an HPDM program
     // (its assessment fee or one month).
-    product: { type: String, enum: ["academy", "mentorship", "hpdm"], default: "academy" },
+    product: { type: String, enum: ["academy", "mentorship", "hpdm", "shop"], default: "academy" },
     enrolment: { type: mongoose.Schema.Types.ObjectId, ref: "MentorshipEnrolment" },
     hpdm: { type: mongoose.Schema.Types.ObjectId, ref: "HpdmProgram" },
     planLabel: { type: String }, // for invoices priced per program (HPDM) rather than from a plan list

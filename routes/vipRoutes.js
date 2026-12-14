@@ -3,7 +3,7 @@
 // badge and app themes only: no financial benefit, and it unlocks nothing else.
 import express from "express";
 import { protect } from "../middleware/authMiddleware.js";
-import { prestige, setTheme, themeFor } from "../services/prestige.js";
+import { currentTheme, prestige, setTheme } from "../services/prestige.js";
 
 const router = express.Router();
 router.use(protect);
@@ -18,7 +18,7 @@ const send = (res, err) => {
 router.get("/", async (req, res) => {
   try {
     const p = await prestige(req.user._id, { activity: true });
-    res.json({ ...p, theme: themeFor(req.user, p.level) });
+    res.json({ ...p, theme: await currentTheme(req.user, p.level) });
   } catch (err) {
     send(res, err);
   }

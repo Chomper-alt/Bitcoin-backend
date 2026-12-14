@@ -5,8 +5,6 @@ import {
   updateUserRole,
   suspendUser,
   deactivateUser,
-  getAllTransactions,
-  updateTransactionStatus,
   getAllSignalCodes,
   createSignalCode,
   toggleSignalCode,
@@ -29,8 +27,6 @@ router.patch("/users/:id/suspend", suspendUser);
 router.patch("/users/:id/deactivate", deactivateUser);
 
 // ----- TRANSACTIONS -----
-router.get("/transactions", getAllTransactions);
-router.patch("/transactions/:id", updateTransactionStatus);
 
 // ----- TICKETS -----
 router.get("/tickets", getAllTickets);
