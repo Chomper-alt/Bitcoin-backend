@@ -106,6 +106,7 @@ const publicInvoice = (inv, settings) => ({
   plan: inv.plan,
   product: inv.product || "academy",
   planLabel: planLabel(inv),
+  ...(inv.shopItems?.length ? { items: inv.shopItems } : {}),
   priceUsd: inv.priceUsd,
   listPriceUsd: inv.listPriceUsd ?? inv.priceUsd,
   discountPct: inv.discountPct || 0,
@@ -163,7 +164,7 @@ export const canCheckout = (user, settings = academySettings()) =>
 
 // `custom` prices an invoice that isn't on a plan list: { id, label, priceUsd, listPriceUsd, discountPct }.
 // Its price is final (any discount already applied by the caller).
-export async function createInvoice(user, planId, { acceptTerms, client = chainClient, product = "academy", enrolment = null, hpdm = null, custom = null } = {}) {
+export async function createInvoice(user, planId, { acceptTerms, client = chainClient, product = "academy", enrolment = null, hpdm = null, custom = null, shopItems = null } = {}) {
   const settings = academySettings();
   const kind = PRODUCTS[product];
   if (!kind) throw httpError(400, "Unknown product");
@@ -215,6 +216,7 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
     ...(enrolment ? { enrolment } : {}),
     ...(hpdm ? { hpdm } : {}),
     ...(custom ? { planLabel: custom.label } : {}),
+    ...(shopItems ? { shopItems } : {}),
     priceUsd,
     listPriceUsd: plan.priceUsd,
     discountPct: pct,

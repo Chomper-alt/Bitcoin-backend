@@ -14,12 +14,16 @@ onInvoicePaid("shop", async () => {});
 
 /** Items the member owns: { [itemId]: paidAt }. */
 export async function ownedItems(userId) {
-  const paid = await AcademyInvoice.find({ user: userId, product: "shop", status: "paid", chain: academySettings().chain }).select("plan paidAt").lean();
+  const paid = await AcademyInvoice.find({ user: userId, product: "shop", status: "paid", chain: academySettings().chain }).select("plan shopItems paidAt").lean();
   const out = {};
   for (const inv of paid) {
-    if (!SHOP_ITEMS[inv.plan]) continue;
+    // A cart invoice lists its items; older single-item invoices name the item as the plan.
+    const ids = inv.shopItems?.length ? inv.shopItems : [inv.plan];
     const at = inv.paidAt ? new Date(inv.paidAt) : new Date(0);
-    if (!out[inv.plan] || at < out[inv.plan]) out[inv.plan] = at;
+    for (const id of ids) {
+      if (!SHOP_ITEMS[id]) continue;
+      if (!out[id] || at < out[id]) out[id] = at;
+    }
   }
   return out;
 }
@@ -47,15 +51,27 @@ export async function shopHome(user) {
   };
 }
 
+export const MAX_CART = Object.keys(SHOP_ITEMS).length;
+
+/** Pay for a cart: one invoice for every item in it. `{ items: [ids] }` (or `{ item: id }` for one). */
 export async function buy(user, body = {}) {
-  const item = SHOP_ITEMS[body.item];
-  if (!item) throw fail(400, "Choose an item from the shop");
+  const ids = Array.isArray(body.items) ? body.items : body.item ? [body.item] : [];
+  if (!ids.length) throw fail(400, "Your cart is empty");
+  if (ids.length > MAX_CART || new Set(ids).size !== ids.length) throw fail(400, "Each item can be in your cart once");
+  const items = ids.map((id) => SHOP_ITEMS[id]);
+  if (items.some((i) => !i)) throw fail(400, "Choose items from the shop");
   const owned = await ownedItems(user._id);
-  if (owned[item.id]) throw fail(409, `You already own the ${item.label}`);
+  const already = items.filter((i) => owned[i.id]);
+  if (already.length) throw fail(409, `You already own the ${already.map((i) => i.label).join(", ")}`);
+  // Same order every time, so the same cart finds the same unpaid invoice.
+  const sorted = Object.keys(SHOP_ITEMS).filter((id) => ids.includes(id));
+  const list = sorted.map((id) => SHOP_ITEMS[id]);
+  const label = list.length === 1 ? list[0].label : `${list.length} items: ${list.map((i) => i.label.replace(/ theme$/, "")).join(", ")}`;
   // Shop prices are fixed: no referral discount.
-  return createInvoice(user, item.id, {
+  return createInvoice(user, sorted.join("+"), {
     acceptTerms: body.acceptTerms === true,
     product: "shop",
-    custom: { id: item.id, label: item.label, priceUsd: item.priceUsd, discountPct: 0 },
+    custom: { id: sorted.join("+"), label: label.slice(0, 120), priceUsd: list.reduce((s, i) => s + i.priceUsd, 0), discountPct: 0 },
+    shopItems: sorted,
   });
 }
