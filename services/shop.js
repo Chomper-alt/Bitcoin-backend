@@ -6,15 +6,28 @@ import AcademyInvoice from "../models/AcademyInvoice.js";
 import { academySettings } from "../config/academyConfig.js";
 import { SHOP_ITEMS, SHOP_TERMS, XP_BOOST_MULTIPLIER } from "../config/shopConfig.js";
 import { canCheckout, createInvoice, currentInvoice, onInvoicePaid } from "./academyPayments.js";
-import { deliverCollectibles, isNftItem, priceCartCollectibles } from "./collectibles.js";
 import { deliverPasses, isPassItem, priceCartPasses } from "./events.js";
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
-// Ownership of shop items comes from the paid invoice itself; collectibles get a numbered copy.
+// Collectibles were removed from the catalogue (December 2026). An invoice made before that and
+// paid later is flagged so the owners refund those items.
+const isNftItem = (id) => typeof id === "string" && id.startsWith("nft:");
+async function flagRemovedCollectibles(invoice) {
+  const items = (invoice.shopItems || []).filter(isNftItem);
+  for (const item of items) {
+    if ((invoice.shopIssues || []).some((x) => x.item === item)) continue;
+    await AcademyInvoice.updateOne(
+      { _id: invoice._id },
+      { $push: { shopIssues: { item, name: "Digital collectible (no longer sold)", priceUsd: null, reason: "Collectibles were removed: refund this item", at: new Date(), resolved: false } } }
+    );
+  }
+}
+
+// Ownership of shop items comes from the paid invoice itself.
 // Event and class passes are recorded for the member.
 onInvoicePaid("shop", async (invoice) => {
-  await deliverCollectibles(invoice);
+  await flagRemovedCollectibles(invoice);
   await deliverPasses(invoice);
 });
 
@@ -70,7 +83,8 @@ export async function buy(user, body = {}) {
   const owned = await ownedItems(user._id);
   const already = items.filter((i) => owned[i.id]);
   if (already.length) throw fail(409, `You already own the ${already.map((i) => i.label).join(", ")}`);
-  const collectibles = [...(await priceCartCollectibles(user, ids.filter(isNftItem))), ...(await priceCartPasses(user, ids.filter(isPassItem)))];
+  if (ids.some(isNftItem)) throw fail(400, "Collectibles are no longer sold. Remove them from your cart.");
+  const collectibles = await priceCartPasses(user, ids.filter(isPassItem));
   // Same order every time, so the same cart finds the same unpaid invoice.
   const sorted = [...Object.keys(SHOP_ITEMS).filter((id) => shopIds.includes(id)), ...collectibles.map((c) => c.id).sort()];
   const list = [...Object.keys(SHOP_ITEMS).filter((id) => shopIds.includes(id)).map((id) => SHOP_ITEMS[id]), ...collectibles.sort((a, b) => (a.id < b.id ? -1 : 1))];

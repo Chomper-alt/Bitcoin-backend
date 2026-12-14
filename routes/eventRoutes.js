@@ -32,5 +32,6 @@ admin.put("/:id", handle((req) => ev.adminUpdate(req.user, req.params.id, req.bo
 admin.post("/:id/status", handle((req) => ev.adminSetStatus(req.user, req.params.id, req.body?.status)));
 admin.get("/:id/attendees", handle((req) => ev.adminAttendees(req.params.id)));
 admin.post("/passes/:id/refunded", handle((req) => ev.adminRefundPass(req.user, req.params.id)));
+admin.post("/issues/:invoice/resolve", handle((req) => ev.adminResolveIssue(req.user, req.params.invoice, req.body?.item)));
 
 export default router;
