@@ -10,7 +10,7 @@ import { practiceAccount, settleExpired } from "./practiceTrading.js";
 
 const round = (v) => Math.round(v * 100) / 100;
 const DAY = 86400000;
-const PRODUCT_LABELS = { academy: "Academy plans", mentorship: "Mentorship", hpdm: "HPDM", shop: "Shop" };
+const PRODUCT_LABELS = { academy: "Academy plans", mentorship: "Mentorship", hpdm: "HPDM", shop: "Catalogue" };
 
 async function accountValue(userId) {
   const paid = await AcademyInvoice.find({ user: userId, status: "paid", chain: academySettings().chain })
