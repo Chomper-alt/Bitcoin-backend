@@ -11,9 +11,11 @@ export const PASSES = {
     pass: { label: "Event pass", priceUsd: 200, rank: 1, gives: ["text", "podcast", "stream", "recording"] },
   },
   class: {
-    // Weekend classes: members with an active mentorship plan get both without a pass.
-    support: { label: "Weekend class ticket: live class", priceUsd: 100, rank: 1, gives: ["text", "stream"] },
-    video: { label: "Weekend class ticket: class video", priceUsd: 100, rank: 1, gives: ["text", "recording"] },
+    // Weekend classes: members with an active mentorship plan get everything without a pass.
+    text: { label: "Weekend class: text pass", priceUsd: 100, rank: 1, gives: ["text"] },
+    video: { label: "Weekend class: video pass", priceUsd: 150, rank: 2, gives: ["text", "stream", "recording"] },
+    // No longer sold; kept so tickets bought before December 2026 still open the live class.
+    support: { label: "Weekend class ticket: live class", priceUsd: 100, rank: 1, gives: ["text", "stream"], retired: true },
   },
   seminar: {
     text: { label: "Common access (text)", priceUsd: 100, rank: 1, gives: ["text"] },
