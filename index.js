@@ -29,6 +29,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 import "./schedulers/academyPayments.js";
+import "./schedulers/practiceOrders.js";
 
 dotenv.config();
 
