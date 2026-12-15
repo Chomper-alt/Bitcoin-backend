@@ -12,6 +12,7 @@ import mongoose from "mongoose";
 import PracticeAccount from "../models/PracticeAccount.js";
 import PracticeTrade from "../models/PracticeTrade.js";
 import PracticeOrder from "../models/PracticeOrder.js";
+import FuturesPosition from "../models/FuturesPosition.js";
 import MentorshipEnrolment from "../models/MentorshipEnrolment.js";
 import HpdmProgram from "../models/HpdmProgram.js";
 import { getLivePrice, getLivePrices, isSupportedPair, normalizeSymbol } from "../utils/marketPrice.js";
@@ -20,10 +21,10 @@ import { MAX_OPEN, MIN_ORDER_USD, PRACTICE_FEE, PRACTICE_PAIRS } from "../config
 export const PRACTICE_SIZES = [1000, 10000, 100000, 500000];
 export const DEFAULT_SIZE = 10000;
 
-const fail = (status, message) => Object.assign(new Error(message), { status });
-const round = (v) => Math.round(v * 100) / 100;
+export const fail = (status, message) => Object.assign(new Error(message), { status });
+export const round = (v) => Math.round(v * 100) / 100;
 const roundQty = (v) => Math.round(v * 1e8) / 1e8;
-const text = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+export const text = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const validId = (id) => mongoose.isValidObjectId(id);
 
 /** Profit or loss on a timed trade: the price move as a share of the open price, times the capital. */
@@ -34,19 +35,19 @@ export const calculateProfitLoss = ({ direction, openPrice, closePrice, capital 
   return round(Math.max(raw, -capital));
 };
 
-const pairOf = (pair) => {
+export const pairOf = (pair) => {
   const symbol = normalizeSymbol(pair);
   if (!PRACTICE_PAIRS[symbol] || !isSupportedPair(symbol)) throw fail(400, "Choose a coin from the list");
   return symbol;
 };
 
 /** Buy and sell prices around the market price: buys pay half the spread above, sells get half below. */
-const sides = (symbol, price) => {
+export const sides = (symbol, price) => {
   const half = (PRACTICE_PAIRS[symbol]?.spread || 0.0005) / 2;
   return { price, bid: price * (1 - half), ask: price * (1 + half) };
 };
 
-async function quote(symbol) {
+export async function quote(symbol) {
   try {
     const q = await getLivePrice(symbol);
     return { ...sides(symbol, q.price), source: q.source, at: q.at };
@@ -98,7 +99,7 @@ function checkLevels({ stopLoss, takeProfit }, entry) {
   if (takeProfit != null && !(takeProfit > entry)) throw fail(400, "Your take-profit must be above the buy price");
 }
 
-const level = (v, label) => {
+export const level = (v, label) => {
   if (v === undefined || v === null || v === "") return null;
   const n = Number(v);
   if (!Number.isFinite(n) || n <= 0) throw fail(400, `Enter a valid ${label}`);
@@ -362,7 +363,7 @@ export async function updateTrade(userId, tradeId, body = {}) {
 }
 
 // ---------- Stats ----------
-function statsOf(closed, startBalance) {
+export function statsOf(closed, startBalance) {
   const wins = closed.filter((t) => t.profitLoss > 0);
   const losses = closed.filter((t) => t.profitLoss <= 0);
   const sum = (list) => list.reduce((s, t) => s + (t.profitLoss || 0), 0);
@@ -405,10 +406,14 @@ export async function practiceStats(userId) {
   return { since, size: account.size, stats: statsOf(closed, account.size) };
 }
 
-/** Closed practice trades, for mentorship requirements and mentors' view of a student. */
+/** Closed practice trades (spot, older timed trades and futures), for mentorship requirements and mentors' view of a student. */
 export async function practiceSummary(userId, { since } = {}) {
   const q = { user: userId, status: "closed", ...(since ? { closedAt: { $gte: since } } : {}) };
-  const trades = await PracticeTrade.find(q).select("profitLoss closedAt").lean();
+  const [spot, futures] = await Promise.all([
+    PracticeTrade.find(q).select("profitLoss closedAt").lean(),
+    FuturesPosition.find(q).select("profitLoss closedAt").lean(),
+  ]);
+  const trades = [...spot, ...futures];
   const wins = trades.filter((t) => t.profitLoss > 0).length;
   const losses = trades.filter((t) => t.profitLoss < 0).length;
   return {
@@ -426,29 +431,58 @@ export async function studentJournal(mentor, studentId) {
     (await MentorshipEnrolment.exists({ mentor: mentor._id, student: studentId, status: { $in: ["planning", "proposed", "awaiting-payment", "active", "ended"] } })) ||
     (await HpdmProgram.exists({ "review.mentor": mentor._id, student: studentId }));
   if (!teaches) throw fail(404, "Student not found");
-  const [{ stats, since, size }, trades] = await Promise.all([
+  const { futuresStats } = await import("./futuresTrading.js");
+  const [{ stats, since, size }, futures, trades, positions] = await Promise.all([
     practiceStats(studentId),
+    futuresStats(studentId),
     PracticeTrade.find({ user: studentId, kind: "spot" }).sort({ createdAt: -1 }).limit(50).lean(),
+    FuturesPosition.find({ user: studentId }).sort({ createdAt: -1 }).limit(50).lean(),
   ]);
+  const futuresTrades = positions.map((p) => ({
+    id: p._id,
+    market: "futures",
+    pair: p.pair,
+    side: p.side,
+    leverage: p.leverage,
+    status: p.status,
+    capital: p.margin,
+    openPrice: p.entryPrice,
+    closePrice: p.exitPrice ?? null,
+    stopLoss: p.stopLoss,
+    takeProfit: p.takeProfit,
+    profitLoss: p.status === "closed" ? p.profitLoss : null,
+    closeReason: p.closeReason,
+    note: p.note || "",
+    review: p.review || "",
+    openedAt: p.createdAt,
+    closedAt: p.closedAt || null,
+  }));
   return {
     since,
     size,
     stats,
-    trades: trades.map((t) => ({
-      id: t._id,
-      pair: t.pair,
-      status: t.status,
-      capital: t.capital,
-      openPrice: t.openPrice,
-      closePrice: t.closePrice ?? null,
-      stopLoss: t.stopLoss,
-      takeProfit: t.takeProfit,
-      profitLoss: t.status === "closed" ? t.profitLoss : null,
-      closeReason: t.closeReason,
-      note: t.note || "",
-      review: t.review || "",
-      openedAt: t.createdAt,
-      closedAt: t.closedAt || null,
-    })),
+    futures: futures.stats.trades ? { since: futures.since, size: futures.size, stats: futures.stats } : null,
+    trades: [
+      ...trades.map((t) => ({
+        id: t._id,
+        market: "spot",
+        pair: t.pair,
+        status: t.status,
+        capital: t.capital,
+        openPrice: t.openPrice,
+        closePrice: t.closePrice ?? null,
+        stopLoss: t.stopLoss,
+        takeProfit: t.takeProfit,
+        profitLoss: t.status === "closed" ? t.profitLoss : null,
+        closeReason: t.closeReason,
+        note: t.note || "",
+        review: t.review || "",
+        openedAt: t.createdAt,
+        closedAt: t.closedAt || null,
+      })),
+      ...futuresTrades,
+    ]
+      .sort((a, b) => new Date(b.openedAt) - new Date(a.openedAt))
+      .slice(0, 60),
   };
 }
