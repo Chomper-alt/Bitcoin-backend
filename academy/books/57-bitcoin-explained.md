@@ -181,7 +181,7 @@ Leaving BTC on an exchange means trusting that exchange. Several large exchanges
 
 Bitcoin transactions can't be reversed. Once coins are sent to a scammer, they're almost always gone.
 
-> **Practice:** List where any crypto you own is held, and identify the main risk for each. If you only use the demo account, write down the custody approach you'd choose if you ever held real BTC, and why.
+> **Practice:** List where any crypto you own is held, and identify the main risk for each. If you only use the practice account, write down the custody approach you'd choose if you ever held real BTC, and why.
 
 ## Who Holds and Trades Bitcoin
 
@@ -295,7 +295,7 @@ High volatility means stops need to be wider, so position sizes must be smaller 
 | ETFs | Funds traded on stock exchanges | Trading hours, fund fees |
 | Options | Rights to buy or sell at set prices | Complex pricing and risks |
 
-On this platform, you trade a demo account, which lets you practise all of the techniques in this academy on BTC without risking money.
+On this platform, you trade a practice account, which lets you practise all of the techniques in this academy on BTC without risking money.
 
 ### When it's most active
 
@@ -348,7 +348,7 @@ Because most crypto markets follow Bitcoin, check BTC's trend before trading any
 1. **Week 1:** explore a block explorer and a mining statistics site, and calculate current new supply.
 2. **Week 2:** track ETF flows, funding rates and news alongside the price.
 3. **Week 3:** mark key levels on BTC's daily and weekly charts and measure its volatility.
-4. **Week 4:** demo trade BTC with your strategy, using volatility-based sizing and a daily check of the calendar.
+4. **Week 4:** practice trade BTC with your strategy, using volatility-based sizing and a daily check of the calendar.
 
 > **Key idea:** Understanding how Bitcoin works, who trades it and what moves its price gives context to every chart. Respect its volatility, its sensitivity to leverage and news, and its role as the leader of the crypto market.
 

@@ -36,7 +36,7 @@ No pattern breaks the "expected" way every time. Research and practical experien
 
 > **Key idea:** Ask "what are buyers and sellers doing here?" before asking "what is this pattern called?". If the story makes sense, the name follows.
 
-> **Practice:** Scroll through a long stretch of the demo chart's 1H history. Mark every shape you think might be a pattern, then apply the four validity checks. Count how many survive.
+> **Practice:** Scroll through a long stretch of the practice chart's 1H history. Mark every shape you think might be a pattern, then apply the four validity checks. Count how many survive.
 
 ## Triangles
 
@@ -73,7 +73,7 @@ Breakouts tend to be most reliable when they occur roughly two-thirds to three-q
 | Descending | Bottom | Falling highs | Bearish |
 | Symmetrical | None | Both | With prior trend |
 
-> **Practice:** Find one example of each triangle type on the demo chart's history. Measure the height, project the target, and check how far price actually went after the break.
+> **Practice:** Find one example of each triangle type on the practice chart's history. Measure the height, project the target, and check how far price actually went after the break.
 
 ## Flags, Pennants and Rectangles
 
@@ -122,7 +122,7 @@ The traditional target projects the pole's length from the breakout point. In pr
 
 A failed bull flag often leads to a sharp drop, as the traders who bought it exit.
 
-> **Practice:** Find ten bull or bear flags on the demo chart's 15m view. For each, measure what fraction of the pole the flag retraced. Compare the outcomes of shallow and deep flags.
+> **Practice:** Find ten bull or bear flags on the practice chart's 15m view. For each, measure what fraction of the pole the flag retraced. Compare the outcomes of shallow and deep flags.
 
 ## Wedges
 
@@ -159,7 +159,7 @@ Wedges look like triangles, but both boundaries slope in the same direction. The
 
 > **Warning:** Wedges can keep grinding in the "wrong" direction longer than expected. Don't trade a wedge before its line actually breaks.
 
-> **Practice:** Look for a rising wedge at the end of an uptrend on the demo chart's history. Check whether RSI showed bearish divergence inside it, and what happened after the lower line broke.
+> **Practice:** Look for a rising wedge at the end of an uptrend on the practice chart's history. Check whether RSI showed bearish divergence inside it, and what happened after the lower line broke.
 
 ## Double and Triple Tops and Bottoms
 
@@ -200,7 +200,7 @@ After the neckline breaks, price often returns to it once. The old support now a
 | Close below neckline | Yes | Entry possible |
 | Retest of neckline from below | Yes | Often the best entry |
 
-> **Practice:** Find five double tops or bottoms in the demo chart's history. For each, record whether the neckline broke, whether a retest happened, and whether the measured target was reached.
+> **Practice:** Find five double tops or bottoms in the practice chart's history. For each, record whether the neckline broke, whether a retest happened, and whether the measured target was reached.
 
 ## Head and Shoulders
 
@@ -246,7 +246,7 @@ A neckline sloping down (in a top) means the pullbacks were getting weaker, a be
 
 > **Key idea:** A head and shoulders is simply "higher high, then lower high, then lower low". If you can see that sequence, you understand the pattern, whatever it looks like.
 
-> **Practice:** Find a head and shoulders (or inverse) on the demo chart's history. Label each part, draw the neckline, measure the target, and check how price actually behaved after the break and on any retest.
+> **Practice:** Find a head and shoulders (or inverse) on the practice chart's history. Label each part, draw the neckline, measure the target, and check how price actually behaved after the break and on any retest.
 
 ## Rounding Patterns and the Cup and Handle
 
@@ -281,7 +281,7 @@ The inverse: a gradual dome where buying fades and selling takes over. Often see
 | Handle volume | Low | High |
 | Breakout volume | Strong | Weak |
 
-> **Practice:** Look at the demo chart's 1H history for any slow, rounded turning points. Compare how long they took to form with how long sharp V-shaped reversals took, and how far price travelled afterwards.
+> **Practice:** Look at the practice chart's 1H history for any slow, rounded turning points. Compare how long they took to form with how long sharp V-shaped reversals took, and how far price travelled afterwards.
 
 ## Patterns Across Timeframes
 
@@ -325,7 +325,7 @@ A pattern should take a reasonable amount of time relative to the move it's part
 | 1H – 4H | Hours to days | Moderate | Swing setups |
 | Daily – weekly | Weeks to months | Higher | Major trend changes and targets |
 
-> **Practice:** Find a 4H pattern on the demo chart's history and then look at the same period on the 15m chart. Identify a smaller pattern or structure break that would have given you a tighter entry. Calculate the reward-to-risk both ways.
+> **Practice:** Find a 4H pattern on the practice chart's history and then look at the same period on the 15m chart. Identify a smaller pattern or structure break that would have given you a tighter entry. Calculate the reward-to-risk both ways.
 
 ## Pattern Case Studies
 
@@ -362,7 +362,7 @@ The clearest way to understand patterns is to follow complete examples from form
 | Head and shoulders | Incomplete pattern | Wait for completion; don't trade the "possible" pattern |
 | Triangle | Breakout against trend, weak volume | Context and volume matter more than the shape |
 
-> **Practice:** Write up three of your own case studies from the demo chart's history in the same format: setup, trigger, plan, outcome and lesson. Include at least one failure.
+> **Practice:** Write up three of your own case studies from the practice chart's history in the same format: setup, trigger, plan, outcome and lesson. Include at least one failure.
 
 ## Trading Patterns: A Complete Process
 
@@ -402,4 +402,4 @@ After 50 or more pattern trades, split your journal by pattern type. You'll like
 
 > **Key idea:** A pattern is a reason to look closely, not a reason to trade. The trade comes from context, completion and a sound risk-reward plan.
 
-> **Practice:** For the next month, take only pattern trades that pass all seven steps on the demo account. Record each pattern type and result, and calculate your expectancy for each type at the end of the month.
+> **Practice:** For the next month, take only pattern trades that pass all seven steps on the practice account. Record each pattern type and result, and calculate your expectancy for each type at the end of the month.

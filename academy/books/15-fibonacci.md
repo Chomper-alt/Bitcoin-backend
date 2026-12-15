@@ -34,7 +34,7 @@ These ratios appear in many natural patterns, which led traders to look for them
 
 > **Key idea:** Treat Fibonacci levels as places to pay attention, not places where price must turn. Their power comes from confluence, not from the numbers themselves.
 
-> **Practice:** Take any five swings on the demo chart's history and draw retracements on each. Record where each pullback actually ended. Count how many ended within a small distance of a Fibonacci level, and how many did not.
+> **Practice:** Take any five swings on the practice chart's history and draw retracements on each. Record where each pullback actually ended. Count how many ended within a small distance of a Fibonacci level, and how many did not.
 
 ## Drawing Retracements Correctly
 
@@ -88,7 +88,7 @@ On any chart there are big swings and small ones. A pullback on the 15m chart ma
 | Mixing wick and body anchors | Inconsistent levels between trades |
 | Drawing on tiny swings | Levels everywhere, meaning nothing |
 
-> **Practice:** Choose three clear impulse moves on the demo chart. Calculate the retracement levels by hand using the formula, then compare them with your charting tool's levels if it has one.
+> **Practice:** Choose three clear impulse moves on the practice chart. Calculate the retracement levels by hand using the formula, then compare them with your charting tool's levels if it has one.
 
 ## Reading Retracement Depth
 
@@ -121,7 +121,7 @@ Watch how the depth changes during a trend:
 
 > **Example:** ETH's first pullback in a new uptrend retraces 38% of its impulse. The second retraces 50%. The third retraces 76%. Even though each pullback held above the previous low, the deepening retracements show buyers losing control. The fourth pullback breaks the low and the trend ends.
 
-> **Practice:** For three trends on the demo chart's history, measure the retracement depth of every pullback. Plot the sequence and note whether deepening pullbacks preceded the end of each trend.
+> **Practice:** For three trends on the practice chart's history, measure the retracement depth of every pullback. Plot the sequence and note whether deepening pullbacks preceded the end of each trend.
 
 ## Confluence: Fibonacci With Structure
 
@@ -154,7 +154,7 @@ Three points or more marks a high-quality area. A bare Fibonacci level with noth
 
 Two tools that measure the same thing don't add much. A Fibonacci level matching another Fibonacci level from the *same* swing, for example, is not real confluence. Look for agreement between different kinds of evidence.
 
-> **Practice:** For the next five pullbacks on the demo chart, score the confluence at each Fibonacci level before price arrives. Afterwards, check whether the highest-scoring level produced the strongest reaction.
+> **Practice:** For the next five pullbacks on the practice chart, score the confluence at each Fibonacci level before price arrives. Afterwards, check whether the highest-scoring level produced the strongest reaction.
 
 ## Entries at Retracement Levels
 
@@ -184,7 +184,7 @@ Placing limit orders directly at Fibonacci levels gives better prices, but many 
 
 > **Example:** Using the BTC example, price reaches 59,540 in the confluence area and forms a hammer with a low of 59,480, closing at 59,700. Entry 59,700; stop 59,350 (below the zone, near the 78.6% region with a buffer); risk 350. First target the previous high at 62,000: reward 2,300, more than 6:1. Even a partial exit at 60,700 offers about 2.9:1.
 
-> **Practice:** Apply the seven-step plan to ten historical pullbacks on the demo chart. Record results for two versions: limit entries at the 61.8% level, and confirmation entries. Compare the expectancy of each.
+> **Practice:** Apply the seven-step plan to ten historical pullbacks on the practice chart. Record results for two versions: limit entries at the 61.8% level, and confirmation entries. Compare the expectancy of each.
 
 ## Extensions and Projections for Targets
 
@@ -246,7 +246,7 @@ Decide which response you'll use before the trade, and write it in your plan. Ma
 | 100% projection (AB = CD) | Repeating the first leg | Main swing target |
 | 161.8% extension or projection | Original swing | Extended target in strong trends |
 
-> **Practice:** On five completed trends on the demo chart's history, calculate the 127.2% and 161.8% extensions and the 100% projection. Record which levels price reached and where it actually turned.
+> **Practice:** On five completed trends on the practice chart's history, calculate the 127.2% and 161.8% extensions and the 100% projection. Record which levels price reached and where it actually turned.
 
 ## Fibonacci Clusters
 
@@ -270,7 +270,7 @@ With enough swings and enough ratios, you can find a "cluster" almost anywhere. 
 
 > **Key idea:** A cluster is valuable only when it comes from a few genuinely important swings. If you need ten swings to find one, it isn't a cluster.
 
-> **Practice:** For BTC on the demo chart's 1H view, draw retracements on the two most important recent swings and a projection from the latest pullback. Mark any cluster, and watch how price behaves there.
+> **Practice:** For BTC on the practice chart's 1H view, draw retracements on the two most important recent swings and a projection from the latest pullback. Mark any cluster, and watch how price behaves there.
 
 ## Worked Examples
 
@@ -311,7 +311,7 @@ Back to BTC: entry at 59,700 after the hammer in the 61.8% confluence zone, stop
 
 Large R multiples like these are possible when the entry is precise and the stop is tight. They are also rarer than beginners expect: many such trades are stopped out before the first target. Your journal, not one good example, should tell you what your real average is.
 
-> **Practice:** Recreate each of the three examples on the demo chart using real swings of your own choosing. Write the full plan (levels, confluence score, entry, stop, targets and R multiples) before checking what price did next.
+> **Practice:** Recreate each of the three examples on the practice chart using real swings of your own choosing. Write the full plan (levels, confluence score, entry, stop, targets and R multiples) before checking what price did next.
 
 ## When Fibonacci Fails
 
@@ -341,7 +341,7 @@ Many "failures" are drawing errors: a swing measured from the wrong point, or on
 | Pullback beyond 78.6% | Trend in doubt |
 | High-confluence area | Best |
 
-> **Practice:** Review the five Fibonacci trades with the worst results in your demo journal. For each, check: was there a clear trend? Were the anchors drawn by your rules? Was there confluence? Write down the most common cause.
+> **Practice:** Review the five Fibonacci trades with the worst results in your practice journal. For each, check: was there a clear trend? Were the anchors drawn by your rules? Was there confluence? Write down the most common cause.
 
 ## Using Fibonacci Responsibly
 
@@ -386,4 +386,4 @@ After 50 or more trades, compare results where Fibonacci confluence was present 
 
 > **Key idea:** Fibonacci tools are best used to organise where you look and how you plan, not to decide whether to trade. Structure and price behaviour make the decision.
 
-> **Practice:** For your next 20 demo trades, record whether a Fibonacci level was part of the setup and what its confluence score was. At the end, compare the results of trades with high, low and no Fibonacci confluence.
+> **Practice:** For your next 20 practice trades, record whether a Fibonacci level was part of the setup and what its confluence score was. At the end, compare the results of trades with high, low and no Fibonacci confluence.

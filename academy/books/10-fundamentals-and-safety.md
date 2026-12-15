@@ -401,9 +401,9 @@ You've reached the end of the Foundations track, the first ten books of the Meta
 
 ### A 90-day practice plan
 
-1. **Weeks 1–2:** reread Books 3 and 4. Mark structure and levels on the demo chart daily, without trading.
+1. **Weeks 1–2:** reread Books 3 and 4. Mark structure and levels on the practice chart daily, without trading.
 2. **Weeks 3–4:** choose one setup. Backtest it over 50 examples.
-3. **Weeks 5–10:** forward test it on the demo account with full journaling and fixed risk rules. Aim for 50+ trades with 90%+ plan adherence.
+3. **Weeks 5–10:** forward test it on the practice account with full journaling and fixed risk rules. Aim for 50+ trades with 90%+ plan adherence.
 4. **Weeks 11–12:** do a full review: statistics, journal patterns, rule adjustments. Decide honestly whether to continue testing, adjust, or try a different setup.
 
 ### Keep learning

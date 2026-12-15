@@ -134,7 +134,7 @@ Some markets require large minimum positions, whatever the size of your account.
 
 ### Practice first, size later
 
-On a demo account, account size constraints don't apply in the same way, but practising with realistic sizes still matters. Practise with the account size and risk you'd actually use, so that your habits, position sizes and emotional responses carry over if you ever trade real money elsewhere.
+On a practice account, account size constraints don't apply in the same way, but practising with realistic sizes still matters. Practise with the account size and risk you'd actually use, so that your habits, position sizes and emotional responses carry over if you ever trade real money elsewhere.
 
 ### Instruments for small accounts
 
@@ -300,7 +300,7 @@ Markets move between trending and ranging phases. A market that suited your stra
 1. **Shortlist** two or three markets that fit your schedule and account.
 2. **Study** each: drivers, sessions, typical ranges and key events.
 3. **Test** your strategy on each with historical data (Book 40).
-4. **Demo trade** the best one for at least 30 trades.
+4. **Practice trade** the best one for at least 30 trades.
 5. **Commit** to it for a defined period, such as six months.
 6. **Review** with your statistics, and only then consider adding a second market.
 
@@ -323,7 +323,7 @@ Switching markets every few weeks almost guarantees shallow knowledge and small,
 
 ### Adding a second market
 
-When you're consistent in one market, a second can add opportunities. Choose one with a different driver or session, so it adds diversification rather than doubling the same risk (Book 45). Start the second market at an early stage: testing and demo trading again, even if you're experienced elsewhere (Book 55).
+When you're consistent in one market, a second can add opportunities. Choose one with a different driver or session, so it adds diversification rather than doubling the same risk (Book 45). Start the second market at an early stage: testing and practice trading again, even if you're experienced elsewhere (Book 55).
 
 ### Keep watching the others
 
@@ -369,7 +369,7 @@ Record your market choice and the reasons in your trading plan. When you're temp
 1. **Week 1:** map your trading hours against market sessions and shortlist markets.
 2. **Week 2:** check sizing, costs, leverage and access for each.
 3. **Week 3:** test your strategy on the shortlist.
-4. **Week 4:** choose your main market, write your summary and begin demo trading it.
+4. **Week 4:** choose your main market, write your summary and begin practice trading it.
 
 > **Key idea:** Choose the market that fits your time, capital, temperament and strategy, test it, commit to it and learn it deeply. Add more markets only after you're consistent, and only ones that genuinely diversify.
 

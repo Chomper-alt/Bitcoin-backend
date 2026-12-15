@@ -39,7 +39,7 @@ Major crypto assets are considerably more volatile than most large stock indices
 
 > **Key idea:** Volatility isn't good or bad. It's a condition you measure and adapt to, just like trend direction.
 
-> **Practice:** On the demo chart, find the quietest week and the most volatile week of the last three months. Write down the average candle size in each, and how the price action looked different.
+> **Practice:** On the practice chart, find the quietest week and the most volatile week of the last three months. Write down the average candle size in each, and how the price action looked different.
 
 ## True Range and the ATR
 
@@ -89,7 +89,7 @@ ATR rises in strong rallies and in crashes alike. It tells you nothing about whi
 
 A 15m ATR, a 4H ATR and a daily ATR measure completely different things. Always use the ATR from the timeframe your trade is based on.
 
-> **Practice:** Calculate the true range by hand for ten consecutive candles on the demo chart. Average them to get a 10-period ATR, and compare it with an ATR indicator if your chart has one.
+> **Practice:** Calculate the true range by hand for ten consecutive candles on the practice chart. Average them to get a 10-period ATR, and compare it with an ATR indicator if your chart has one.
 
 ## Reading the ATR
 
@@ -128,7 +128,7 @@ To compare volatility across different prices or markets, express ATR as a perce
 
 Trends often begin with an expansion in ATR as price breaks out of a quiet range. Mature trends can see ATR rise further into a climax. Calm, low-ATR trends with steady small candles are often the most comfortable to trade, because pullbacks are orderly.
 
-> **Practice:** Plot a 14-period ATR on the 4H demo chart. Mark the three lowest and three highest ATR readings of the last three months. For each, note what price did over the following week.
+> **Practice:** Plot a 14-period ATR on the 4H practice chart. Mark the three lowest and three highest ATR readings of the last three months. For each, note what price did over the following week.
 
 ## Volatility-Based Stops
 
@@ -180,7 +180,7 @@ You can't eliminate slippage, but you can allow for it: use smaller sizes when v
 
 Sometimes the logical stop is several ATRs away, making the trade's reward-to-risk poor. The answer isn't to tighten the stop to an illogical place. Either reduce the position size (Chapter 5) or skip the trade.
 
-> **Practice:** Review your last 20 demo trades. For each, calculate the stop distance in ATR. Did the trades stopped out by noise have stops under 1 ATR?
+> **Practice:** Review your last 20 practice trades. For each, calculate the stop distance in ATR. Did the trades stopped out by noise have stops under 1 ATR?
 
 ## Position Sizing With ATR
 
@@ -190,7 +190,7 @@ A fixed position size means your risk changes every time volatility changes. Siz
 
 **Position size = Amount at risk ÷ Stop distance**
 
-> **Example:** A demo account of $10,000, risking 1% per trade = **$100**.
+> **Example:** A practice account of $10,000, risking 1% per trade = **$100**.
 > BTC is at 60,000, with a 4H ATR of 1,200. Using a 1.5 × ATR stop, the stop distance is 1,800.
 > Position size = 100 ÷ 1,800 ≈ **0.0556 BTC**, a position worth about $3,333.
 >
@@ -215,7 +215,7 @@ ATR sizing also lets you risk the same amount on different markets. If ETH is mo
 
 > **Key idea:** Decide how much you're willing to lose first, place the stop where the idea is wrong, then let the distance decide the size. Never decide the size first and squeeze the stop to fit.
 
-> **Practice:** For your next ten demo trades, calculate the position size with the formula above before entering. Record the dollar risk on each, and check that it stays consistent.
+> **Practice:** For your next ten practice trades, calculate the position size with the formula above before entering. Record the dollar risk on each, and check that it stays consistent.
 
 ## Bollinger Bands
 
@@ -263,7 +263,7 @@ Two derived measures make the bands easier to compare:
 
 A close outside the bands doesn't mean price must come back. In strong trends, price repeatedly closes on or beyond the outer band. As with oscillators (Book 17), extremes in the trend direction usually show strength.
 
-> **Practice:** Add Bollinger Bands (20, 2) to the demo chart. Find three squeezes and three periods where price walked a band. Record what happened after each.
+> **Practice:** Add Bollinger Bands (20, 2) to the practice chart. Find three squeezes and three periods where price walked a band. Record what happened after each.
 
 ## Keltner Channels and the Squeeze
 
@@ -307,7 +307,7 @@ A squeeze says that a volatility expansion is likely; it doesn't say which direc
 
 Squeezes often produce a fake move in one direction before the real move in the other. A tight stop and a willingness to re-enter if the opposite breakout comes can help, but limit yourself to two attempts per squeeze.
 
-> **Practice:** Find five squeezes on the demo chart's history. For each, record the direction of the first breakout, whether it held, and the size of the move that followed compared with the range height.
+> **Practice:** Find five squeezes on the practice chart's history. For each, record the direction of the first breakout, whether it held, and the size of the move that followed compared with the range height.
 
 ## The Volatility Cycle
 
@@ -339,7 +339,7 @@ These often come just before an expansion. Placing entry triggers just beyond th
 
 The cycle tells you volatility will probably expand. It tells you nothing about which way price will go. Use structure and the higher-timeframe trend to decide whether you favour one side, and let the breakout confirm.
 
-> **Practice:** For one month, label each day on the demo chart as contraction, expansion, trend or climax. At the end, compare the results of your demo trades in each phase.
+> **Practice:** For one month, label each day on the practice chart as contraction, expansion, trend or climax. At the end, compare the results of your practice trades in each phase.
 
 ## Volatility, Targets and Expectations
 
@@ -371,7 +371,7 @@ Expressing both stop and target in ATR helps you compare trades fairly:
 
 In high-volatility regimes, both wins and losses are larger in points, and results swing more from week to week. In low-volatility regimes, progress is slower. Neither should change your risk per trade; ATR sizing keeps that constant.
 
-> **Practice:** For your last 20 demo trades, record how far each moved in your favour before reversing, measured in ATR. Use the average to set more realistic targets for your next trades.
+> **Practice:** For your last 20 practice trades, record how far each moved in your favour before reversing, measured in ATR. Use the average to set more realistic targets for your next trades.
 
 ## Adapting to Volatility: Mistakes and a Practice Plan
 
@@ -412,7 +412,7 @@ This final chapter brings the book together and lists the most common volatility
 ### A four-week practice plan
 
 1. **Week 1:** add ATR to your chart and record the ATR and ATR% at the start of each day.
-2. **Week 2:** calculate every demo trade's stop in ATR and its size from your fixed dollar risk.
+2. **Week 2:** calculate every practice trade's stop in ATR and its size from your fixed dollar risk.
 3. **Week 3:** add Bollinger Bands and Keltner Channels; mark every squeeze and record what follows.
 4. **Week 4:** review your journal and compare your results across volatility regimes.
 

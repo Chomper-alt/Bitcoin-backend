@@ -39,7 +39,7 @@ Mean reversion strategies often win 60% to 75% of their trades, but the average 
 
 > **Key idea:** Mean reversion offers frequent small wins in exchange for exposure to rare large losses. Everything in this book is about collecting the first while limiting the second.
 
-> **Practice:** On a 4H demo chart, add the SMA 20. Find ten occasions when price moved far from it. Record how many times price returned to the average within ten candles.
+> **Practice:** On a 4H practice chart, add the SMA 20. Find ten occasions when price moved far from it. Record how many times price returned to the average within ten candles.
 
 ## Why Prices Revert
 
@@ -74,7 +74,7 @@ Prices don't revert when the move reflects a **real change in value**: important
 | Major news that changes value | Rarely |
 | Start of a new trend | Rarely |
 
-> **Practice:** Find five sharp moves on your demo chart. For each, note whether there was news behind it and whether price reverted. Record any pattern you see.
+> **Practice:** Find five sharp moves on your practice chart. For each, note whether there was news behind it and whether price reverted. Record any pattern you see.
 
 ## Measuring the Stretch
 
@@ -369,8 +369,8 @@ Even with perfect discipline, mean reversion will produce losing streaks during 
 
 1. **Week 1:** choose one stretch measure and one regime filter. Mark every signal on two years of historical data. Don't trade.
 2. **Week 2:** test one setup on those signals with fixed stops and exits. Calculate win rate, average win, average loss and expectancy.
-3. **Week 3:** trade the setup on the demo account, with every trade's maximum risk fixed before entry.
-4. **Week 4:** review every loss, check whether the regime filter was respected, and compare the live demo results with your test.
+3. **Week 3:** trade the setup on the practice account, with every trade's maximum risk fixed before entry.
+4. **Week 4:** review every loss, check whether the regime filter was respected, and compare the live practice results with your test.
 
 > **Key idea:** Mean reversion buys fear and sells greed, but only in the right regime and with fixed risk. It wins often and loses rarely, so its long-term result depends almost entirely on keeping those rare losses small.
 

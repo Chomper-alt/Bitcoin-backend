@@ -331,7 +331,7 @@ DeFi is unforgiving of mistakes, and most of them can't be undone. Before using 
 
 ### Test networks
 
-Many protocols run copies on **test networks**, where tokens have no value. Practising swaps, deposits and loans there teaches the mechanics, including approvals, slippage and health factors, without any financial risk. It's the DeFi equivalent of a demo account.
+Many protocols run copies on **test networks**, where tokens have no value. Practising swaps, deposits and loans there teaches the mechanics, including approvals, slippage and health factors, without any financial risk. It's the DeFi equivalent of a practice account.
 
 ### Records and costs
 

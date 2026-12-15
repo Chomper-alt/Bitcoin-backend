@@ -27,7 +27,7 @@ In an uptrend, buyers push price to a new high, then some take profit and new bu
 
 > **Key idea:** A pullback trade is a trend trade with a better entry. If there's no clear trend, there's no pullback, only price moving around.
 
-> **Practice:** Open a 4H ETH demo chart and find a clear uptrend. Mark every pullback within it. For each, note how deep it went as a percentage of the previous leg and where it stopped.
+> **Practice:** Open a 4H ETH practice chart and find a clear uptrend. Mark every pullback within it. For each, note how deep it went as a percentage of the previous leg and where it stopped.
 
 ## Confirming the Trend First
 
@@ -248,7 +248,7 @@ For trends with deeper, slower pullbacks.
 | Flip-zone retest | Fresh breakouts | The breakout fails and the zone breaks |
 | Deep Fibonacci | Normal or maturing trends | The pullback is actually a reversal |
 
-> **Practice:** Find five historical examples of each setup on demo charts. Apply the rules exactly and record each result in R. Note which setup suited your market best.
+> **Practice:** Find five historical examples of each setup on practice charts. Apply the rules exactly and record each result in R. Note which setup suited your market best.
 
 ## Managing the Trade
 
@@ -286,7 +286,7 @@ Everything in this book applies to downtrends, upside down. In a downtrend, a pu
 
 The same setups work on any timeframe, but their character changes. On the daily chart, a pullback can take a week to develop and the trade can last a month. On the 15m chart, it can form and finish within an hour, with costs and noise taking a much larger share of each trade. Whatever timeframe you trade, check the next timeframe up: a 1H pullback long is far more reliable when the 4H trend is also up and the 4H chart isn't sitting just below major resistance.
 
-> **Practice:** For your next ten demo pullback trades, write the management plan before entry: where you'll take partial profit, when you'll move to breakeven and how you'll trail.
+> **Practice:** For your next ten practice pullback trades, write the management plan before entry: where you'll take partial profit, when you'll move to breakeven and how you'll trail.
 
 ## When Pullbacks Become Reversals
 
@@ -351,7 +351,7 @@ Pullback trading rewards patience: waiting for the trend, waiting for the zone a
 
 1. **Week 1:** apply the trend checklist and classify pullbacks as healthy or unhealthy on historical charts. Don't trade.
 2. **Week 2:** mark confluence zones in advance and record where pullbacks actually ended.
-3. **Week 3:** trade the setup that best suits your market on the demo account, with triggers and pre-written management plans.
+3. **Week 3:** trade the setup that best suits your market on the practice account, with triggers and pre-written management plans.
 4. **Week 4:** add a second setup, and compare the results of both in R.
 
 > **Key idea:** Pullback trading is trend trading with patience. Confirm the trend, wait for a healthy pullback to reach a confluence zone, let a trigger confirm buyers are back, and keep your stop just beyond the point where the idea is wrong.

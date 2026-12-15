@@ -162,7 +162,7 @@ The Asian range breakout trades the first sustained move out of the overnight ra
 
 ### Position size check
 
-Tight intraday stops can produce large positions. With a $10,000 demo account and 0.5% risk ($50), the position is $50 ÷ 370 = about 0.135 BTC, worth about $8,300, most of the account. At 1% risk, the position would be worth more than the account and would need leverage. Always check the position value as well as the risk (Book 7).
+Tight intraday stops can produce large positions. With a $10,000 practice account and 0.5% risk ($50), the position is $50 ÷ 370 = about 0.135 BTC, worth about $8,300, most of the account. At 1% risk, the position would be worth more than the account and would need leverage. Always check the position value as well as the risk (Book 7).
 
 ### Higher-timeframe direction
 
@@ -340,7 +340,7 @@ Activity often falls during summer holidays in Europe and the US, and in the las
 
 1. **Week 1:** carry out the hourly volatility study and the session-range study for your main market.
 2. **Week 2:** test the three setups on the history from your studies, including fees.
-3. **Week 3:** trade one setup on the demo account during its session only, marking the session levels each morning.
+3. **Week 3:** trade one setup on the practice account during its session only, marking the session levels each morning.
 4. **Week 4:** review every trade and add a second setup if the first is working as tested.
 
 > **Key idea:** Session trading matches the setup to the time of day. Measure when your market moves, trade those hours with setups suited to them, and leave the quiet hours alone.

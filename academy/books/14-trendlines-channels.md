@@ -34,7 +34,7 @@ In a healthy uptrend, buyers step in at progressively higher prices. If they ten
 
 > **Key idea:** A trendline is a hypothesis about a trend's pace. A third reaction supports it; a clean break disproves it.
 
-> **Practice:** On the demo chart's 4H view, find a trend and draw a line through its first two swing lows. Before scrolling forward, predict where the next pullback should touch the line. Then scroll forward and check.
+> **Practice:** On the practice chart's 4H view, find a trend and draw a line through its first two swing lows. Before scrolling forward, predict where the next pullback should touch the line. Then scroll forward and check.
 
 ## Drawing Trendlines Correctly
 
@@ -73,7 +73,7 @@ As new swings form, a better line may appear:
 
 > **Example:** BTC on the 4H chart makes lows at 57,200, 58,400 and 59,500 over ten days. A line through the first two lows, about five days apart, rises 1,200 points over 5 days, roughly 240 points a day. Projected forward five more days, it reaches about 59,600. The third low at 59,500 sits just below, a near-touch through the wick, which supports the line.
 
-> **Practice:** Write your own trendline rules: wick or body, minimum separation between anchors, and maximum number of bodies the line may cut through. Apply them to five trends on the demo chart's history.
+> **Practice:** Write your own trendline rules: wick or body, minimum separation between anchors, and maximum number of bodies the line may cut through. Apply them to five trends on the practice chart's history.
 
 ## Validating and Grading Trendlines
 
@@ -110,7 +110,7 @@ Each test of a line uses up some of the buying (or selling) waiting there. If su
 
 > **Key idea:** A line with more touches is more widely watched, but a line whose bounces are getting weaker is warning you of a break.
 
-> **Practice:** Grade every trendline on your demo chart using the table. Remove any line scoring poorly. For the remaining lines, note whether the bounces are getting stronger or weaker.
+> **Practice:** Grade every trendline on your practice chart using the table. Remove any line scoring poorly. For the remaining lines, note whether the bounces are getting stronger or weaker.
 
 ## Trading Trendline Bounces
 
@@ -149,7 +149,7 @@ As with horizontal levels, how price arrives matters. A slow, quiet pullback int
 | Stop | Below the line and the trigger, plus buffer |
 | Target | Previous high or channel top; at least 1.5R |
 
-> **Practice:** On the demo chart's history, find ten trendline touches in established trends. Apply the setup rules strictly and record the result of each bounce trade, in R.
+> **Practice:** On the practice chart's history, find ten trendline touches in established trends. Apply the setup rules strictly and record the result of each bounce trade, in R.
 
 ## Trendline Breaks and What Follows
 
@@ -208,7 +208,7 @@ In ranges and choppy markets, trendlines get broken and recovered repeatedly. If
 
 > **Key idea:** A trendline break is a change in pace, not automatically a change in direction. Let structure confirm the reversal.
 
-> **Practice:** Find five trendline breaks on the demo chart's history. Classify each outcome as reversal, range or gentler continuation. Note what signs, if any, appeared before each outcome became clear.
+> **Practice:** Find five trendline breaks on the practice chart's history. Classify each outcome as reversal, range or gentler continuation. Note what signs, if any, appeared before each outcome became clear.
 
 ## Channels: Drawing and Trading Them
 
@@ -248,7 +248,7 @@ One of the most useful channel signals is a **failure to reach**: in a rising ch
 
 > **Example:** BTC trades in a rising 1H channel about 900 points wide. Three rallies have touched the upper line. The latest rally stops 450 points below it, halfway up the channel, and turns down. A trader holding long tightens the stop to the last higher low, which is hit two days later when the lower line breaks.
 
-> **Practice:** Draw channels around three trends on the demo chart's history. For each, note the last rally that failed to reach the opposite line, and what happened over the following swings.
+> **Practice:** Draw channels around three trends on the practice chart's history. For each, note the last rally that failed to reach the opposite line, and what happened over the following swings.
 
 ## Channel Variations
 
@@ -313,7 +313,7 @@ A near-vertical move after a long trend, often with extreme volume and media att
 
 > **Example:** SOL rises steadily along a line through 60 and 64 for three weeks. It then accelerates: a new line through 66 and 72 is twice as steep. A week later price spikes to 80 on record volume and immediately falls back below the steep line. Within days it also breaks the original, gentler line. The acceleration was the trend's final phase.
 
-> **Practice:** On the longest trend you can find in the demo chart's history, draw the original trendline and every steeper or shallower line that followed. Mark the point where the sequence suggested the trend was ending.
+> **Practice:** On the longest trend you can find in the practice chart's history, draw the original trendline and every steeper or shallower line that followed. Mark the point where the sequence suggested the trend was ending.
 
 ## Trendlines Across Timeframes
 
@@ -346,7 +346,7 @@ Keep higher-timeframe lines in a distinct colour, and limit yourself to the one 
 | 4H | Swing structure | 1–2 |
 | 1H / 15m | Entry timing | 1 |
 
-> **Practice:** Pick a rising 4H trendline on the demo chart's history. On the 15m chart, find the moment price reached it and identify the 15m downtrend line that broke as the bounce began. Calculate the risk of entering on the 15m break versus entering on the 4H touch alone.
+> **Practice:** Pick a rising 4H trendline on the practice chart's history. On the 15m chart, find the moment price reached it and identify the 15m downtrend line that broke as the bounce began. Calculate the risk of entering on the 15m break versus entering on the 4H touch alone.
 
 ## Common Mistakes and a Practice Plan
 
@@ -374,7 +374,7 @@ Trendlines are simple to draw and easy to misuse. This final chapter collects th
 
 1. **Week 1: drawing.** Draw lines on 20 historical trends using your written rules. Check how many earned a third touch.
 2. **Week 2: grading.** Grade every line. Track which grades produced the most reliable reactions.
-3. **Week 3: bounces and breaks.** Trade bounces on the demo account using the Chapter 4 setup, and record what happened at every break.
+3. **Week 3: bounces and breaks.** Trade bounces on the practice account using the Chapter 4 setup, and record what happened at every break.
 4. **Week 4: channels and timeframes.** Add channels and two-timeframe entries. Compare your results with Week 3.
 
 ### What success looks like

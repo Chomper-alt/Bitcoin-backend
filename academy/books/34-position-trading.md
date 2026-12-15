@@ -44,7 +44,7 @@ A position trader accepts selling a long-term winner if the trend breaks, even i
 
 > **Key idea:** Position trading tries to catch the big trends of a market's cycle, with wide stops, small positions and rules for both getting in and getting out.
 
-> **Practice:** On a weekly BTC demo chart covering at least six years, mark the major trends that lasted more than three months. Note how large each was and the deepest pullback within it.
+> **Practice:** On a weekly BTC practice chart covering at least six years, mark the major trends that lasted more than three months. Note how large each was and the deepest pullback within it.
 
 ## The Big Picture: Weekly Trends and Market Cycles
 
@@ -167,7 +167,7 @@ Position traders need stops wide enough to survive the large swings of weekly tr
 ### Sizing from the stop
 
 > **Example:** For the BTC breakout at 74,500, the weekly ATR is 5,000. A stop at 2 × ATR below the entry sits at 64,500, which is also below the middle of the old range. Risk per BTC: 10,000.
-> - Demo account: $20,000. Risk per trade: 1%, or $200.
+> - Practice account: $20,000. Risk per trade: 1%, or $200.
 > - The full planned position is $200 ÷ 10,000 = 0.02 BTC, worth $1,490.
 > - Stage 1, half the position, is 0.01 BTC, risking $100.
 >
@@ -317,7 +317,7 @@ With only a handful of trades a year, you can't judge a position-trading approac
 
 Over months, your circumstances can change: a new job, a move, a need for money. Never put money into position trades that you might need before the trade has run its course. A forced sale in the middle of a deep pullback, because you need the money, turns a trade that was working by its rules into a loss. Keep an emergency fund separate from any trading capital, so that your trading decisions are never made for you by your circumstances.
 
-> **Practice:** Write down where your long-term demo positions would be held if they were real, the security measures you'd use, and how you'd record every transaction.
+> **Practice:** Write down where your long-term practice positions would be held if they were real, the security measures you'd use, and how you'd record every transaction.
 
 ## Common Mistakes and a Practice Plan
 
@@ -349,7 +349,7 @@ Over months, your circumstances can change: a new job, a move, a need for money.
 1. **Week 1:** label the cycle phases and major trends on weekly charts of BTC and ETH. Note the deepest pullback in each trend.
 2. **Week 2:** write a position-trading plan: entry types, stop method, staging, additions and exit rules.
 3. **Week 3:** apply the plan by hand to two past trends and calculate the results in R, including what was given back at the end.
-4. **Week 4:** set up a demo position if a current setup exists, or a watch plan if not, and schedule a weekly review for the next six months.
+4. **Week 4:** set up a practice position if a current setup exists, or a watch plan if not, and schedule a weekly review for the next six months.
 
 > **Key idea:** Position trading catches the big trends with few decisions, wide stops and small positions. Its results depend on holding through deep pullbacks by rule, adding only to winners, and exiting when the weekly trend breaks.
 

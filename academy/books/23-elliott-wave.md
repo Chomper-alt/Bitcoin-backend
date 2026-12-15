@@ -34,7 +34,7 @@ There's no law of nature that makes markets move in fives and threes. The best e
 
 > **Key idea:** An Elliott count is a hypothesis with a built-in invalidation level. Its value comes from telling you when you're wrong, not from telling you the future.
 
-> **Practice:** Open a daily demo chart of BTC or ETH covering two years. Without labelling anything, mark the three largest clear trends and the corrections between them. Count how many distinct pushes each trend contained.
+> **Practice:** Open a daily practice chart of BTC or ETH covering two years. Without labelling anything, mark the three largest clear trends and the corrections between them. Count how many distinct pushes each trend contained.
 
 ## The Five-Wave Impulse
 
@@ -71,7 +71,7 @@ The example below is used throughout this book.
 
 Usually one of the three motive waves is much longer than the other two. This is called an **extension**. In most markets, wave 3 is the one that extends. In crypto and commodities, wave 5 extensions are also common, often driven by a burst of late enthusiasm.
 
-> **Practice:** Find three clear rising trends on a 4H demo chart. For each, try to label five waves. Note which wave was the longest and whether the corrections (waves 2 and 4) looked different from each other.
+> **Practice:** Find three clear rising trends on a 4H practice chart. For each, try to label five waves. Note which wave was the longest and whether the corrections (waves 2 and 4) looked different from each other.
 
 ## The Three Rules and the Guidelines
 
@@ -167,7 +167,7 @@ Sometimes corrections join together: a zigzag, a connecting wave labelled X, the
 > - **Wave B:** a three-wave rally to 60,400, retracing about 58% of wave A.
 > - **Wave C:** falls from 60,400. If C equals A, it ends near 57,650, which is close to the previous wave 4 low at 57,550.
 
-> **Practice:** Find five corrections on a 4H demo chart that followed clear impulses. Classify each as a zigzag, flat, triangle or combination. Note where each one ended relative to the previous wave 4.
+> **Practice:** Find five corrections on a 4H practice chart that followed clear impulses. Classify each as a zigzag, flat, triangle or combination. Note where each one ended relative to the previous wave 4.
 
 ## Fibonacci Relationships Between Waves
 
@@ -329,7 +329,7 @@ Elliott Wave doesn't need to provide new entries to be useful. If you hold a pos
 - Don't trade wave 4 or wave B. They're the most complex, overlapping and unpredictable waves.
 - Don't enter on a count alone. A count tells you where to look; a trigger tells you when to act.
 
-> **Practice:** Find ten likely wave 2 lows on historical demo charts. Apply Setup 1 and record each trade's result in R. Note how many were invalidated below the wave 1 start.
+> **Practice:** Find ten likely wave 2 lows on historical practice charts. Apply Setup 1 and record each trade's result in R. Note how many were invalidated below the wave 1 start.
 
 ## The Practical Limits of Elliott Wave
 
@@ -396,7 +396,7 @@ Elliott Wave rewards patience and honesty more than cleverness.
 1. **Week 1:** label only clear impulses on daily charts and check each against the three rules. Don't trade.
 2. **Week 2:** classify corrections and measure their Fibonacci relationships. Keep a list of where they ended.
 3. **Week 3:** practise live counting: write a primary count, an alternate and a deciding level each day on one market, and check them later.
-4. **Week 4:** trade Setup 1 (wave 3 entries) and Setup 2 (end of corrections) on the demo account with triggers, and record the results in R.
+4. **Week 4:** trade Setup 1 (wave 3 entries) and Setup 2 (end of corrections) on the practice account with triggers, and record the results in R.
 
 > **Key idea:** Elliott Wave is most useful as a framework for invalidation. It tells you which moves are likely to be strong, where your view is wrong, and where to look for the end of a correction. Price structure and your risk plan make the decisions.
 

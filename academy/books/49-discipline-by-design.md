@@ -26,7 +26,7 @@ Most rule breaks don't come from not knowing the rule. They come from a moment w
 
 ### Discipline is a skill
 
-Following rules under pressure gets easier with practice, like any skill. Each time you follow a hard rule, the next time is slightly easier; each time you break one, the next break is slightly easier too. The demo account is the place to practise, because the habits you build there are the ones you'll take into every later stage of trading.
+Following rules under pressure gets easier with practice, like any skill. Each time you follow a hard rule, the next time is slightly easier; each time you break one, the next break is slightly easier too. The practice account is the place to practise, because the habits you build there are the ones you'll take into every later stage of trading.
 
 ### Discipline as a system
 
@@ -128,7 +128,7 @@ Many expensive mistakes are simple: the wrong market, the wrong direction, a siz
 
 > **Example:** A trader adds a post-entry checklist: "Direction correct? Size matches calculation? Stop order visible at the exchange? Target order placed?" In the first month, it catches two errors: a stop placed at 3,530 instead of 3,350, and a position opened at ten times the intended size because of a misplaced decimal point. Either could have cost far more than a month's normal losses.
 
-> **Practice:** Write a pre-trade checklist of no more than eight questions and a post-entry checklist of no more than four. Use both for every demo trade for two weeks.
+> **Practice:** Write a pre-trade checklist of no more than eight questions and a post-entry checklist of no more than four. Use both for every practice trade for two weeks.
 
 ## Designing Your Environment
 
@@ -195,7 +195,7 @@ In a hard moment, there's no time to think through what you should do, and stron
 1. Use your journal to find your most common rule breaks.
 2. Identify the situation that usually comes just before each one.
 3. Write a specific, simple action for that situation.
-4. Practise it on the demo account until it becomes automatic.
+4. Practise it on the practice account until it becomes automatic.
 
 ### Plans for good moments too
 
@@ -311,7 +311,7 @@ A trade scores 100% if every answer is yes. Your **discipline score** is the per
 
 Separate your results into trades that followed every rule and those that didn't.
 
-> **Example:** A trader reviews three months of demo trades. Of 80 trades, 66 followed every rule, a discipline score of 82.5%. Those 66 trades averaged +0.3R. The 14 that broke a rule averaged −0.4R. The rule-breaking trades turned what would have been a gain of about 19.8R into a total of about 14.2R. Improving discipline was worth more than any change to the strategy.
+> **Example:** A trader reviews three months of practice trades. Of 80 trades, 66 followed every rule, a discipline score of 82.5%. Those 66 trades averaged +0.3R. The 14 that broke a rule averaged −0.4R. The rule-breaking trades turned what would have been a gain of about 19.8R into a total of about 14.2R. Improving discipline was worth more than any change to the strategy.
 
 ### Track days, not just trades
 
@@ -329,7 +329,7 @@ If you work with a mentor, a trading partner or a study group, share your discip
 
 A single week's score means little. Watch the score over months. If it's falling, find out why before it shows up in the results.
 
-> **Practice:** Score every demo trade for discipline for the next month. At the end, compare the results of fully disciplined trades with the rest.
+> **Practice:** Score every practice trade for discipline for the next month. At the end, compare the results of fully disciplined trades with the rest.
 
 ## When You Break a Rule
 

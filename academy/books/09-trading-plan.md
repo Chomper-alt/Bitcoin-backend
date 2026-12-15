@@ -67,7 +67,7 @@ For each setup, list the conditions that must *all* be true. For example, for a 
 
 If any condition is missing, it isn't the setup.
 
-> **Practice:** Write down your one or two setups with their conditions, as precisely as you can. Then try to find ten historical examples of each on the demo chart. If you struggle to decide whether something qualifies, your conditions aren't specific enough yet.
+> **Practice:** Write down your one or two setups with their conditions, as precisely as you can. Then try to find ten historical examples of each on the practice chart. If you struggle to decide whether something qualifies, your conditions aren't specific enough yet.
 
 ## Writing Exact Entry and Exit Rules
 
@@ -92,7 +92,7 @@ Specify:
 - **Target:** "The previous swing high" or "2R, whichever is closer".
 - **Partial exits:** for example, "Close half at 1.5R, move the stop to break-even, and let the rest run to the previous high".
 - **Time exit:** "If the trade hasn't reached 1R within 12 candles, close it".
-- **For fixed-duration trades:** choose the duration that matches how long your setup usually takes to play out, based on your journal.
+- **Holding time:** base your time exit on how long your setup usually takes to play out, from your journal.
 
 ### Rules for not trading
 
@@ -150,7 +150,7 @@ Make sure your sample includes trending periods, ranging periods, calm periods a
 
 > **Key idea:** Backtesting can't prove a strategy will work in future. It can quickly prove that an idea *doesn't* work, which saves you a great deal of time and money.
 
-> **Practice:** Backtest your main setup over at least 50 historical examples on the demo chart. Calculate win rate, average win and loss in R, and expectancy (Book 7). If expectancy is negative, adjust one rule at a time and retest, but keep your rules simple.
+> **Practice:** Backtest your main setup over at least 50 historical examples on the practice chart. Calculate win rate, average win and loss in R, and expectancy (Book 7). If expectancy is negative, adjust one rule at a time and retest, but keep your rules simple.
 
 ## Measuring a Strategy: The Key Statistics
 
@@ -200,7 +200,7 @@ Subtract realistic spreads, fees and slippage from every trade. A strategy with 
 
 > **Key idea:** Expectancy says whether a strategy makes money. Drawdown and losing streaks say whether you'll be able to keep trading it. You need both to be acceptable.
 
-> **Practice:** Take your demo journal and calculate every statistic in the first table for your last 30 or more trades. Write down which number surprised you most.
+> **Practice:** Take your practice journal and calculate every statistic in the first table for your last 30 or more trades. Write down which number surprised you most.
 
 ## A Worked Backtest, Step by Step
 
@@ -246,7 +246,7 @@ Here's a complete small backtest, so you can see exactly how the statistics from
 
 The rules look promising: positive expectancy after costs, a profit factor of 1.4, and a manageable drawdown. But **20 trades is far too few** to be confident. Notice that the strategy was 3R down after six trades. A trader who gave up at that point would never have seen the profitable stretch that followed.
 
-The right next step is to extend the backtest to at least 50 to 100 trades, across both trending and choppy periods, without changing the rules. If expectancy stays positive, move on to forward testing on the demo account.
+The right next step is to extend the backtest to at least 50 to 100 trades, across both trending and choppy periods, without changing the rules. If expectancy stays positive, move on to forward testing on the practice account.
 
 ### Common mistakes in this process
 
@@ -257,9 +257,9 @@ The right next step is to extend the backtest to at least 50 to 100 trades, acro
 
 > **Practice:** Using your own setup, record 20 historical trades in a table like the one above, including running totals. Calculate every statistic by hand. Then continue the same test to 50 trades and see how much the numbers change.
 
-## Forward Testing on Demo
+## Forward Testing in Practice Trading
 
-A strategy that looks good in backtesting must then be tested in real time. Forward testing on the demo account reveals what backtesting hides: hesitation, emotions, and the practical difficulty of executing in a live market.
+A strategy that looks good in backtesting must then be tested in real time. Forward testing on the practice account reveals what backtesting hides: hesitation, emotions, and the practical difficulty of executing in a live market.
 
 ### Why forward testing matters
 
@@ -272,7 +272,7 @@ In backtesting you can see each setup clearly and act instantly. In real time:
 
 ### How to forward test
 
-1. Trade your plan on the demo account exactly as written.
+1. Trade your plan on the practice account exactly as written.
 2. Use realistic position sizes, as if the account were the size you'd really trade.
 3. Record every trade in your journal (Book 8).
 4. Don't change rules during the test. Note ideas for changes, then evaluate them afterwards.
@@ -291,7 +291,7 @@ In backtesting you can see each setup clearly and act instantly. In real time:
 
 During forward testing, your most important statistic is how often you followed your plan exactly. Aim for at least 90%. Until you can reliably follow your own rules, profit figures don't tell you much about the strategy.
 
-> **Practice:** Commit to a forward-testing period on the demo account: a fixed number of trades, with no rule changes. Track plan adherence on every trade.
+> **Practice:** Commit to a forward-testing period on the practice account: a fixed number of trades, with no rule changes. Track plan adherence on every trade.
 
 ## Reviewing and Improving
 
@@ -376,11 +376,11 @@ Sometimes a strategy's edge fades permanently as markets change. Signs:
 - Drawdown much deeper than anything in your tests.
 - The conditions it relies on haven't appeared for a long time.
 
-If you see these, stop trading it with real money, return to the demo account, and re-test, rather than pushing on and hoping.
+If you see these, stop trading it with real money, return to the practice account, and re-test, rather than pushing on and hoping.
 
 > **Key idea:** A good trader doesn't have one strategy that works everywhere. They know where their strategy works, and they step aside when conditions don't suit it.
 
-> **Practice:** Go back through your last 30 demo trades and label each one with the market regime at the time. Calculate your expectancy for each regime separately. Add a rule to your plan based on what you find.
+> **Practice:** Go back through your last 30 practice trades and label each one with the market regime at the time. Calculate your expectancy for each regime separately. Add a rule to your plan based on what you find.
 
 ## A Complete Example Plan
 
@@ -390,7 +390,7 @@ Here's an example of a complete, simple trading plan. It's here to show the leve
 
 ### Goals
 
-Follow this plan with at least 90% adherence for 100 demo trades, and measure expectancy. No real-money trading until this is achieved.
+Follow this plan with at least 90% adherence for 100 practice trades, and measure expectancy. No real-money trading until this is achieved.
 
 ### Markets and times
 
@@ -436,29 +436,29 @@ BTC/USDT and ETH/USDT only. Trading sessions between 14:00 and 18:00 local time,
 
 Weekly adherence review; monthly statistics; rule changes only after the monthly review, one at a time.
 
-## From Demo to Real Money
+## From Practice to Real Money
 
-Moving from demo to real money is a big step, and there's no rush. Many people never need to take it at all. For those who do, a careful, gradual transition protects both your money and your confidence.
+Moving from practice trading to real money is a big step, and there's no rush. Many people never need to take it at all. For those who do, a careful, gradual transition protects both your money and your confidence.
 
 ### Are you ready? An honest checklist
 
 | Question | Ready when... |
 |---|---|
 | Do you have a written plan? | Yes, specific enough for someone else to follow |
-| Have you tested it? | 50–100 backtested trades and 50+ forward-tested demo trades |
+| Have you tested it? | 50–100 backtested trades and 50+ forward-tested practice trades |
 | Is expectancy positive? | Yes, after costs, over the forward test |
 | Do you follow it? | 90%+ plan adherence |
-| Can you handle losing streaks? | You've experienced at least one on demo without breaking rules |
+| Can you handle losing streaks? | You've experienced at least one in practice trading without breaking rules |
 | Is the money truly spare? | Losing all of it would not affect your bills, savings or wellbeing |
 
-If any answer is "no", stay on the demo account. There's no penalty for practising longer, and there's a heavy one for starting too early.
+If any answer is "no", stay on the practice account. There's no penalty for practising longer, and there's a heavy one for starting too early.
 
 ### Starting small
 
 When you start with real money:
 
 - Use a **much smaller** amount than you think you need. The first goal is to learn how real money changes your emotions, not to earn an income.
-- Keep the **same risk percentage** and the **same rules** as on the demo account.
+- Keep the **same risk percentage** and the **same rules** as on the practice account.
 - Expect your results to be **worse at first**. Real money makes everyone more hesitant and more emotional.
 - Continue **journaling** every trade.
 
@@ -476,4 +476,4 @@ Before depositing real money anywhere:
 
 Book 10 covers how to recognise unsafe platforms in detail.
 
-> **Key idea:** The demo account is where you prove you can follow a plan. Real money is where you prove you can still follow it when it hurts. Earn the right to the second by mastering the first.
+> **Key idea:** The practice account is where you prove you can follow a plan. Real money is where you prove you can still follow it when it hurts. Earn the right to the second by mastering the first.

@@ -8,7 +8,7 @@ A trader opens five positions, each risking 1% of the account: long BTC, long ET
 
 Every trade has its own stop and its own size, but trades share risks. If several positions all depend on the same thing, such as the crypto market rising, then one event can hit all of them together.
 
-> **Example:** A $10,000 demo account holds five long positions in large crypto coins, each risking $100 (1%). Over a weekend, an exchange failure causes the whole market to fall 15%. All five stops are hit, three with slippage. The total loss is $560, 5.6% of the account in a single day, even though no individual trade risked more than 1%.
+> **Example:** A $10,000 practice account holds five long positions in large crypto coins, each risking $100 (1%). Over a weekend, an exchange failure causes the whole market to fall 15%. All five stops are hit, three with slippage. The total loss is $560, 5.6% of the account in a single day, even though no individual trade risked more than 1%.
 
 ### Why it matters
 
@@ -35,7 +35,7 @@ Your journal can show hidden concentration. Sort your losing trades by date and 
 
 > **Key idea:** Count your risks by what drives them, not by the number of positions. Five trades that depend on the same thing are one trade.
 
-> **Practice:** List your current or most recent open demo positions. For each, write the main thing it depends on, such as "crypto market up" or "ETH outperforming BTC". Count how many distinct drivers you really have.
+> **Practice:** List your current or most recent open practice positions. For each, write the main thing it depends on, such as "crypto market up" or "ETH outperforming BTC". Count how many distinct drivers you really have.
 
 ## What Correlation Is
 
@@ -224,7 +224,7 @@ A common set of limits:
 
 ### A worked bucket check
 
-> **Example:** A trader with a $10,000 demo account wants to open a fourth long: Coin X, risking 1%. Their open positions are BTC long (1%), ETH long (1%) and SOL long (1%). All four belong to the "crypto market long" bucket. Adding Coin X would bring the bucket to 4%, above the 2.5% limit. The trader can:
+> **Example:** A trader with a $10,000 practice account wants to open a fourth long: Coin X, risking 1%. Their open positions are BTC long (1%), ETH long (1%) and SOL long (1%). All four belong to the "crypto market long" bucket. Adding Coin X would bring the bucket to 4%, above the 2.5% limit. The trader can:
 > - skip Coin X;
 > - reduce every position so the bucket totals 2.5%, for example 0.625% each;
 > - close the weakest existing position and take Coin X at a reduced size.
@@ -247,7 +247,7 @@ When positions are correlated, their combined risk is close to the sum of their 
 
 Even at a correlation of 0.5, two positions combine to much more than one. And on a day when both stops are hit, the loss is the full 2%, whatever the correlation.
 
-> **Practice:** Define the buckets you'll use and set per-trade, per-bucket and total limits. Check your current or recent demo positions against them.
+> **Practice:** Define the buckets you'll use and set per-trade, per-bucket and total limits. Check your current or recent practice positions against them.
 
 ## Hedging
 
@@ -284,7 +284,7 @@ Betas and correlations drift, and the value of your long positions changes as pr
 
 If you want less market exposure, closing or reducing positions is usually simpler and cheaper than hedging. Hedges make sense when you want to keep specific positions, for example for their relative strength (Book 37), while reducing exposure to the whole market.
 
-> **Practice:** For a demo portfolio of three or four long positions, calculate the BTC short needed to hedge half of its BTC-equivalent exposure, and estimate the daily funding cost.
+> **Practice:** For a practice portfolio of three or four long positions, calculate the BTC short needed to hedge half of its BTC-equivalent exposure, and estimate the daily funding cost.
 
 ## Diversifying by Strategy and Timeframe
 
@@ -378,7 +378,7 @@ When stock markets are closed, at weekends and on public holidays, crypto loses 
 ### A four-week practice plan
 
 1. **Week 1:** build a correlation table and calculate betas for the markets you trade.
-2. **Week 2:** define your risk buckets and limits, and check every new demo trade against them.
+2. **Week 2:** define your risk buckets and limits, and check every new practice trade against them.
 3. **Week 3:** calculate your portfolio's BTC-equivalent exposure daily, and the cost of a 10% fall.
 4. **Week 4:** if you trade more than one strategy, measure their correlation; review whether your bucket limits held during the month.
 

@@ -37,7 +37,7 @@ Counter-trend trades, done carefully, can offer excellent reward-to-risk at majo
 
 > **Key idea:** Counter-trend trading isn't about predicting the top. It's about waiting for a trend to exhaust itself at a major level, letting price turn first, and taking a small, quick profit from the correction.
 
-> **Practice:** On a daily demo chart, mark the five largest pullbacks within one strong trend. Note where each started, how deep it went in percentage terms and how long it lasted.
+> **Practice:** On a daily practice chart, mark the five largest pullbacks within one strong trend. Note where each started, how deep it went in percentage terms and how long it lasted.
 
 ## Signs of Exhaustion
 
@@ -217,9 +217,9 @@ On a 5-minute or 15-minute chart, every small leg can look "exhausted". Lower-ti
 
 Because counter-trend trades succeed less often and face sharp moves against them, many traders risk half their normal amount per trade: for example 0.5% instead of 1% (Book 7). This keeps losing streaks during strong trends survivable.
 
-> **Example:** A trader normally risks 1% ($100 on a $10,000 demo account). For the BTC climax short, with a risk of 2,100 per BTC, they risk 0.5% ($50): a position of $50 ÷ 2,100 = about 0.024 BTC, worth about $1,680 at 70,600.
+> **Example:** A trader normally risks 1% ($100 on a $10,000 practice account). For the BTC climax short, with a risk of 2,100 per BTC, they risk 0.5% ($50): a position of $50 ÷ 2,100 = about 0.024 BTC, worth about $1,680 at 70,600.
 
-> **Practice:** Write down your counter-trend risk per trade as a fraction of your normal risk, and recalculate the position sizes for the three worked examples in this book using your demo account balance.
+> **Practice:** Write down your counter-trend risk per trade as a fraction of your normal risk, and recalculate the position sizes for the three worked examples in this book using your practice account balance.
 
 ## Managing Counter-Trend Trades
 
@@ -251,7 +251,7 @@ If a counter-trend trade works very well, it's tempting to keep holding for a fu
 
 > **Example:** The ETH swing-failure short (entry 3,565, stop 3,690) reaches 3,450 the next day. Half is closed for about 0.9R on that half, and the stop moves to 3,565. ETH bounces to 3,520, then falls to 3,340. The trader closes the rest at 3,345, just above the target, for about 1.8R on that half. The whole trade made about 1.3R.
 
-> **Practice:** For your next five demo counter-trend trades, write the partial-profit, breakeven, time-stop and reclaim rules before entry, and record whether each one was used.
+> **Practice:** For your next five practice counter-trend trades, write the partial-profit, breakeven, time-stop and reclaim rules before entry, and record whether each one was used.
 
 ## Positioning and Sentiment in Crypto
 
@@ -344,7 +344,7 @@ Record every counter-trend setup you see, traded or not: the number of exhaustio
 
 1. **Week 1:** mark exhaustion signs and major levels at past tops and bottoms on daily charts. Don't trade.
 2. **Week 2:** test the three setups on historical examples and record the results in R.
-3. **Week 3:** trade counter-trend setups on the demo account at half your normal risk, with management rules written before entry.
+3. **Week 3:** trade counter-trend setups on the practice account at half your normal risk, with management rules written before entry.
 4. **Week 4:** review every trade, classify each failure, and compare your counter-trend results with your trend trades.
 
 > **Key idea:** Careful counter-trend trading waits for exhaustion, a major level and a turn in price, then takes a smaller position and a quicker profit. Its biggest danger is the belief that a trend "can't go any further".

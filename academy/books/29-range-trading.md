@@ -27,7 +27,7 @@ Range trading and mean reversion (Book 30) are related but different. Range trad
 
 > **Key idea:** A range is a market in balance. Range trading works only while that balance lasts, so your job is to trade the balance and notice quickly when it breaks.
 
-> **Practice:** Open a daily BTC demo chart covering two years. Shade every period you'd call a range. Estimate what fraction of the two years those periods took up.
+> **Practice:** Open a daily BTC practice chart covering two years. Shade every period you'd call a range. Estimate what fraction of the two years those periods took up.
 
 ## Identifying a Tradable Range
 
@@ -99,7 +99,7 @@ Some traders also mark the quarter points. The **upper quarter** (between 75% an
 
 Ranges evolve. If price establishes a new turning point outside your zone two or three times, adjust the zone. If it only happens once with a fast return, it may have been a sweep (see later in this book), not a change in the range.
 
-> **Practice:** Draw a full range map, with zones, midpoint and quarters, for the clearest range on your demo chart. Mark every entry signal that would have appeared in the lower and upper quarters.
+> **Practice:** Draw a full range map, with zones, midpoint and quarters, for the clearest range on your practice chart. Mark every entry signal that would have appeared in the lower and upper quarters.
 
 ## The Core Setup
 
@@ -245,7 +245,7 @@ Range trades should move away from the edge reasonably quickly. If price lingers
 
 > **Example:** The BTC long from the floor (entry 62,500, stop 61,600) reaches the midpoint at 64,000 four days later. Half is closed for 1.7R and the stop moves to 62,500. Price reaches 65,300, then stalls below the ceiling. The trader closes the rest at 65,400, just short of target 2, after a bearish rejection candle, for about 3.2R. The whole trade made about 2.4R.
 
-> **Practice:** For your next ten range trades on the demo account, write the management plan before entry: partial profit, breakeven, time stop and the exit before the opposite edge.
+> **Practice:** For your next ten range trades on the practice account, write the management plan before entry: partial profit, breakeven, time stop and the exit before the opposite edge.
 
 ## When the Range Ends
 
@@ -278,7 +278,7 @@ Write these into your plan:
 
 The end of a range isn't only a risk. A range that breaks often leads to a strong move, and the broken edge becomes a flip zone for pullback entries. Range traders who notice the end early can switch sides.
 
-> **Practice:** Find five ranges that ended on your demo chart. For each, mark which warning signs appeared before the break and how many candles of warning there were.
+> **Practice:** Find five ranges that ended on your practice chart. For each, mark which warning signs appeared before the break and how many candles of warning there were.
 
 ## Ranges in Context
 
@@ -341,7 +341,7 @@ Range trading looks like the easiest strategy on a historical chart and is one o
 
 1. **Week 1:** identify and map ranges on historical charts with the checklist. Don't trade.
 2. **Week 2:** record every edge test on your maps and how price arrived. Classify each as hold, sweep or break.
-3. **Week 3:** trade the core setup and the sweep setup on the demo account, with management plans written before each trade.
+3. **Week 3:** trade the core setup and the sweep setup on the practice account, with management plans written before each trade.
 4. **Week 4:** add the rules to stop range trading and compare your results by setup in R.
 
 > **Key idea:** Range trading profits from balance. Confirm the range, trade only at its edges with a trigger, take profit before the other side, and treat a held breakout as the signal to stop.

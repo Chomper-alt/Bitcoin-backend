@@ -31,7 +31,7 @@ The rules are simple. Following them isn't. A typical trend follower experiences
 
 > **Key idea:** Trend following doesn't try to be right often. It tries to lose small when it's wrong and win big when it's right.
 
-> **Practice:** Open a weekly BTC demo chart covering five years. Mark the three largest trends. For each, note how far price had already moved from its low before the trend was obvious, and how far it continued after that.
+> **Practice:** Open a weekly BTC practice chart covering five years. Mark the three largest trends. For each, note how far price had already moved from its low before the trend was obvious, and how far it continued after that.
 
 ## Why It Works and Why It's Hard
 
@@ -162,7 +162,7 @@ An alternative is to place the stop below the last significant swing low, or bel
 
 A wide stop doesn't mean taking a bigger loss. Position size is set so that the loss at the stop is always the same fraction of the account (Book 7). A wider stop simply means a smaller position.
 
-> **Example:** BTC closes at 58,600 on a 55-day breakout. The daily ATR is 1,800. A 3 × ATR stop sits at 58,600 − 5,400 = 53,200. With a demo account of $10,000 and a risk of 1% ($100), the position is $100 ÷ 5,400 = about 0.0185 BTC, worth about $1,085. If the stop is hit, the loss is $100.
+> **Example:** BTC closes at 58,600 on a 55-day breakout. The daily ATR is 1,800. A 3 × ATR stop sits at 58,600 − 5,400 = 53,200. With a practice account of $10,000 and a risk of 1% ($100), the position is $100 ÷ 5,400 = about 0.0185 BTC, worth about $1,085. If the stop is hit, the loss is $100.
 
 > **Practice:** For your last five breakout signals from the previous chapter, calculate a 2 × ATR stop and a 3 × ATR stop. Check which would have been hit by normal pullbacks before the trend developed.
 
@@ -226,11 +226,11 @@ Set a maximum total open risk, for example 4% to 6% of the account across all po
 
 Some trend systems add to positions as the trend develops, for example adding a unit every time price moves another 1 × ATR in favour, up to a maximum. This increases exposure to the biggest trends. Each addition must have its own stop, and the total risk must stay inside your limits. Never add to a losing position.
 
-> **Practice:** List five crypto assets you might trade. Using a demo chart, compare their daily moves over the last three months. Decide how many correlated positions you'd allow at once and write down your maximum total open risk.
+> **Practice:** List five crypto assets you might trade. Using a practice chart, compare their daily moves over the last three months. Decide how many correlated positions you'd allow at once and write down your maximum total open risk.
 
 ## A Complete Trend System
 
-Here is a complete, simple trend-following system that brings the previous chapters together. It isn't a recommendation to trade with real money. It's a template to test on the demo account and adapt.
+Here is a complete, simple trend-following system that brings the previous chapters together. It isn't a recommendation to trade with real money. It's a template to test on the practice account and adapt.
 
 ### The rules
 
@@ -272,7 +272,7 @@ A daily trend system takes only a few minutes a day. After the daily close, chec
 
 You can change the lengths, the stop multiple or the filter, but change one thing at a time and test each change on a long history. Most improvements that look impressive on one market and one period disappear on others.
 
-> **Practice:** Apply this system by hand to two years of daily data for one market on the demo platform. Record every trade in a table with the entry, stop, exit and result in R. Calculate the win rate, average win, average loss and expectancy.
+> **Practice:** Apply this system by hand to two years of daily data for one market on the practice terminal. Record every trade in a table with the entry, stop, exit and result in R. Calculate the win rate, average win, average loss and expectancy.
 
 ## When Trend Following Fails
 
@@ -320,7 +320,7 @@ Trend following is simple to describe and hard to follow. Testing builds the con
 2. **Test on a long history:** several years and more than one market. Include at least one long range and one strong trend.
 3. **Record every trade**, including the ones you'd rather skip.
 4. **Measure** the win rate, average win and loss, expectancy, the longest losing streak and the largest drawdown.
-5. **Forward-test** on the demo account for several months before considering any real money (Book 9).
+5. **Forward-test** on the practice account for several months before considering any real money (Book 9).
 
 ### Common mistakes
 
@@ -348,7 +348,7 @@ Trend following is simple to describe and hard to follow. Testing builds the con
 1. **Week 1:** write your trend system rules on one page, using the template from this book.
 2. **Week 2:** test them by hand on two years of daily data for two markets. Record every trade.
 3. **Week 3:** calculate expectancy, the longest losing streak and the deepest drawdown. Decide whether you could have kept following the system through them.
-4. **Week 4:** start forward-testing the system on the demo account, taking every signal, and keep doing so for at least three months.
+4. **Week 4:** start forward-testing the system on the practice account, taking every signal, and keep doing so for at least three months.
 
 > **Key idea:** Trend following works by losing small, often, and winning big, rarely. Its rules are simple; its difficulty is in following them through long losing streaks without changing them.
 

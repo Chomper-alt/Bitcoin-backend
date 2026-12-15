@@ -36,7 +36,7 @@ Comparing each swing point with the previous one of the same kind gives four lab
 
 On any chart there are big swings and tiny ones. Focus on the swings that are obvious on your trading timeframe. If you have to squint to see a swing point, it probably doesn't matter yet. A useful habit is to mark only the swings you'd notice if you looked at the chart from across the room.
 
-> **Practice:** On the demo chart's 1H view, mark the last six obvious swing points and label each one HH, HL, LH or LL. What does the sequence tell you about who is in control right now?
+> **Practice:** On the practice chart's 1H view, mark the last six obvious swing points and label each one HH, HL, LH or LL. What does the sequence tell you about who is in control right now?
 
 ## Identifying Trends
 
@@ -78,7 +78,7 @@ The simplest and most reliable idea in trading is to trade in the direction of t
 
 > **Key idea:** "The trend is your friend until it ends." Trade with the trend, and let a break of structure tell you when it has ended, rather than guessing.
 
-> **Practice:** Scroll back through the demo chart and find one clear uptrend and one clear downtrend. For each, mark the point where structure broke. How far did price travel after the break?
+> **Practice:** Scroll back through the practice chart and find one clear uptrend and one clear downtrend. For each, mark the point where structure broke. How far did price travel after the break?
 
 ## Trendlines and Channels
 
@@ -130,7 +130,7 @@ The strongest areas are often where a trendline meets a horizontal support or re
 
 > **Example:** ETH is in a rising channel on the 1H chart, with lows at 1,610, 1,640 and 1,665 sitting neatly on the trendline. The next projected touch is near 1,690, exactly where a previous resistance level, broken yesterday, now sits. A pullback to 1,690 with a rejection candle would have two reasons to hold: the trendline and role reversal.
 
-> **Practice:** On the demo chart's 1H view, draw the most obvious trendline you can find with at least three touches. Then draw a parallel channel line. Over the next day, note whether price reacts at either line, and whether a break leads to a reversal, a range or a gentler trend.
+> **Practice:** On the practice chart's 1H view, draw the most obvious trendline you can find with at least three touches. Then draw a parallel channel line. Over the next day, note whether price reacts at either line, and whether a break leads to a reversal, a range or a gentler trend.
 
 ## Ranges and Consolidation
 
@@ -170,7 +170,7 @@ No range lasts forever. Eventually one side wins and price breaks out, often wit
 | Downtrend | LH and LL | Sell rallies | Buying every dip |
 | Range | Equal highs and lows | Fade the edges | Chasing moves in the middle |
 
-> **Practice:** Find a range on the demo chart's 15m view. Mark its high and low. Count how many times price touched each edge before it finally broke out, and note which direction it broke.
+> **Practice:** Find a range on the practice chart's 15m view. Mark its high and low. Count how many times price touched each edge before it finally broke out, and note which direction it broke.
 
 ## Support and Resistance
 
@@ -216,7 +216,7 @@ Price doesn't *have* to turn at a level. A level is simply where a decision is l
 
 > **Key idea:** Levels tell you *where* to pay attention. Candles and volume at that level tell you *what* is happening.
 
-> **Practice:** On the demo chart's 1H view, draw no more than four support or resistance zones that have at least two clear touches each. Then watch, over the next few hours, how price behaves each time it reaches one.
+> **Practice:** On the practice chart's 1H view, draw no more than four support or resistance zones that have at least two clear touches each. Then watch, over the next few hours, how price behaves each time it reaches one.
 
 ## Supply and Demand Zones
 
@@ -271,7 +271,7 @@ A typical approach in an uptrend:
 
 > **Warning:** Zones can be drawn almost anywhere if you look hard enough. Only mark zones with a genuinely strong departure, and trade them only in the direction of the bigger trend while you're learning.
 
-> **Practice:** Find the three strongest moves on the demo chart's 15m view. Mark the demand or supply zone each one started from. For each, record whether price later returned and, if so, whether the first return produced a reaction.
+> **Practice:** Find the three strongest moves on the practice chart's 15m view. Mark the demand or supply zone each one started from. For each, record whether price later returned and, if so, whether the first return produced a reaction.
 
 ## Breakouts, Fakeouts and Retests
 
@@ -322,7 +322,7 @@ Experienced traders also trade fakeouts *against* the breakout: when price pokes
 
 > **Warning:** Don't chase breakouts that have already run a long way from the level. By the time a breakout looks obvious, the best risk-to-reward is gone, and your stop would have to be far away.
 
-> **Practice:** Find five breakouts of obvious levels on the demo chart history. Classify each as a genuine breakout, a fakeout, or a break-and-retest. What did the volume do in each case?
+> **Practice:** Find five breakouts of obvious levels on the practice chart history. Classify each as a genuine breakout, a fakeout, or a break-and-retest. What did the volume do in each case?
 
 ## Liquidity and Stop Hunts
 
@@ -367,7 +367,7 @@ Sometimes large traders do push price into obvious stop clusters. Often, though,
 
 > **Key idea:** A level isn't broken until price closes beyond it and stays there. Until then, a poke beyond an obvious level is just as likely to be a sweep as a breakout.
 
-> **Practice:** On the demo chart's history, find five examples where price wicked beyond an obvious high or low and closed back inside. For each, measure how far price moved in the opposite direction over the next ten candles. Compare that with five examples where price closed beyond the level.
+> **Practice:** On the practice chart's history, find five examples where price wicked beyond an obvious high or low and closed back inside. For each, measure how far price moved in the opposite direction over the next ten candles. Compare that with five examples where price closed beyond the level.
 
 ## Multi-Timeframe Structure
 
@@ -402,11 +402,11 @@ Many beginners see a strong 5-minute rally and buy, without noticing that price 
 
 > **Key idea:** Always know the higher-timeframe trend and the nearest major levels before you trade a lower timeframe.
 
-> **Practice:** Before each demo trade this week, write down the 1H trend, the nearest 1H support and resistance, and the 5m structure. Only trade when the 5m structure turns in the direction of the 1H trend.
+> **Practice:** Before each practice trade this week, write down the 1H trend, the nearest 1H support and resistance, and the 5m structure. Only trade when the 5m structure turns in the direction of the 1H trend.
 
 ## Putting Structure to Work
 
-You now have the core tools to build simple, structure-based trade ideas. Here are three classic setups that use only what you have learned so far. They are starting points to test on the demo account, not guaranteed methods.
+You now have the core tools to build simple, structure-based trade ideas. Here are three classic setups that use only what you have learned so far. They are starting points to test on the practice account, not guaranteed methods.
 
 ### Setup 1: Trend pullback
 
@@ -454,4 +454,4 @@ You now have the core tools to build simple, structure-based trade ideas. Here a
 
 > **Key idea:** Good structure-based trades are planned from levels. Your stop belongs where the market would prove your idea wrong, and your size is adjusted to fit that stop, never the other way round.
 
-> **Practice:** Choose one of the three setups and take only that setup on the demo account for the next two weeks, recording every trade. Specialising in one pattern teaches far more than trying everything at once.
+> **Practice:** Choose one of the three setups and take only that setup on the practice account for the next two weeks, recording every trade. Specialising in one pattern teaches far more than trying everything at once.

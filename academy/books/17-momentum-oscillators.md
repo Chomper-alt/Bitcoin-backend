@@ -41,7 +41,7 @@ Oscillators react faster than moving averages, but they're still calculated from
 
 > **Key idea:** Momentum tells you how hard the market is pushing. It's most useful for judging the quality of a move, not for predicting where price will turn.
 
-> **Practice:** On the demo chart, calculate the 10-candle rate of change by hand at five points during a trend. Note how ROC behaves near the end of the trend compared with the middle.
+> **Practice:** On the practice chart, calculate the 10-candle rate of change by hand at five points during a trend. Note how ROC behaves near the end of the trend compared with the middle.
 
 ## RSI in Depth
 
@@ -100,7 +100,7 @@ If RSI in an uptrend has been bouncing from 45 on every pullback, and then a pul
 | 14 | Standard; most widely watched |
 | 21–25 | Slower, fewer extremes, smoother |
 
-> **Practice:** Find an uptrend on the demo chart and record the RSI value at each pullback low. Then find a downtrend and record RSI at each rally high. Do the values fall within the ranges in the table above?
+> **Practice:** Find an uptrend on the practice chart and record the RSI value at each pullback low. Then find a downtrend and record RSI at each rally high. Do the values fall within the ranges in the table above?
 
 ## Overbought and Oversold, Properly Understood
 
@@ -144,7 +144,7 @@ That last step is the signal. It shows momentum breaking down in RSI's own struc
 
 > **Warning:** Never take a trade against a strong trend just because an oscillator reads "overbought" or "oversold". Require price structure to agree first.
 
-> **Practice:** Find five times RSI went above 70 on the demo chart. For each, record whether price was in a range or a trend, and what happened over the next 20 candles. Note how often selling at 70 would have worked.
+> **Practice:** Find five times RSI went above 70 on the practice chart. For each, record whether price was in a range or a trend, and what happened over the next 20 candles. Note how often selling at 70 would have worked.
 
 ## The Stochastic Oscillator
 
@@ -188,7 +188,7 @@ Because Stochastic is fast, it's best suited to timing pullback entries within a
 2. In an uptrend, wait for Stochastic to drop below 20 during a pullback.
 3. Enter when %K crosses back above %D and price shows a bullish trigger candle.
 
-> **Practice:** Add a slow Stochastic (14, 3, 3) to a demo chart in a clear uptrend. Mark every time it crossed up from below 20. How many marked the end of a pullback?
+> **Practice:** Add a slow Stochastic (14, 3, 3) to a practice chart in a clear uptrend. Mark every time it crossed up from below 20. How many marked the end of a pullback?
 
 ### Williams %R
 
@@ -238,7 +238,7 @@ The histogram turns before the signal line cross happens. When the histogram's b
 
 Because MACD is measured in price units, a MACD of 450 on BTC isn't comparable with a MACD of 12 on ETH, or even with BTC's MACD from a year ago when prices were different. Compare MACD values only with recent values on the same chart.
 
-> **Practice:** On the demo chart, record the last ten MACD signal-line crosses. Separate them into "with the trend" and "against the trend". Compare the results of each group.
+> **Practice:** On the practice chart, record the last ten MACD signal-line crosses. Separate them into "with the trend" and "against the trend". Compare the results of each group.
 
 ## Reading Momentum Within Trends
 
@@ -280,7 +280,7 @@ Weakening momentum isn't a reason to reverse your position. It's a reason to:
 
 > **Example:** ETH makes three pushes higher in a 4H uptrend. RSI peaks at 78, then 72, then 66, while price makes higher highs each time. The MACD histogram is visibly smaller on each push. A trader who is already long tightens the stop to below the last higher low. Two days later that low breaks and the stop locks in most of the profit.
 
-> **Practice:** For three past trends on the demo chart, fill in the momentum health check at each new push. Note how many pushes before the end of each trend the "weakening" readings appeared.
+> **Practice:** For three past trends on the practice chart, fill in the momentum health check at each new push. Note how many pushes before the end of each trend the "weakening" readings appeared.
 
 ## Oscillators in Ranges
 
@@ -311,7 +311,7 @@ An oversold reading in the middle of a range means little. An oversold reading a
 
 The biggest risk with range trading using oscillators is the breakout that finally comes. Oscillators will read "overbought" at the very moment a real breakout begins. Always keep your stops beyond the range edges, and never add to a losing range trade.
 
-> **Practice:** Find two clear ranges on the demo chart's history. Apply the range rules and record the results. Then note how the oscillators behaved on the candles where each range finally broke.
+> **Practice:** Find two clear ranges on the practice chart's history. Apply the range rules and record the results. Then note how the oscillators behaved on the candles where each range finally broke.
 
 ## Momentum Across Timeframes
 
@@ -348,7 +348,7 @@ A common ratio is four to six times between timeframes:
 
 If the higher timeframe shows weakening momentum (lower RSI peaks, a shrinking MACD histogram) while the lower timeframe gives a buy signal, the trade is fighting fading strength. Reduce size, take profits sooner, or skip it.
 
-> **Practice:** For the next ten setups you see on the demo chart, note the higher-timeframe RSI and MACD state before looking at the trading timeframe. Record which setups agreed with the higher-timeframe bias and compare the results.
+> **Practice:** For the next ten setups you see on the practice chart, note the higher-timeframe RSI and MACD state before looking at the trading timeframe. Record which setups agreed with the higher-timeframe bias and compare the results.
 
 ## Combining Oscillators Sensibly
 
@@ -381,7 +381,7 @@ Choose your oscillator settings in advance and stick to them. Changing RSI from 
 
 > **Key idea:** Choose one oscillator and learn it deeply. Knowing exactly how your RSI behaves in trends, pullbacks and ranges on your market is worth more than five indicators you only half understand.
 
-> **Practice:** Remove all but one oscillator from your demo chart for the next two weeks. At the end, write down five specific behaviours you've learned about it on your market and timeframe.
+> **Practice:** Remove all but one oscillator from your practice chart for the next two weeks. At the end, write down five specific behaviours you've learned about it on your market and timeframe.
 
 ## Building a Momentum Trading Plan
 
@@ -407,10 +407,10 @@ This chapter brings the book together into a tested plan, and lists the common m
 
 ### Testing the plan
 
-1. Apply the rules to at least 30–50 historical signals on the demo chart.
+1. Apply the rules to at least 30–50 historical signals on the practice chart.
 2. Record entry, stop, exit and result in R for every one, including the ones that look bad.
 3. Calculate the win rate, average win, average loss and expectancy.
-4. Trade the plan on the demo account in real time for a month before deciding whether to keep it.
+4. Trade the plan on the practice account in real time for a month before deciding whether to keep it.
 
 ### Common mistakes
 
@@ -436,4 +436,4 @@ This chapter brings the book together into a tested plan, and lists the common m
 
 > **Key idea:** Oscillators are best at describing the quality of a move. Use them to judge strength, time entries within trends and warn of exhaustion, and let price structure make the final call.
 
-> **Practice:** Write your own momentum plan using the table above as a template. Test it on 30 historical signals, and record every result in your demo journal.
+> **Practice:** Write your own momentum plan using the table above as a template. Test it on 30 historical signals, and record every result in your practice journal.

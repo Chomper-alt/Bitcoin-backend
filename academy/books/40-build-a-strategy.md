@@ -1,6 +1,6 @@
 # Building Your Own Strategy
 
-The books in this casebook have described complete trading strategies: trend following, pullbacks, breakouts, ranges, mean reversion, scalping, day, swing and position trading, news, gaps, momentum, counter-trend and session trading. None of them will suit every trader, and none should be traded exactly as written without testing. This final book of the Strategy Casebook shows you how to build a strategy of your own: how to start from a sound idea, turn it into rules precise enough to test, test it honestly, measure the results, avoid the traps that make tested strategies fail in real trading, and write it down as a plan you can follow. It's the process professional traders use, simplified for one person with a chart, a spreadsheet and a demo account.
+The books in this casebook have described complete trading strategies: trend following, pullbacks, breakouts, ranges, mean reversion, scalping, day, swing and position trading, news, gaps, momentum, counter-trend and session trading. None of them will suit every trader, and none should be traded exactly as written without testing. This final book of the Strategy Casebook shows you how to build a strategy of your own: how to start from a sound idea, turn it into rules precise enough to test, test it honestly, measure the results, avoid the traps that make tested strategies fail in real trading, and write it down as a plan you can follow. It's the process professional traders use, simplified for one person with a chart, a spreadsheet and a practice account.
 
 ## Why Build Your Own
 
@@ -29,7 +29,7 @@ Most strategy ideas don't survive honest testing. That isn't a failure of the pr
 | Testing | What would have happened in the past? | 4 |
 | Measuring | Are the results good enough? | 5 |
 | Checking | Are the results real? | 6, 7 |
-| Demo trading | Can I trade it in real time? | 8 |
+| Practice trading | Can I trade it in real time? | 8 |
 | Writing and reviewing | How will I follow and improve it? | 9 |
 
 > **Key idea:** A strategy is a set of written rules with evidence behind them. Without the rules you can't test it; without the evidence you can't trust it.
@@ -245,25 +245,25 @@ Change each setting slightly, such as using an EMA 18 or 22 instead of an EMA 20
 
 > **Practice:** Apply your final rules to an out-of-sample period you haven't studied, then to one other market. Compare the expectancy in each with your original test.
 
-## Demo Trading the Strategy
+## Practice Trading the Strategy
 
-Testing shows what the rules would have done. Demo trading shows whether you can follow them in real time.
+Testing shows what the rules would have done. Practice trading shows whether you can follow them in real time.
 
-### Why demo trading is different
+### Why practice trading is different
 
 - Setups appear while you're busy, tired or distracted.
 - You don't know the outcome, so doubts appear.
 - Order types, fills and slippage are real (Book 2).
 - Losing streaks feel different when they're happening now.
 
-### How to demo trade a strategy
+### How to practice trade a strategy
 
-1. Trade only the strategy's rules, with its exact risk settings, on the demo account.
+1. Trade only the strategy's rules, with its exact risk settings, on the practice account.
 2. Record every trade in the same log format as your test, plus a note on how you felt and whether you followed every rule.
 3. Record every setup you missed or skipped, and why.
 4. Continue for at least 30 trades or two to three months, whichever is longer.
 
-### Comparing demo results with the test
+### Comparing practice results with the test
 
 | Difference | Likely cause |
 |---|---|
@@ -275,11 +275,11 @@ Testing shows what the rules would have done. Demo trading shows whether you can
 
 ### Before risking real money
 
-A strategy that works on the demo account still faces one more difference with real money: the emotions of real losses. If you ever move a tested strategy to a real account, start with a fraction of your planned risk, such as a quarter, and increase it only after your real results match your demo results over a meaningful number of trades. Never risk money you can't afford to lose (Book 10).
+A strategy that works on the practice account still faces one more difference with real money: the emotions of real losses. If you ever move a tested strategy to a real account, start with a fraction of your planned risk, such as a quarter, and increase it only after your real results match your practice results over a meaningful number of trades. Never risk money you can't afford to lose (Book 10).
 
-> **Example:** A trader's test shows +0.25R expectancy after costs. After 34 demo trades, their result is −0.05R. Their log shows that they closed seven winning trades early, before the 2R target, because of nerves, giving up about 0.30R per trade on average. Following the exit rule exactly would have brought the result close to the test. The strategy was fine; the execution needed work.
+> **Example:** A trader's test shows +0.25R expectancy after costs. After 34 practice trades, their result is −0.05R. Their log shows that they closed seven winning trades early, before the 2R target, because of nerves, giving up about 0.30R per trade on average. Following the exit rule exactly would have brought the result close to the test. The strategy was fine; the execution needed work.
 
-> **Practice:** Demo trade your strategy for 30 trades. Compare every measure with your test, and use the table above to explain each difference.
+> **Practice:** Practice trade your strategy for 30 trades. Compare every measure with your test, and use the table above to explain each difference.
 
 ## Writing the Strategy Document and Reviewing It
 
@@ -333,7 +333,7 @@ Once one strategy is working, a second one that behaves differently, such as a r
 | Peeking at future candles | Test one candle at a time |
 | Adding filters until the test looks perfect | Keep rules simple; check out-of-sample |
 | Ignoring costs | Include fees, slippage and funding in every test |
-| Skipping demo trading | Demo trade at least 30 trades |
+| Skipping practice trading | Practice trade at least 30 trades |
 | Changing rules after every loss | Review on a schedule, one change at a time |
 | No pause rules | Decide in advance when to stop and review |
 
@@ -346,7 +346,7 @@ Once one strategy is working, a second one that behaves differently, such as a r
 | Test | At least 30 trades, costs included, no look-ahead |
 | Measures | Expectancy, profit factor, drawdown and losing streak calculated |
 | Checks | Out-of-sample, another market and small setting changes |
-| Demo | At least 30 real-time trades, compared with the test |
+| Practice trading | At least 30 real-time trades, compared with the test |
 | Document | Written, with pause rules and a review schedule |
 
 ### A six-week practice plan
@@ -354,9 +354,9 @@ Once one strategy is working, a second one that behaves differently, such as a r
 1. **Week 1:** write your idea and rules.
 2. **Weeks 2–3:** test by hand on in-sample data and calculate the measures.
 3. **Week 4:** run the out-of-sample, other-market and setting checks.
-4. **Weeks 5–6:** forward test and begin demo trading; write the strategy document.
+4. **Weeks 5–6:** forward test and begin practice trading; write the strategy document.
 
-Continue demo trading until you have at least 30 trades and your results are close to the test.
+Continue practice trading until you have at least 30 trades and your results are close to the test.
 
 ### The road ahead
 
@@ -364,4 +364,4 @@ This book completes the Strategy Casebook. The next part of the academy, Risk an
 
 > **Key idea:** A strategy you build yourself, from a sound idea, with testable rules, honest testing and real-time practice, is one you understand and can follow through the hard periods. That understanding is worth more than any strategy you could copy.
 
-> **Practice:** At the end of the six weeks, write a one-page summary of your strategy: the idea, the rules, the test and demo results, and your decision on whether it's ready to become part of your trading plan.
+> **Practice:** At the end of the six weeks, write a one-page summary of your strategy: the idea, the rules, the test and practice results, and your decision on whether it's ready to become part of your trading plan.

@@ -60,7 +60,7 @@ Candlesticks show the same OHLC data in a way that makes the battle between buye
 
 Use candlesticks for trading, because they show the most information most clearly. It is still worth switching to a line chart now and then. Removing the detail often makes the overall trend and major turning points easier to see.
 
-> **Practice:** On the demo chart, look at the 1H timeframe and try to describe the overall direction of the last few days in one sentence. Then imagine only the closing prices joined by a line. Does the big picture become clearer?
+> **Practice:** On the practice chart, look at the 1H timeframe and try to describe the overall direction of the last few days in one sentence. Then imagine only the closing prices joined by a line. Does the big picture become clearer?
 
 ## Other Chart Types: Heikin-Ashi, Renko and More
 
@@ -146,7 +146,7 @@ Of the four prices, many traders give the most weight to the **close**, because 
 
 A single candle means little on its own. A long green candle after a long decline might signal a turn; the same candle after a long rise might be the last burst before exhaustion. Always read candles together with what came before them and where they formed. Book 5 covers candlestick patterns in detail.
 
-> **Practice:** Pick ten consecutive candles on the demo chart. For each one, write a short sentence: who won the period, and was there a rejection? Then read your ten sentences back. You've just described a piece of market history.
+> **Practice:** Pick ten consecutive candles on the practice chart. For each one, write a short sentence: who won the period, and was there a rejection? Then read your ten sentences back. You've just described a piece of market history.
 
 ## Timeframes and How They Fit Together
 
@@ -154,7 +154,7 @@ The same market looks completely different depending on the timeframe you choose
 
 ### What a timeframe is
 
-The **timeframe** is how much time each candle represents. On the demo chart you can switch between 1m, 5m, 15m and 1H.
+The **timeframe** is how much time each candle represents. On the practice chart you can switch between timeframes from one minute to weekly.
 
 - On a **1m** chart, each candle is one minute.
 - On a **1H** chart, each candle is one hour, so it contains all sixty 1-minute candles of that hour.
@@ -186,7 +186,7 @@ Professional traders usually look at more than one timeframe, starting high and 
 
 Your chart should suit how long you plan to hold. If you are taking a 5-minute trade, a daily chart is too slow to time it and a 1-minute chart is useful for the entry. If you plan to hold for days, a 1-minute chart is mostly distraction.
 
-> **Practice:** On the demo chart, note the general direction on 1H. Switch to 15m and find where the last pullback against that direction ended. Then switch to 1m and look at what price did right at that turning point. Practise moving between timeframes until it feels natural.
+> **Practice:** On the practice chart, note the general direction on 1H. Switch to 15m and find where the last pullback against that direction ended. Then switch to 1m and look at what price did right at that turning point. Practise moving between timeframes until it feels natural.
 
 ## Volume: The Fuel Behind Moves
 
@@ -194,7 +194,7 @@ Price tells you *where* the market went. Volume tells you *how much conviction* 
 
 ### What volume is
 
-**Volume** is the amount of an asset traded during a period. On the demo chart it is shown as bars at the bottom, coloured to match their candles. A tall volume bar means a lot of trading happened during that candle.
+**Volume** is the amount of an asset traded during a period. On the practice chart it is shown as bars at the bottom, coloured to match their candles. A tall volume bar means a lot of trading happened during that candle.
 
 ### Why volume matters
 
@@ -220,7 +220,7 @@ Every trade has a buyer and a seller, so volume doesn't tell you who "won". What
 
 Crypto trades on many exchanges, and each exchange shows only its own volume. Some smaller exchanges have historically reported inflated volume. Treat volume as a *relative* guide (is it higher or lower than usual on this chart?) rather than an exact count.
 
-> **Practice:** Find the three tallest volume bars on the demo chart's 15m view. For each, note what price did in the same candle and in the next five candles. Did big volume mark the start of a move, the end of one, or neither?
+> **Practice:** Find the three tallest volume bars on the practice chart's 15m view. For each, note what price did in the same candle and in the next five candles. Did big volume mark the start of a move, the end of one, or neither?
 
 ## Spikes, Gaps and Unusual Candles
 
@@ -269,7 +269,7 @@ On some charts, especially for small coins or illiquid markets, a few tiny trade
 
 > **Warning:** Never place your stop-loss exactly at the tip of an obvious extreme wick or right on a round number. Those are exactly where liquidity hunts and flash moves tend to reach. Give your stop a sensible buffer, sized using volatility (Book 6).
 
-> **Practice:** Scroll through the demo chart's history at 1m and look for the single longest wick. Measure how far it reached beyond the surrounding candles as a percentage of price. Now imagine your stop had been halfway along that wick. That's the kind of move your position sizing must be able to survive.
+> **Practice:** Scroll through the practice chart's history at 1m and look for the single longest wick. Measure how far it reached beyond the surrounding candles as a percentage of price. Now imagine your stop had been halfway along that wick. That's the kind of move your position sizing must be able to survive.
 
 ## Reading the Story of a Chart
 
@@ -301,7 +301,7 @@ Notice that the narrative contains no prediction like "it will go to 63,000". It
 
 > **Key idea:** Describe first, predict later. If you can't describe the chart in one clear sentence, it is not the time to trade it.
 
-> **Practice:** Do the five-step routine on BTC/USDT and ETH/USDT on the demo chart and write a one-sentence story for each. Come back an hour later and compare what happened with what your story suggested.
+> **Practice:** Do the five-step routine on BTC/USDT and ETH/USDT on the practice chart and write a one-sentence story for each. Come back an hour later and compare what happened with what your story suggested.
 
 ## Charts Across Markets and Sessions
 
@@ -351,7 +351,7 @@ Stock exchanges have fixed trading hours, with special behaviour at the edges:
 
 Choose trading times that fit both your life and the market's active hours. If you can only trade late at night in your time zone, you'll often be trading the quietest part of the crypto day, which changes which setups work best. Your journal will show you which hours suit your trading.
 
-> **Practice:** On the demo chart's 15m view, compare the average candle size and volume during the European and US daytime with the hours around midnight UTC. Note the difference, and add a line to your trading plan about which hours you will and won't trade.
+> **Practice:** On the practice chart's 15m view, compare the average candle size and volume during the European and US daytime with the hours around midnight UTC. Note the difference, and add a line to your trading plan about which hours you will and won't trade.
 
 ## Chart Setup and Good Habits
 
@@ -374,13 +374,13 @@ Most charts use a **linear** price scale, where each step up is the same number 
 
 ### Use the chart tools on this platform
 
-The demo chart lets you:
+The practice chart lets you:
 
-- Switch timeframes (1m, 5m, 15m, 1H).
-- Turn the EMA 9, RSI and volume on and off.
+- Switch timeframes, from one minute to weekly.
+- Add indicators such as moving averages, RSI and volume from the Indicators menu.
+- Draw trendlines, levels and channels with the drawing tools.
 - Scroll back through history and zoom in or out.
 - Hover with the crosshair to read exact prices and times.
-- See markers where your demo trades opened.
 
 Spend time simply exploring the chart before trading on it. Comfort with your tools reduces mistakes under pressure.
 
@@ -404,4 +404,4 @@ Spend time simply exploring the chart before trading on it. Comfort with your to
 | Noise | Random movement with no lasting meaning |
 | Volume | How much was traded in a period |
 
-> **Practice:** Scroll back on the demo chart to any point at least a day ago, and hide the candles to the right with your hand or a piece of paper. Write a one-sentence story, then reveal the next twenty candles. Repeat ten times. This "replay" exercise is one of the fastest ways to train your eye.
+> **Practice:** Scroll back on the practice chart to any point at least a day ago, and hide the candles to the right with your hand or a piece of paper. Write a one-sentence story, then reveal the next twenty candles. Repeat ten times. This "replay" exercise is one of the fastest ways to train your eye.

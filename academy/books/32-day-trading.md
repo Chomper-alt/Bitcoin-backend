@@ -63,7 +63,7 @@ Day trading suits some people and situations and not others. It's worth deciding
 
 ### Who often does better with swing trading
 
-Traders with a full-time job, unpredictable schedules, or who find live losses especially stressful usually do better with swing trading (Book 33), where decisions can be made calmly once or twice a day. You can still learn intraday skills on the demo account, but there's no shame in choosing a slower style; many professional traders do.
+Traders with a full-time job, unpredictable schedules, or who find live losses especially stressful usually do better with swing trading (Book 33), where decisions can be made calmly once or twice a day. You can still learn intraday skills on the practice account, but there's no shame in choosing a slower style; many professional traders do.
 
 > **Practice:** For one week, without trading, sit through your chosen window every day and watch your market. Record how often you felt the urge to trade and how often a setup from your plan actually appeared.
 
@@ -202,7 +202,7 @@ Before each trade, grade it:
 
 Many day traders find most of their profit comes from A-grade trades, and most of their losses from B and C trades taken out of boredom or frustration. Your journal will show whether that's true for you.
 
-> **Practice:** Write playbook cards for two setups. For one week on the demo account, trade only those two, and grade every trade before entry.
+> **Practice:** Write playbook cards for two setups. For one week on the practice account, trade only those two, and grade every trade before entry.
 
 ## A Day in Practice
 
@@ -215,7 +215,7 @@ Here's a complete session that follows the plan from the preparation chapter.
 > - Entry: 3,290
 > - Stop: 3,274, below the opening range's midpoint. Risk: 16.
 > - Target: just below the resistance cluster, at 3,316. Reward: 26, about 1.6R.
-> - Position size: with a $10,000 demo account and 0.5% risk ($50), the position is $50 ÷ 16 = about 3.1 ETH.
+> - Position size: with a $10,000 practice account and 0.5% risk ($50), the position is $50 ÷ 16 = about 3.1 ETH.
 >
 > At 10:40, ETH reaches 3,318. The trade is closed at 3,316 as planned: **+1.6R**.
 
@@ -241,7 +241,7 @@ The trades took only a small part of the day. Most of the session was spent wait
 - The B-grade trade was taken at half size, which limited the damage when it failed.
 - Stopping at the end of the window protected the day's gain.
 
-> **Practice:** Write up one of your own demo sessions in this format: the plan, each trade with its grade, entry, stop, target and result, and the day's total.
+> **Practice:** Write up one of your own practice sessions in this format: the plan, each trade with its grade, entry, stop, target and result, and the day's total.
 
 ## Daily Risk Rules
 
@@ -262,7 +262,7 @@ Day traders face many decisions in a short time, so they need rules that apply t
 
 Intraday stops are tight, so positions are often large compared with the account, even at small risk. Size from the stop (Book 7), and include costs:
 
-> **Example:** With a $10,000 demo account and 0.5% risk ($50), the ETH trade from the previous chapter had a 16-point stop, giving a position of about 3.1 ETH, worth about $10,200. At an example taker fee of 0.05% on entry and exit, the round trip costs about $10, or a fifth of the planned risk. A loss at the stop therefore costs about $60, not $50. A trader who wants the total loss, fees included, to stay at $50 would reduce the position to about 2.6 ETH.
+> **Example:** With a $10,000 practice account and 0.5% risk ($50), the ETH trade from the previous chapter had a 16-point stop, giving a position of about 3.1 ETH, worth about $10,200. At an example taker fee of 0.05% on entry and exit, the round trip costs about $10, or a fifth of the planned risk. A loss at the stop therefore costs about $60, not $50. A trader who wants the total loss, fees included, to stay at $50 would reduce the position to about 2.6 ETH.
 
 Large notional positions can also require leverage. That's acceptable only if the position size still comes from the stop and the risk, not from the leverage available.
 
@@ -272,7 +272,7 @@ Some day traders also use a **profit protection rule**: once the day is up by a 
 
 ### Weekly and monthly limits
 
-Add a weekly loss limit, such as 4%, and a monthly one, such as 8%. Reaching one means stopping live or demo trading and reviewing your journal before continuing (Book 7).
+Add a weekly loss limit, such as 4%, and a monthly one, such as 8%. Reaching one means stopping live or practice trading and reviewing your journal before continuing (Book 7).
 
 ### Make the rules mechanical
 
@@ -321,7 +321,7 @@ Save a screenshot of every trade with the entry, stop, target and exit marked, p
 
 After several months, your journal answers the questions that matter most: Do you have an edge after costs? In which conditions? Is day trading the right style for you? Make big decisions, like changing your playbook or switching styles, only from months of data, never from a single bad week. A useful minimum is around 100 trades of a setup before deciding whether it works for you, because smaller samples are easily distorted by a few lucky or unlucky days.
 
-> **Practice:** Complete a written review after every demo session for two weeks. At the end of the second week, answer the five weekly review questions.
+> **Practice:** Complete a written review after every practice session for two weeks. At the end of the second week, answer the five weekly review questions.
 
 ## Common Mistakes and a Practice Plan
 
@@ -352,8 +352,8 @@ After several months, your journal answers the questions that matter most: Do yo
 
 1. **Week 1:** choose your window, write your pre-session routine and prepare a plan every day without trading.
 2. **Week 2:** write playbook cards for two setups and classify each day type after the first hour.
-3. **Week 3:** trade the playbook on the demo account with daily risk rules and a written review after every session.
-4. **Week 4:** complete a weekly review, adjust one thing, and keep trading the demo account with the same structure.
+3. **Week 3:** trade the playbook on the practice account with daily risk rules and a written review after every session.
+4. **Week 4:** complete a weekly review, adjust one thing, and keep trading the practice account with the same structure.
 
 > **Key idea:** Successful day trading is less about finding the perfect setup and more about structure: prepare before the session, trade a short playbook within strict daily limits, stop when the plan says stop, and review every day.
 

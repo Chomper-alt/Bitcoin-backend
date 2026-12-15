@@ -46,7 +46,7 @@ An SMA is the average closing price over a set number of periods. A 20-period SM
 
 ### Exponential moving average (EMA)
 
-An EMA gives more weight to recent prices, so it reacts faster than an SMA of the same length. The demo chart on this platform shows a **9-period EMA**, a fast EMA commonly used for short-term momentum.
+An EMA gives more weight to recent prices, so it reacts faster than an SMA of the same length. You can add EMAs to the practice chart from its Indicators menu. A **9-period EMA** is a fast EMA commonly used for short-term momentum.
 
 | Average | Reacts | Smoothness | Common lengths |
 |---|---|---|---|
@@ -71,11 +71,11 @@ When a faster average crosses above a slower one (for example the 20 above the 5
 
 > **Example:** On the 1H chart, BTC has been making higher highs and higher lows, and the 9 EMA is sloping up with price above it. Price pulls back, briefly touches the EMA near 60,250 with a long lower wick, and closes back above it. Structure, the moving average and a rejection candle all point the same way: a reasonable long setup with a stop below the pullback low.
 
-> **Practice:** Turn on the EMA 9 on the demo chart and watch the 15m timeframe. Count how many times price touched the EMA and bounced during a trend, and how many times it cut straight through during a range. Moving averages are trend tools; notice where they stop working.
+> **Practice:** Add a 9-period EMA to the practice chart from the Indicators menu and watch the 15m timeframe. Count how many times price touched the EMA and bounced during a trend, and how many times it cut straight through during a range. Moving averages are trend tools; notice where they stop working.
 
 ## RSI and Momentum
 
-The Relative Strength Index (RSI) measures the speed and size of recent price changes. It's shown in its own panel below the demo chart.
+The Relative Strength Index (RSI) measures the speed and size of recent price changes. It's shown in its own panel below the practice chart.
 
 ### How RSI works
 
@@ -108,11 +108,11 @@ Divergence is a warning, not a signal. Price can show divergence several times i
 | Price lower low, RSI higher low | Bullish divergence: downside momentum fading |
 | Above 70 for a long time | Strong uptrend, not automatically a sell |
 
-> **Practice:** On the demo chart, find two examples of divergence on the 15m view. For each, note whether price actually reversed, paused, or kept going. Then check whether structure broke (Book 4) before any reversal began.
+> **Practice:** On the practice chart, find two examples of divergence on the 15m view. For each, note whether price actually reversed, paused, or kept going. Then check whether structure broke (Book 4) before any reversal began.
 
 ## MACD
 
-The Moving Average Convergence Divergence (MACD) combines trend and momentum in one indicator. It isn't on the demo chart, but you'll see it on almost every other charting platform, so it's worth understanding.
+The Moving Average Convergence Divergence (MACD) combines trend and momentum in one indicator. It isn't on the practice chart, but you'll see it on almost every other charting platform, so it's worth understanding.
 
 ### How MACD is built
 
@@ -232,9 +232,9 @@ ATR says nothing about direction. It only tells you how much the market is movin
 
 ### Estimating ATR without the indicator
 
-The demo chart doesn't plot ATR, but you can estimate it: look at the last 14 candles on your trading timeframe, estimate each one's high-to-low size, and average them. Even a rough figure is far better than none.
+The practice chart doesn't plot ATR, but you can estimate it: look at the last 14 candles on your trading timeframe, estimate each one's high-to-low size, and average them. Even a rough figure is far better than none.
 
-> **Practice:** Estimate the ATR of BTC/USDT on the demo chart's 15m and 1H views. Then look at your last five demo trades. Were your stops inside one ATR? If so, how many were stopped out before the move you expected happened anyway?
+> **Practice:** Estimate the ATR of BTC/USDT on the practice chart's 15m and 1H views. Then look at your last five practice trades. Were your stops inside one ATR? If so, how many were stopped out before the move you expected happened anyway?
 
 ## Volume Tools: OBV, VWAP and Volume Profile
 
@@ -325,7 +325,7 @@ You're not looking for a perfect indicator. You're looking for one that:
 
 > **Key idea:** An indicator earns a place on your chart by improving your results in testing, not by looking clever.
 
-> **Practice:** Choose one indicator signal from this book and test it over 50 historical examples on the demo chart. Record every result. Then test the same rules with the indicator removed, using only structure. Which performed better, and by how much?
+> **Practice:** Choose one indicator signal from this book and test it over 50 historical examples on the practice chart. Record every result. Then test the same rules with the indicator removed, using only structure. Which performed better, and by how much?
 
 ## Combining Indicators Without Clutter
 
@@ -369,4 +369,4 @@ It's tempting to keep changing indicator settings (a 13 EMA instead of 9, RSI 11
 
 > **Key idea:** A simple, consistent set of tools that you understand deeply beats a complicated system you only half understand.
 
-> **Practice:** Design your own "chart template": one trend tool, one momentum tool, volume, and your ATR estimate. Write down in one sentence what each tool is for. Use exactly this template for every demo trade over the next two weeks, without changing anything, and note whether it helps you make clearer decisions.
+> **Practice:** Design your own "chart template": one trend tool, one momentum tool, volume, and your ATR estimate. Write down in one sentence what each tool is for. Use exactly this template for every practice trade over the next two weeks, without changing anything, and note whether it helps you make clearer decisions.

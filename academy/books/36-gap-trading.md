@@ -28,7 +28,7 @@ The size of a gap is usually measured as a percentage of the previous close. A 1
 
 > **Key idea:** A gap shows that something changed while the market wasn't trading, and that the first traders to act agreed on a very different price.
 
-> **Practice:** Open a daily chart of a large stock index fund or a large stock on a demo platform. Mark every gap of at least 1% over the past three months. Note whether each was up or down and how it compared with the daily ATR.
+> **Practice:** Open a daily chart of a large stock index fund or a large stock on a practice terminal. Mark every gap of at least 1% over the past three months. Note whether each was up or down and how it compared with the daily ATR.
 
 ## Why Gaps Happen
 
@@ -273,7 +273,7 @@ Gaps aren't only something to trade. They're a risk for anyone holding a positio
 
 A stop-loss order becomes a market order when price reaches it. If a stock closes at 100 with your stop at 97, and opens the next day at 90 after bad news, your stop fills near 90, not 97. Your loss is more than three times what you planned.
 
-> **Example:** A trader buys a stock at 100 with a stop at 97, risking 3 per share on 100 shares: $300, or 1% of a $30,000 demo account. The company reports poor results after the close, and the stock opens at 90. The stop fills at 90.10. The loss is 9.90 per share, or $990: 3.3% of the account instead of 1%.
+> **Example:** A trader buys a stock at 100 with a stop at 97, risking 3 per share on 100 shares: $300, or 1% of a $30,000 practice account. The company reports poor results after the close, and the stock opens at 90. The stop fills at 90.10. The loss is 9.90 per share, or $990: 3.3% of the account instead of 1%.
 
 ### Reducing gap risk
 
@@ -304,7 +304,7 @@ Crypto spot markets don't close, but similar risks exist:
 
 Position size, not the stop alone, is what protects your account from these events (Book 7).
 
-> **Practice:** For each open or planned demo position, calculate what the loss would be if price jumped to three times your stop distance before your stop filled. Adjust size if that loss would be more than you could accept.
+> **Practice:** For each open or planned practice position, calculate what the loss would be if price jumped to three times your stop distance before your stop filled. Adjust size if that loss would be more than you could accept.
 
 ## Common Mistakes and a Practice Plan
 
@@ -334,8 +334,8 @@ Position size, not the stop alone, is what protects your account from these even
 
 1. **Week 1:** mark and classify gaps on daily stock charts and Bitcoin futures charts, and record fill rates.
 2. **Week 2:** follow stock gaps before the open each day for a week, without trading, and record which went and which faded.
-3. **Week 3:** trade gap-and-go or gap fades on a demo stock account, if your platform offers one, or practise the setups on historical charts.
-4. **Week 4:** review the gap risk of every position you hold in the demo account, and add weekend and futures gap levels to your crypto level map.
+3. **Week 3:** practise the setups on historical charts (practice trading here covers crypto, which trades around the clock and rarely gaps), or on a stock practice account if you have one.
+4. **Week 4:** review the gap risk of every position you hold in the practice account, and add weekend and futures gap levels to your crypto level map.
 
 > **Key idea:** A gap is a market catching up with information all at once. Trade gaps by their context, news, size, volume and location, use their edges as levels rather than promises, and size every held position so that a gap through your stop can't do serious damage.
 

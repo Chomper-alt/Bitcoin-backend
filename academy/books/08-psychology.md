@@ -23,9 +23,9 @@ You can't simply decide not to feel fear or greed. What you *can* do is design y
 
 > **Key idea:** The goal is not to become emotionless. It's to make sure your emotions don't place the trades.
 
-### Demo practice and real emotions
+### Practice trading and real emotions
 
-On the demo account, losses don't hurt in the same way. That's why it's the perfect place to learn the mechanics, and also why you must practise as if the money were real: realistic size, real rules, real journaling. Even then, expect your emotions to be stronger once real money is involved, and start with very small amounts when you get there.
+On the practice account, losses don't hurt in the same way. That's why it's the perfect place to learn the mechanics, and also why you must practise as if the money were real: realistic size, real rules, real journaling. Even then, expect your emotions to be stronger once real money is involved, and start with very small amounts when you get there.
 
 ## Fear and Greed
 
@@ -56,7 +56,7 @@ The first step is to notice the emotion *as it happens*. Common physical signs i
 | Greed | "This one is certain" | Risking 10% | Risk is fixed; no exceptions |
 | Greed | "It could go much higher" | Ignoring the target | Take planned profits; adjust rules only in review |
 
-> **Practice:** During your next ten demo trades, rate your emotion from 1 (calm) to 5 (very anxious or excited) at entry and at exit, and note it on your trade card. Look for links between high scores and broken rules.
+> **Practice:** During your next ten practice trades, rate your emotion from 1 (calm) to 5 (very anxious or excited) at entry and at exit, and note it on your trade card. Look for links between high scores and broken rules.
 
 ## The Common Traps
 
@@ -135,7 +135,7 @@ Psychologists have found that specific "if–then" plans are much more effective
 | I feel I must enter a move that's already running | Wait two minutes and check my plan |
 | I want to move my stop further away | Close the trade instead |
 | A trade reaches my target | Take the profit as planned, without debate |
-| I'm tired, upset or distracted | Trade only on the demo account, or not at all |
+| I'm tired, upset or distracted | Trade only on the practice account, or not at all |
 
 Keep your list next to your screen and follow it mechanically.
 
@@ -154,7 +154,7 @@ Add a column to your journal: "Did I act on an impulse today?" Note what trigger
 
 > **Key idea:** You don't need to stop feeling urges. You need a short, reliable routine between the urge and the order button.
 
-> **Practice:** Write your own if–then list with at least five entries, based on mistakes you've already made on the demo account. Follow it for two weeks and mark each time it stopped you from acting on an impulse.
+> **Practice:** Write your own if–then list with at least five entries, based on mistakes you've already made on the practice account. Follow it for two weeks and mark each time it stopped you from acting on an impulse.
 
 ## Discipline and Process
 
@@ -240,7 +240,7 @@ Professional traders often describe being out of the market as a position in its
 
 > **Key idea:** You're paid for good decisions, not for activity. A day with no trades because no setup appeared is a successful day.
 
-> **Practice:** For one week on the demo account, set a maximum of three trades per day. Each time you want a fourth, write down the trade instead of taking it. At the end of the week, check how those written-down trades would have turned out.
+> **Practice:** For one week on the practice account, set a maximum of three trades per day. Each time you want a fourth, write down the trade instead of taking it. At the end of the week, check how those written-down trades would have turned out.
 
 ## The Trading Journal
 
@@ -289,7 +289,7 @@ After a month or two, a journal typically reveals things you'd never notice othe
 | Plan adherence % | The most important number while learning |
 | Largest drawdown | How bad the bad periods get |
 
-> **Practice:** Start a journal today, as a spreadsheet, a notebook or a document. Record every demo trade from now on with all the fields above, and do your first weekly review at the end of this week.
+> **Practice:** Start a journal today, as a spreadsheet, a notebook or a document. Record every practice trade from now on with all the fields above, and do your first weekly review at the end of this week.
 
 ## Routines, Health and Environment
 
@@ -308,7 +308,7 @@ Before trading, spend 10–20 minutes on the same routine:
 
 ### When not to trade
 
-Skip trading, or trade only on the demo account, when you are:
+Skip trading, or trade only on the practice account, when you are:
 
 - Tired, ill, or have been drinking.
 - Upset, angry or stressed about something else in your life.
@@ -391,7 +391,7 @@ When losses pile up:
 1. Check that you've followed your plan. If you haven't, the problem is discipline, not the strategy.
 2. If you have, check whether market conditions have changed, for example from trending to ranging.
 3. Reduce your size according to your drawdown rules.
-4. If needed, return to the demo account until confidence and consistency return.
+4. If needed, return to the practice account until confidence and consistency return.
 
 ### The danger of winning streaks
 
@@ -409,4 +409,4 @@ Real confidence doesn't come from a few lucky wins. It comes from evidence: a jo
 
 > **Key idea:** Stay boringly consistent through both good and bad runs. Consistency is what allows your edge to show up in your results.
 
-> **Practice:** Write two short "if–then" plans and keep them next to your screen. "If I lose two trades in a row, then I will..." and "If I win three trades in a row, then I will...". Follow them on the demo account the next time each situation happens.
+> **Practice:** Write two short "if–then" plans and keep them next to your screen. "If I lose two trades in a row, then I will..." and "If I win three trades in a row, then I will...". Follow them on the practice account the next time each situation happens.

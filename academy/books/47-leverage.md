@@ -45,7 +45,7 @@ They're often confused, and the difference is the subject of a later chapter. In
 
 > **Key idea:** Leverage doesn't change what a trade can make or lose per unit. It changes how large a position you can hold, and therefore how much each market move affects your whole account.
 
-> **Practice:** For your current or most recent demo positions, calculate the total position value and divide by your account value to find your effective leverage.
+> **Practice:** For your current or most recent practice positions, calculate the total position value and divide by your account value to find your effective leverage.
 
 ## Margin, Maintenance and Liquidation
 
@@ -85,7 +85,7 @@ Most futures exchanges liquidate based on a **mark price**, a fair price calcula
 
 If a liquidated position can't be closed at a price that covers its losses, the exchange's **insurance fund** usually absorbs the difference. On some exchanges, if the insurance fund isn't enough, profitable traders on the other side may have their positions automatically reduced, called **auto-deleveraging**. These are rare, but they're reminders that leveraged markets have unusual risks.
 
-> **Practice:** On your demo platform, open the order screen for a BTC future. Record the liquidation price it shows for a long at 2×, 5×, 10× and 20× leverage, and calculate each as a percentage from entry.
+> **Practice:** Open the Futures side of practice trading and choose BTC. Record the liquidation price the order ticket shows for a long at 2×, 5× and 10× leverage (practice futures stop at 10×), and calculate each as a percentage from entry.
 
 ## Isolated and Cross Margin
 
@@ -116,7 +116,7 @@ With **cross margin**, all positions share the account's available balance as ma
 
 Neither replaces a stop. With either, the stop should close the position long before liquidation. Many traders prefer isolated margin with modest leverage, so that a mistake, such as a forgotten stop, can only cost one position's margin. Others prefer cross margin with low overall leverage, so that liquidation is extremely distant. What matters most is that the plan is deliberate and the stop is always in place.
 
-> **Practice:** On your demo platform, compare the liquidation price of the same position under isolated margin at 5× and under cross margin. Note how much of your account each puts at risk if liquidation is reached.
+> **Practice:** Practice futures use isolated margin. Note the liquidation price the order ticket shows for a 5× long and how much of your account it puts at risk, then work out by hand how cross margin would change both.
 
 ## Effective Leverage: The Number That Matters
 
@@ -160,7 +160,7 @@ For a portfolio with long and short positions, effective leverage can be measure
 
 A portfolio with $20,000 of longs and $15,000 of shorts on a $10,000 account has a gross leverage of 3.5× and a net leverage of 0.5×. It's not very exposed to a general market move, but it's still exposed to the longs and shorts behaving differently from what's expected.
 
-> **Practice:** Calculate the gross and net effective leverage of your current or recent demo positions. Then calculate the loss on the whole account if the crypto market fell 15% and every position fell with it.
+> **Practice:** Calculate the gross and net effective leverage of your current or recent practice positions. Then calculate the loss on the whole account if the crypto market fell 15% and every position fell with it.
 
 ## Sizing Leveraged Trades
 
@@ -229,7 +229,7 @@ Margin trading on spot markets charges interest on the borrowed money or coins. 
 
 High leverage held for long periods can be expensive even when the price doesn't move.
 
-> **Practice:** Check the current funding rate for BTC and ETH on your demo platform. Calculate the monthly cost of holding your typical position size as a percentage of your account.
+> **Practice:** Check the current funding rate for BTC and ETH on your practice terminal. Calculate the monthly cost of holding your typical position size as a percentage of your account.
 
 ## How Leverage Destroys Accounts
 
@@ -289,11 +289,11 @@ These are examples. The right limits depend on your strategy, but they should be
 
 ### Beginners
 
-If you're new to leveraged products, start on the demo account with 1× to 2× effective leverage, use isolated margin, and keep every stop in place. Move higher only after months of consistent results, and only if your strategy genuinely needs it.
+If you're new to leveraged products, start on the practice account with 1× to 2× effective leverage, use isolated margin, and keep every stop in place. Move higher only after months of consistent results, and only if your strategy genuinely needs it.
 
-### Treat demo leverage as real
+### Treat practice leverage as real
 
-On a demo account, high leverage can feel harmless because the money isn't real. That's exactly why it's worth practising your real limits there. Habits formed with large demo positions at 50× carry over to real trading, and they're very expensive habits to break later. Use the same leverage limits on the demo account as you would with real money.
+On a practice account, high leverage can feel harmless because the money isn't real. That's exactly why it's worth practising your real limits there. Habits formed with oversized, highly leveraged practice positions carry over to real trading, and they're very expensive habits to break later. Use the same leverage limits on the practice account as you would with real money.
 
 ### A regular check
 
@@ -303,7 +303,7 @@ Once a day, or whenever you open a position, check:
 2. The liquidation price of every position, compared with its stop.
 3. The funding cost of everything held.
 
-> **Practice:** Write your leverage limits using the table above as a template, and check every open demo position against them today.
+> **Practice:** Write your leverage limits using the table above as a template, and check every open practice position against them today.
 
 ## Leveraged Tokens, Options and Other Products
 
@@ -362,7 +362,7 @@ Some platforms let you borrow against your holdings. If the value of the holding
 ### A four-week practice plan
 
 1. **Week 1:** record liquidation prices at different leverage settings for your main markets, and compare them with typical daily moves.
-2. **Week 2:** write your leverage limits and apply them to every demo trade.
+2. **Week 2:** write your leverage limits and apply them to every practice trade.
 3. **Week 3:** track daily effective leverage, gross and net, and holding costs.
 4. **Week 4:** review whether leverage changed any of your decisions, and whether any position came close to liquidation.
 
