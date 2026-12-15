@@ -29,7 +29,7 @@ A daily candle represents far more trading than a 5m candle. Levels and trends o
 
 > **Key idea:** The higher timeframe tells you where you are and which way the current is flowing. The lower timeframe tells you when to step in.
 
-> **Practice:** Choose a recent trade from your demo journal. Open the chart one and two timeframes higher than the one you traded. Write down whether the higher timeframes supported or opposed the trade.
+> **Practice:** Choose a recent trade from your practice journal. Open the chart one and two timeframes higher than the one you traded. Write down whether the higher timeframes supported or opposed the trade.
 
 ## Choosing Your Timeframe Stack
 
@@ -60,7 +60,7 @@ Once you choose a stack, keep it. Switching between timeframes until one of them
 Crypto trades around the clock, so the daily and weekly candles close at a fixed time set by the exchange or charting platform, most often midnight UTC, with weekly candles usually closing on Sunday night or Monday morning UTC. These closes matter:
 
 - **Higher-timeframe signals are confirmed only at the close.** A daily candle that pierces a level at 3 p.m. may close back below it by midnight. Treat an unclosed higher-timeframe candle as provisional.
-- **Different platforms may close candles at different times.** Check that your demo chart and any other chart you use agree, or your daily levels won't match.
+- **Different platforms may close candles at different times.** Check that your practice chart and any other chart you use agree, or your daily levels won't match.
 - **Weekend volume is usually lower,** which can make weekend moves less reliable on the higher timeframes.
 
 > **Example:** At 18:00 UTC, BTC's daily candle is trading at 62,300, above a major resistance at 62,000. A trader buys the "daily breakout". By the midnight close, price has fallen to 61,700, and the daily candle closes as a rejection with a long upper wick. Waiting for the close would have shown a failed breakout rather than a successful one.
@@ -289,7 +289,7 @@ The most important targets come from the higher timeframe: major resistance or s
 
 A common mistake is entering on a 15m signal but then holding the trade "because the daily is bullish" when it goes wrong. The timeframe you entered on defines your stop. Don't move to a higher timeframe to justify keeping a losing trade.
 
-> **Practice:** Review your last ten demo trades. For each, note which timeframe set the stop, which set the target, and whether you changed timeframes during the trade. Mark any trade where you drifted to a higher timeframe to avoid taking a loss.
+> **Practice:** Review your last ten practice trades. For each, note which timeframe set the stop, which set the target, and whether you changed timeframes during the trade. Mark any trade where you drifted to a higher timeframe to avoid taking a loss.
 
 ## Worked Examples
 
@@ -337,7 +337,7 @@ The lower and middle timeframes say "buy", but the higher timeframe says price i
 - In Example 2, the lower timeframes looked attractive, but the higher-timeframe location made the reward-to-risk unacceptable.
 - In Example 3, the same routine worked in reverse for a short: higher-timeframe resistance, a tiring middle-timeframe rally, and a lower-timeframe structure break as the trigger.
 
-> **Practice:** Find one aligned setup and one conflicted setup on the demo chart's history. Write a full top-down analysis for each in the same format as the examples, including the trade decision and the numbers.
+> **Practice:** Find one aligned setup and one conflicted setup on the practice chart's history. Write a full top-down analysis for each in the same format as the examples, including the trade decision and the numbers.
 
 ## Common Mistakes and a Practice Plan
 

@@ -213,7 +213,7 @@ Underestimating your edge costs some growth. Overestimating it, at large fractio
 
 - **Use more trades.** 100 or more gives a far more reliable estimate than 30.
 - **Use conservative figures.** Calculate Kelly using a win rate a few percentage points below your test result, and an average win a little smaller.
-- **Use out-of-sample and demo results.** They're usually weaker than in-sample tests and closer to reality (Book 40).
+- **Use out-of-sample and practice results.** They're usually weaker than in-sample tests and closer to reality (Book 40).
 - **Include all costs.** Fees, slippage and funding reduce the edge (Book 41).
 - **Assume the edge will shrink.** Markets change, and edges often weaken over time.
 
@@ -253,7 +253,7 @@ At one-tenth Kelly, growth is roughly a fifth of the maximum in the example stra
 
 A higher fraction of Kelly can be reasonable only when:
 
-- the edge is measured from hundreds of trades, including out-of-sample and live demo results;
+- the edge is measured from hundreds of trades, including out-of-sample and live practice results;
 - losses are well controlled, with little slippage or gap risk;
 - positions are not correlated with each other;
 - you've already lived through drawdowns at a lower fraction without breaking your rules.
@@ -353,7 +353,7 @@ As your account grows, fixed fractional sizing automatically increases the amoun
 
 1. **Week 1:** calculate your Kelly fraction from your trade log, using both methods, and with conservative estimates.
 2. **Week 2:** shuffle your trades to estimate losing streaks, and calculate your drawdown-based risk.
-3. **Week 3:** choose your risk per trade, write down its fraction of Kelly and its expected worst drawdown, and trade the demo account at that level.
+3. **Week 3:** choose your risk per trade, write down its fraction of Kelly and its expected worst drawdown, and trade the practice account at that level.
 4. **Week 4:** review whether the drawdowns you experienced fit what you expected, and whether you followed your rules through them.
 
 > **Key idea:** The Kelly criterion shows how much risk is too much: beyond it, more risk only hurts. Because your edge is uncertain and drawdowns are hard to live with, trade a small fraction of it, chosen from the drawdown you can genuinely tolerate.

@@ -39,7 +39,7 @@ Almost every pattern has a mirror image. To keep this book readable, most entrie
 
 > **Key idea:** A candle's name is shorthand for a story. If you can tell the story (who pushed, who won and how convincingly), you don't need to remember the name.
 
-> **Practice:** Pick 20 consecutive candles on the demo chart's 1H view. For each, estimate the body size compared with its neighbours, the wick on each side, and the close location. You'll start seeing patterns before you've learned their names.
+> **Practice:** Pick 20 consecutive candles on the practice chart's 1H view. For each, estimate the body size compared with its neighbours, the wick on each side, and the close location. You'll start seeing patterns before you've learned their names.
 
 ## Single Candles: Bodies and Indecision
 
@@ -81,7 +81,7 @@ A doji or spinning top is rarely a trade signal by itself. Treat it as a **quest
 
 > **Warning:** In very quiet periods, many candles look like dojis simply because little is trading. Indecision only means something when it appears after a meaningful move or at an important level.
 
-> **Practice:** Find ten dojis on the demo chart's 15m view: five after a strong move and five in the middle of quiet periods. Record what happened over the next five candles in each case.
+> **Practice:** Find ten dojis on the practice chart's 15m view: five after a strong move and five in the middle of quiet periods. Record what happened over the next five candles in each case.
 
 ## Single Candles: Rejection Candles
 
@@ -132,7 +132,7 @@ A green hammer (close above open) is slightly stronger than a red one, because b
 
 > **Key idea:** The longer the wick compared with recent candles, and the more important the level it touched, the more meaningful the rejection.
 
-> **Practice:** Find five hammers and five hanging men on the demo chart. Remember they look identical. Compare what happened next. Write down how much location changed the outcome.
+> **Practice:** Find five hammers and five hanging men on the practice chart. Remember they look identical. Compare what happened next. Write down how much location changed the outcome.
 
 ## Two-Candle Patterns
 
@@ -177,7 +177,7 @@ Two candles together show a *change*: one side was in control, then the other si
 | Inside bar | Contraction | A break, preferably with the trend |
 | Outside bar | Expansion | Its close, then follow-through |
 
-> **Practice:** Over one week on the demo chart's 1H view, log every engulfing and harami you see, with the location and what happened next. Compare their outcomes: you should find engulfing patterns at levels much more decisive than haramis.
+> **Practice:** Over one week on the practice chart's 1H view, log every engulfing and harami you see, with the location and what happened next. Compare their outcomes: you should find engulfing patterns at levels much more decisive than haramis.
 
 ## Three-Candle Patterns
 
@@ -221,7 +221,7 @@ A rare form of morning or evening star where the middle doji is separated from t
 
 Three-candle patterns have confirmation built in, so they produce fewer false signals than one-candle patterns. The cost is a later entry and therefore a wider stop. Always check that the reward to your target still justifies the risk once the pattern completes.
 
-> **Practice:** Find three morning or evening stars on the demo chart's history. For each, calculate the risk (entry at the third candle's close, stop beyond the middle candle) and the reward to the nearest logical target. Would each trade have met a 1.5:1 minimum?
+> **Practice:** Find three morning or evening stars on the practice chart's history. For each, calculate the risk (entry at the third candle's close, stop beyond the middle candle) and the reward to the nearest logical target. Would each trade have met a 1.5:1 minimum?
 
 ## Continuation Candle Patterns
 
@@ -259,7 +259,7 @@ Watch for signs that a continuation pause is turning into something else:
 
 > **Key idea:** In a trend, the most profitable candle-reading skill is often recognising a *boring* pullback: small, quiet, overlapping candles against the trend, followed by a strong candle in the trend direction.
 
-> **Practice:** Find five strong trends on the demo chart's 15m view. Mark every pause and classify it as a rising/falling three methods, an inside bar, or a small-bodied pullback. Note how the trend resumed after each.
+> **Practice:** Find five strong trends on the practice chart's 15m view. Mark every pause and classify it as a rising/falling three methods, an inside bar, or a small-bodied pullback. Note how the trend resumed after each.
 
 ## Candles Across Timeframes and Markets
 
@@ -299,7 +299,7 @@ Crypto platforms usually close the daily candle at 00:00 UTC, but some use diffe
 
 > **Key idea:** Always ask two questions of an important candle: what does it look like one timeframe higher, and how did it form one timeframe lower?
 
-> **Practice:** Choose a notable 1H candle on the demo chart. Switch to 15m and write down how it was built from its four 15m candles. Then switch to the highest timeframe available and see where the 1H candle sits within the bigger picture.
+> **Practice:** Choose a notable 1H candle on the practice chart. Switch to 15m and write down how it was built from its four 15m candles. Then switch to the daily timeframe and see where the 1H candle sits within the bigger picture.
 
 ## Grading Candles in Context
 
@@ -346,7 +346,7 @@ Knowing patterns isn't the same as reading them reliably in real time. This fina
 ### Stage 1: Recognition (week 1)
 
 - Read one chapter of this book per day.
-- Find ten examples of each pattern in the chapter on the demo chart's history.
+- Find ten examples of each pattern in the chapter on the practice chart's history.
 - Don't trade them yet. Just practise naming them quickly and accurately.
 
 ### Stage 2: Context (weeks 2–3)
@@ -373,7 +373,7 @@ Your own table is far more valuable than any figures in a book, because it refle
 ### Stage 4: Forward practice (ongoing)
 
 - Pick the two or three pattern-and-location combinations with the best results in your table.
-- Trade only those on the demo account, with full trade cards (Book 2) and grading.
+- Trade only those on the practice account, with full trade cards (Book 2) and grading.
 - Review monthly and update your table as more examples come in.
 
 ### Common pitfalls

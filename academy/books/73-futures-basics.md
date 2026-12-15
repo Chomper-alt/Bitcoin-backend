@@ -364,7 +364,7 @@ Record each futures trade with the contract code, number of contracts, tick valu
 
 ### Start small
 
-Micro contracts let traders learn futures mechanics, margin and daily settlement with much smaller amounts at risk. Practise with them, or on a demo, before considering larger contracts.
+Micro contracts let traders learn futures mechanics, margin and daily settlement with much smaller amounts at risk. Practise with them, or on the Futures side of practice trading, before considering larger contracts.
 
 > **Practice:** For your chosen contract, write a trading sheet: contract size, tick value, margin, trading hours, expiry, roll date and the position size your risk rules allow.
 

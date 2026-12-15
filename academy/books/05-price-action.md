@@ -26,7 +26,7 @@ No pattern works every time. Studies and experience suggest that even well-known
 
 > **Key idea:** A pattern is useful when it gives you a logical place for your stop-loss and a reasonable target. Its job is to improve your odds slightly and define your risk, not to predict the future.
 
-> **Practice:** For the rest of this book, every time you learn a pattern, find three examples of it on the demo chart history and note what happened next. Keep a simple tally of how often each pattern "worked" by your own definition.
+> **Practice:** For the rest of this book, every time you learn a pattern, find three examples of it on the practice chart history and note what happened next. Keep a simple tally of how often each pattern "worked" by your own definition.
 
 ## Single-Candle Signals
 
@@ -117,7 +117,7 @@ There are two common ways to act on these patterns:
 
 Your stop usually goes beyond the pattern's extreme: below the low of a bullish pattern, above the high of a bearish one.
 
-> **Practice:** Find five engulfing patterns on the demo chart: some at key levels and some in the middle of nowhere. Compare what happened next. You should start to see that *location* matters more than the pattern itself.
+> **Practice:** Find five engulfing patterns on the practice chart: some at key levels and some in the middle of nowhere. Compare what happened next. You should start to see that *location* matters more than the pattern itself.
 
 ## Reading Momentum in Candle Sequences
 
@@ -162,7 +162,7 @@ A simple, powerful habit is to compare the size of the last impulse with the las
 - **Take profits** or tighten stops when momentum fades in your direction.
 - **Don't fight** strong momentum with reversal trades; wait for it to fade and for structure to break.
 
-> **Practice:** Pick any 50 candles on the demo chart's 15m view. For each push and pullback, write its size. Then mark where momentum clearly faded. Did structure (Book 4) break soon after?
+> **Practice:** Pick any 50 candles on the practice chart's 15m view. For each push and pullback, write its size. Then mark where momentum clearly faded. Did structure (Book 4) break soon after?
 
 ## Continuation Chart Patterns
 
@@ -275,7 +275,7 @@ Markets often move in roughly similar-sized legs. If price moved a certain dista
 
 In strong trends, measured moves are often exceeded. If price reaches the target with strong momentum (large candles, no rejection), a trailing stop may capture more of the move than a fixed exit. If it arrives tired (shrinking candles, wicks against the move), take the profit.
 
-> **Practice:** Find five completed flags or double bottoms on the demo chart's history. Calculate each measured target and record whether price reached it, fell short, or went well beyond. Note whether obstacles along the way explain the result.
+> **Practice:** Find five completed flags or double bottoms on the practice chart's history. Calculate each measured target and record whether price reached it, fell short, or went well beyond. Note whether obstacles along the way explain the result.
 
 ## Context: When Patterns Work and When They Fail
 
@@ -404,7 +404,7 @@ Professional price-action traders often use only two or three patterns that they
 
 ### Replay practice
 
-Use the demo chart's history:
+Use the practice chart's history:
 
 1. Scroll back to a random point.
 2. Look for one of your patterns.
@@ -415,6 +415,6 @@ Twenty replays take less than half an hour and give you twenty examples of decis
 
 ### Moving to live practice
 
-When your library shows a pattern working with reasonable consistency in good context, start trading it on the demo account in real time, with full trade cards from Book 2. Real-time trading is harder than replay, because you can't skip the boring parts and you feel the uncertainty. That's exactly why it's valuable.
+When your library shows a pattern working with reasonable consistency in good context, start trading it on the practice account in real time, with full trade cards from Book 2. Real-time trading is harder than replay, because you can't skip the boring parts and you feel the uncertainty. That's exactly why it's valuable.
 
 > **Practice:** Build a library of at least 20 examples each of your three chosen patterns before moving on to Book 6. Note your own success rate for each, separately for "good context" and "poor context" examples. The difference will probably surprise you.

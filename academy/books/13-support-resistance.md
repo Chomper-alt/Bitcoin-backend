@@ -30,7 +30,7 @@ None of this guarantees a level will hold. A level is an area where a reaction i
 
 > **Key idea:** Levels matter because people make decisions at them. The more people are likely to be watching and acting at a price, the more important the level.
 
-> **Practice:** On the demo chart's 4H view, find the single most obvious price where the market has turned several times. Write down three reasons, from this chapter, why traders might act there.
+> **Practice:** On the practice chart's 4H view, find the single most obvious price where the market has turned several times. Write down three reasons, from this chapter, why traders might act there.
 
 ## Where to Find Levels
 
@@ -81,7 +81,7 @@ The top and bottom of any range where the market spent significant time. Once br
 | Breakout level (retest) | High | Continuation entries |
 | Minor round number | Low | Fine-tuning only |
 
-> **Practice:** On the demo chart, mark the previous day's high and low, the most obvious round number nearby, and the two clearest swing points on the 1H view. Watch how price behaves at each over the next day.
+> **Practice:** On the practice chart, mark the previous day's high and low, the most obvious round number nearby, and the two clearest swing points on the 1H view. Watch how price behaves at each over the next day.
 
 ## Drawing Levels as Zones
 
@@ -154,7 +154,7 @@ When independent reasons point to the same area, for example a 4H swing low that
 
 > **Key idea:** Grade every level before you trade from it. Strong trades start from strong levels.
 
-> **Practice:** Grade every zone currently on your demo chart using the table. Delete any that score 2 or below. Notice how much cleaner the chart becomes.
+> **Practice:** Grade every zone currently on your practice chart using the table. Delete any that score 2 or below. Notice how much cleaner the chart becomes.
 
 ## How Price Behaves at Levels
 
@@ -193,7 +193,7 @@ A strong candle closes well beyond the zone, often with high volume, and price d
 - **Arriving fast**, with large candles straight into the level, often produces a sharp reaction but can also blast straight through.
 - **Arriving slowly**, with small, overlapping candles, gives you more time to observe and often produces cleaner reversal setups.
 
-> **Practice:** For the next ten times price reaches one of your graded zones on the demo chart, classify its behaviour using the table, and record what happened next. You'll quickly learn which behaviours lead to holds and which to breaks.
+> **Practice:** For the next ten times price reaches one of your graded zones on the practice chart, classify its behaviour using the table, and record what happened next. You'll quickly learn which behaviours lead to holds and which to breaks.
 
 ## Role Reversal and Flip Zones
 
@@ -237,7 +237,7 @@ Some levels flip several times over months: resistance, then support, then resis
 
 > **Key idea:** The first return to a freshly broken level is one of the highest-probability moments in level trading. Be ready for it.
 
-> **Practice:** Find five breakouts of graded levels on the demo chart's history. For each, note whether price returned to the level, whether it held from the other side, and how far it moved afterwards.
+> **Practice:** Find five breakouts of graded levels on the practice chart's history. For each, note whether price returned to the level, whether it held from the other side, and how far it moved afterwards.
 
 ## Intraday Reference Levels
 
@@ -271,7 +271,7 @@ Intraday levels are most powerful when they line up with higher-timeframe zones,
 
 > **Example:** BTC's previous day low is 59,420, and a 4H support zone runs from 59,350 to 59,480. Price dips to 59,390 during the European morning, then closes the next 15m candle back at 59,520 on rising volume. A long with a stop below 59,300 targets the daily open at 59,900 and then VWAP at 60,050.
 
-> **Practice:** Each morning for a week, mark the daily open, the previous day's high, low and close, and (if available) VWAP on the demo chart's 15m view. Record which of these levels produced the clearest reactions during the day.
+> **Practice:** Each morning for a week, mark the daily open, the previous day's high, low and close, and (if available) VWAP on the practice chart's 15m view. Record which of these levels produced the clearest reactions during the day.
 
 ## Trading Plans Around Levels
 
@@ -362,7 +362,7 @@ Price trends up to 64,000 over the following weeks. The 61,000–61,200 zone is 
 
 > **Key idea:** The same level can offer completely different trades at different stages of its life. Read the stage first, then choose the plan.
 
-> **Practice:** Choose one level on the demo chart's history that has been tested, broken and retested. Write its life story in the same six stages, and note which stage would have offered the best trade.
+> **Practice:** Choose one level on the practice chart's history that has been tested, broken and retested. Write its life story in the same six stages, and note which stage would have offered the best trade.
 
 ## Maintaining Your Level Map
 

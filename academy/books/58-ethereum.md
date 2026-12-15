@@ -293,7 +293,7 @@ Some traders trade the ratio directly, for example by buying ETH and selling an 
 
 ### Ways to trade it
 
-As with Bitcoin, ETH can be traded spot, through perpetual and dated futures, through ETFs in some markets, and through options (Book 57). Liquidity is very high on major exchanges, and spreads on ETH are usually among the tightest in crypto after BTC. On this platform, you can practise trading ETH on the demo account without risking money.
+As with Bitcoin, ETH can be traded spot, through perpetual and dated futures, through ETFs in some markets, and through options (Book 57). Liquidity is very high on major exchanges, and spreads on ETH are usually among the tightest in crypto after BTC. On this platform, you can practise trading ETH on the practice account without risking money.
 
 ### Before trading ETH
 
@@ -313,9 +313,9 @@ Traders watch ETH's round numbers, especially each $500 and $1,000 level, previo
 
 ### Holding ETH on the network
 
-If you ever hold real ETH on the network, rather than on an exchange or a demo account, keep enough ETH for gas fees, double-check every contract you interact with, revoke permissions you no longer need, and never sign transactions you don't understand. Many losses come from approving malicious contracts, not from price moves (Book 10).
+If you ever hold real ETH on the network, rather than on an exchange or a practice account, keep enough ETH for gas fees, double-check every contract you interact with, revoke permissions you no longer need, and never sign transactions you don't understand. Many losses come from approving malicious contracts, not from price moves (Book 10).
 
-> **Practice:** Run through the five-point "before trading ETH" checklist each day for a week, and record what you find alongside any ETH demo trades.
+> **Practice:** Run through the five-point "before trading ETH" checklist each day for a week, and record what you find alongside any ETH practice trades.
 
 ## Common Mistakes and a Practice Plan
 
@@ -346,7 +346,7 @@ If you ever hold real ETH on the network, rather than on an exchange or a demo a
 1. **Week 1:** explore a block explorer, a gas tracker and a supply tracker.
 2. **Week 2:** compare fees on the main network and a layer 2, and study staking dashboards.
 3. **Week 3:** chart the ETH/BTC ratio and measure ETH's volatility against BTC's.
-4. **Week 4:** demo trade ETH with your strategy, using the daily checklist and volatility-based sizing.
+4. **Week 4:** practice trade ETH with your strategy, using the daily checklist and volatility-based sizing.
 
 > **Key idea:** Ethereum is a platform as well as a currency. Understand smart contracts, fees, supply, staking and layer 2s, size for ETH's volatility, and always read ETH in the context of Bitcoin.
 

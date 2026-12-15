@@ -103,7 +103,7 @@ Once the first 15 to 60 minutes have passed, the market usually settles into one
 
 > **Example:** BTC ranges between 60,800 and 61,300 for six hours before a US CPI release at 13:30 UTC. Inflation comes in hotter than expected. In two minutes, BTC drops to 59,900, with the spread briefly ten times wider than normal. It then rebounds to 60,700 within ten minutes, catching sellers who chased the drop. Over the next half hour, BTC settles into a range between 60,200 and 60,900, below the pre-release range. The spike low at 59,900, the post-release range and the old range at 60,800 are now the key levels.
 
-> **Practice:** On a 1m or 5m demo chart, study the hour either side of the last three major US releases. For each, record the pre-release range, the size of the first spike, whether it reversed, and which of the three outcomes followed.
+> **Practice:** On a 1m or 5m practice chart, study the hour either side of the last three major US releases. For each, record the pre-release range, the size of the first spike, whether it reversed, and which of the three outcomes followed.
 
 ## Standing Aside
 
@@ -167,7 +167,7 @@ It's tempting to add to a position before a release because you "expect" the dat
 
 > **Example:** A swing trader holds a SOL long from 144 with a stop at 138, and SOL is at 158 the evening before an FOMC decision. The trade is above 2R. The trader takes half the position off at 158 and moves the stop on the rest to 146. The decision triggers a 6% drop to 149, then a recovery. The remaining position survives, and the trade's gain is protected either way.
 
-> **Practice:** For every open demo trade during the next month, write a one-line news plan the day before each high-impact release: hold, protect, reduce or close, and why.
+> **Practice:** For every open practice trade during the next month, write a one-line news plan the day before each high-impact release: hold, protect, reduce or close, and why.
 
 ## Why Trading the Spike Is Dangerous
 
@@ -233,7 +233,7 @@ The safer way to trade news is to let the market show you its reaction first, th
 - The spike has created clear levels for stops.
 - The market's own reaction, not your guess, tells you which direction to favour.
 
-> **Practice:** For the next five high-impact releases, apply the settle-and-retest steps on a demo chart. Record which outcome you identified and the result of any trade you would have taken.
+> **Practice:** For the next five high-impact releases, apply the settle-and-retest steps on a practice chart. Record which outcome you identified and the result of any trade you would have taken.
 
 ## Unscheduled News and Headlines
 
@@ -334,8 +334,8 @@ Each time a high-impact event passes, write a short entry: the event, the consen
 
 1. **Week 1:** build a weekly calendar routine and add news windows to your trading plan.
 2. **Week 2:** study the hour around each major release on 1m and 5m charts. Classify each outcome.
-3. **Week 3:** write a news plan for every open demo trade before each high-impact release.
-4. **Week 4:** trade the settle-and-retest approach on the demo account after major releases, and compare the results with your normal trades.
+3. **Week 3:** write a news plan for every open practice trade before each high-impact release.
+4. **Week 4:** trade the settle-and-retest approach on the practice account after major releases, and compare the results with your normal trades.
 
 > **Key idea:** News trading is mostly about what not to do. Know what's coming, protect your positions before it arrives, stay out of the spike, and trade the structure the market builds once it has digested the surprise.
 

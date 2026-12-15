@@ -197,7 +197,7 @@ With 30 trades, the margin is larger than most strategies' expectancy. That's wh
 
 - Be cautious about calling a strategy "proven" from a few dozen trades.
 - Be equally cautious about calling it "broken" after a few bad weeks.
-- Combine evidence: historical tests, out-of-sample tests, demo trades and live trades together give a larger sample than any one alone.
+- Combine evidence: historical tests, out-of-sample tests, practice trades and live trades together give a larger sample than any one alone.
 - Size as if the true edge were towards the lower end of the range (Book 46).
 
 ### Win rate has a margin too
@@ -247,7 +247,7 @@ Missed trades don't appear in your results, but they affect them. If you skip a 
 
 ## Comparing Live Results With Tests
 
-Your strategy test (Book 40) gives a benchmark for every statistic in this book. Comparing live or demo results with it shows exactly where the differences lie.
+Your strategy test (Book 40) gives a benchmark for every statistic in this book. Comparing live or practice results with it shows exactly where the differences lie.
 
 ### The comparison table
 
@@ -269,15 +269,15 @@ Your strategy test (Book 40) gives a benchmark for every statistic in this book.
 
 Before concluding that live results differ from tests, check whether the difference is larger than the margin of error. With 40 live trades, a gap of 0.2R in expectancy may simply be noise.
 
-### Demo and real money
+### Practice and real money
 
-If you ever trade real money elsewhere, compare it separately with your demo results. Real-money results are often weaker at first, as emotions affect execution. The size of that gap, measured with the execution statistics in this book, shows how much work remains before your real trading matches your practice.
+If you ever trade real money elsewhere, compare it separately with your practice results. Real-money results are often weaker at first, as emotions affect execution. The size of that gap, measured with the execution statistics in this book, shows how much work remains before your real trading matches your practice.
 
 ### Use the comparison to focus
 
 The comparison usually points clearly to one or two areas: exits, entries, missed trades or costs. Those become the focus of your weekly and monthly reviews (Book 53).
 
-> **Practice:** Build the comparison table for your own strategy, using your test results and at least 30 live or demo trades. Identify the largest gap and its most likely cause.
+> **Practice:** Build the comparison table for your own strategy, using your test results and at least 30 live or practice trades. Identify the largest gap and its most likely cause.
 
 ## Are You Improving?
 

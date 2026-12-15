@@ -68,7 +68,7 @@ Ten losses in a row sounds unlikely, but over hundreds of trades it is entirely 
 
 Because the risk is a percentage of your *current* account, it shrinks after losses and grows after gains. During a losing streak you automatically risk less, which slows the damage. During a winning period your size grows gradually. This is far healthier than risking a fixed amount of money regardless of how the account is doing.
 
-> **Practice:** Decide your risk percentage now, write it down, and use it for every demo trade. Calculate the money amount before each trade. If you ever feel tempted to risk more "because this one is certain", write that down in your journal too.
+> **Practice:** Decide your risk percentage now, write it down, and use it for every practice trade. Calculate the money amount before each trade. If you ever feel tempted to risk more "because this one is certain", write that down in your journal too.
 
 ## Position Sizing: The Formula
 
@@ -100,9 +100,9 @@ Or, working in money and percentages:
 
 Never work backwards by choosing a size you like and then placing the stop wherever that size allows. The stop belongs where the market says you're wrong; the size adjusts to fit.
 
-### Sizing for fixed-duration trades
+### Sizing in practice trading
 
-On fixed-duration trades, such as those on this platform, there's no stop-loss order: the trade simply ends at the time limit, or when you close it. Your risk is therefore the amount you stake multiplied by how far price could reasonably move against you in that time. Use ATR (Book 6) to estimate a realistic adverse move over your chosen duration, and choose an amount where that move would cost no more than your 1–2%. You can also decide in advance to close the trade early if price reaches a certain level against you, and stick to it.
+The order ticket in practice trading does this calculation for you. Tick **Size from risk**, choose 0.5%, 1% or 2% of your equity and set your stop-loss: the ticket sizes the trade so that hitting the stop loses that share of your equity, fees included. It also shows the loss at your stop and the risk-to-reward ratio before you place the order. Work the formula out by hand at first, then use the ticket to check yourself.
 
 | Step | Question |
 |---|---|
@@ -154,7 +154,7 @@ Volatility sizing also lets you treat different markets fairly. SOL typically mo
 
 > **Key idea:** When the market gets wilder, your position should get smaller. Many beginners do the opposite, because big moves look like big opportunities.
 
-> **Practice:** Estimate BTC's 1H ATR on the demo chart today. Using your own risk percentage and a 2× ATR stop, calculate the position you'd take. Repeat on a quieter or busier day and compare the two sizes.
+> **Practice:** Estimate BTC's 1H ATR on the practice chart today. Using your own risk percentage and a 2× ATR stop, calculate the position you'd take. Repeat on a quieter or busier day and compare the two sizes.
 
 ## Placing Stop-Losses
 
@@ -181,11 +181,11 @@ Once a trade is going well, many traders move the stop to reduce risk:
 - **To break-even** after price has moved a set distance (for example 1R) in their favour.
 - **Trailing** behind each new higher low in an uptrend (or lower high in a downtrend).
 
-These rules can protect profits, but moving the stop too early often gets you stopped out at break-even just before the real move. Test your stop-management rules on the demo account before relying on them.
+These rules can protect profits, but moving the stop too early often gets you stopped out at break-even just before the real move. Test your stop-management rules on the practice account before relying on them.
 
 > **Key idea:** Stops only ever move in the direction of your trade, to reduce risk, never further away to "give it room".
 
-> **Practice:** Review your last ten demo trades. For each, mark where a logical stop would have been, using structure plus a small buffer. How many of your actual losses would have been smaller, and how many of your stopped-out trades would have survived?
+> **Practice:** Review your last ten practice trades. For each, mark where a logical stop would have been, using structure plus a small buffer. How many of your actual losses would have been smaller, and how many of your stopped-out trades would have survived?
 
 ## Managing Open Trades
 
@@ -222,13 +222,13 @@ Moving the stop to break-even feels safe, but done too early it often gets you s
 - Removing the stop because the trade "should" turn around.
 - Adding to a losing position to "average down".
 
-### Managing fixed-duration trades
+### Managing trades in practice trading
 
-On fixed-duration trades, such as those on this platform's trading screens, you can't move a stop, but you can still manage them with rules. For example, "close early if price moves more than 1 ATR against me", or "never close early; let the duration decide". Write the rule down and follow it every time, so your results are measurable.
+In practice trading you can move a position's stop-loss and take-profit at any time from the Positions tab, for example to break-even once the trade reaches +1R. A position closes in full, so to practise taking part of a trade off, split it into two smaller positions with different targets. Write your management rule down and follow it every time, so your results are measurable.
 
 > **Key idea:** Choose one management method, test it on historical examples (Book 9), and use it consistently. Changing management rules from trade to trade makes your results impossible to evaluate.
 
-> **Practice:** Take your last 20 demo trades. Recalculate each one's result three ways: set and forget, break-even at +1R, and a half-position exit at +1.5R. Which method gives the best total for your trading so far?
+> **Practice:** Take your last 20 practice trades. Recalculate each one's result three ways: set and forget, break-even at +1R, and a half-position exit at +1.5R. Which method gives the best total for your trading so far?
 
 ## Risk-Reward and Win Rate
 
@@ -326,7 +326,7 @@ These aren't signs that the strategy is broken. They're what randomness looks li
 Decide now, before you're emotional:
 
 - **Reduce risk after a drawdown.** For example, if the account falls 10% from its peak, halve your risk per trade until it recovers.
-- **Stop and review after a set drawdown.** For example, at 15–20% down, stop trading and review every trade in your journal before continuing on the demo account.
+- **Stop and review after a set drawdown.** For example, at 15–20% down, stop trading and review every trade in your journal before continuing on the practice account.
 - **Never increase size to recover losses.** This "martingale" approach feels logical but is the fastest way to ruin.
 
 > **Warning:** Doubling your position after each loss so that one win recovers everything can look clever on paper. In practice, a normal losing streak makes the required position size impossible, and the account is destroyed.
@@ -378,7 +378,7 @@ Risk can also be concentrated in other ways:
 
 > **Key idea:** Count your risk by what could go wrong together, not by the number of trades you have open.
 
-> **Practice:** List every open demo position you'd hold at the same time under your plan. Group them by what they really depend on (for example "crypto goes up"). Add up the risk in each group, and set a maximum for any one group in your trading plan.
+> **Practice:** List every open practice position you'd hold at the same time under your plan. Group them by what they really depend on (for example "crypto goes up"). Add up the risk in each group, and set a maximum for any one group in your trading plan.
 
 ## Daily Limits and Portfolio Risk
 
@@ -420,4 +420,4 @@ Sensible limits:
 
 > **Key idea:** Write your risk plan down and keep it visible while you trade. Rules you've only thought about tend to disappear the moment you're under pressure.
 
-> **Practice:** Copy the table above, adjust it to suit you, and follow it on the demo account for at least 50 trades. At the end, calculate your win rate, average win and loss in R, and your expectancy. That number, not any single trade, tells you whether you're improving.
+> **Practice:** Copy the table above, adjust it to suit you, and follow it on the practice account for at least 50 trades. At the end, calculate your win rate, average win and loss in R, and your expectancy. That number, not any single trade, tells you whether you're improving.

@@ -30,7 +30,7 @@ Ichimoku also shifts some lines in time. Two lines are plotted **26 periods ahea
 
 > **Key idea:** Ichimoku is built on equilibrium. Every line asks the same question over a different period: is price above or below the middle of its recent range?
 
-> **Practice:** Add the Ichimoku indicator with default settings to a daily BTC demo chart. Without reading further, describe in one sentence where price is relative to the shaded cloud, and whether the cloud ahead of price is rising or falling.
+> **Practice:** Add the Ichimoku indicator with default settings to a daily BTC practice chart. Without reading further, describe in one sentence where price is relative to the shaded cloud, and whether the cloud ahead of price is rising or falling.
 
 ## The Five Lines
 
@@ -79,7 +79,7 @@ The shaded area between Senkou Span A and Senkou Span B is the **cloud**, or Kum
 > - The last 52 candles have a high of 3,240 and a low of 2,780. **Senkou Span B** = (3,240 + 2,780) ÷ 2 = 3,010, plotted 26 candles ahead.
 > - The future cloud runs from 3,010 to 3,130, with Span A on top: a bullish (green) cloud.
 
-> **Practice:** On a demo chart, pick any candle and calculate the Tenkan-sen and Kijun-sen by hand from the highs and lows. Check your numbers against the indicator.
+> **Practice:** On a practice chart, pick any candle and calculate the Tenkan-sen and Kijun-sen by hand from the highs and lows. Check your numbers against the indicator.
 
 ## Reading the Cloud
 
@@ -140,7 +140,7 @@ The Chikou Span is a momentum check that doesn't depend on a formula like RSI's.
 
 > **Example:** ETH's 4H close is 3,200. Plotted 26 candles back, it sits above the candles there, which ranged between 3,020 and 3,090. Nothing blocks it for the next several candles. The Chikou confirms that price has made clear progress and has room to continue.
 
-> **Practice:** On a 4H demo chart, find five moments when the Chikou Span crossed back above past price. Record what price did over the next ten candles.
+> **Practice:** On a 4H practice chart, find five moments when the Chikou Span crossed back above past price. Record what price did over the next ten candles.
 
 ## Tenkan–Kijun Crosses
 
@@ -315,7 +315,7 @@ Large sudden moves, such as news-driven crashes, can take price straight through
 
 > **Example:** SOL ranges between 140 and 152 for two weeks. The cloud is thin and flat. Price closes above it at 151 and the Tenkan-sen crosses above the Kijun-sen. A trader buys at 151 with a stop at 145.5 below the Kijun-sen (risk 5.5). The Chikou is still tangled in past candles, and relative volume is only 0.8. Price fails at the range high and closes back below the Kijun-sen at 146 two days later. The trader exits for a loss of about 0.9R. A thin cloud, a tangled Chikou and low volume were three warnings that this was a range, not a breakout.
 
-> **Practice:** Find five Ichimoku signals that failed on your demo charts. Classify each using the table above and write down the filter that would have kept you out.
+> **Practice:** Find five Ichimoku signals that failed on your practice charts. Classify each using the table above and write down the filter that would have kept you out.
 
 ## Common Mistakes and a Practice Plan
 
@@ -359,7 +359,7 @@ Five out of five is a strong setup. Fewer than four means waiting.
 
 1. **Week 1:** read the daily Ichimoku of three markets every day using the five-point checklist. Don't trade.
 2. **Week 2:** grade every Tenkan–Kijun cross and record the results by grade.
-3. **Week 3:** trade Kumo breakouts and Kijun pullbacks on the demo account, using the checklist and a trigger.
+3. **Week 3:** trade Kumo breakouts and Kijun pullbacks on the practice account, using the checklist and a trigger.
 4. **Week 4:** test the Kijun-sen trailing stop against fixed targets on your trades, and compare the results in R.
 
 > **Key idea:** Ichimoku shows trend, momentum, support and resistance in one view, but its signals only work when its parts agree and a trend exists. When price is inside the cloud, the best Ichimoku trade is usually no trade.

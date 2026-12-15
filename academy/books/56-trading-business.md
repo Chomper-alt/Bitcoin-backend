@@ -35,7 +35,7 @@ In most businesses, the owner's time, health and judgement are the main assets. 
 
 ### Education first
 
-On this platform, you trade a demo account, which is the right place to build and test a trading business without risking money. Everything in this book applies to how you run the demo account now, and to any decision you might make later about real money elsewhere.
+On this platform, you trade a practice account, which is the right place to build and test a trading business without risking money. Everything in this book applies to how you run the practice account now, and to any decision you might make later about real money elsewhere.
 
 > **Key idea:** A trading business has capital to protect, costs to control, a plan to follow, records to keep and results to measure honestly. If you're not doing those things, you're not yet running a business.
 
@@ -127,9 +127,9 @@ A strategy's yearly return depends on its expectancy, how many trades it takes a
 
 > **Example:** A strategy with an expectancy of +0.2R per trade, taking 150 trades a year at 1% risk, would grow an account by about 33% in a typical year, if the edge held exactly. A more modest edge of +0.11R per trade, which is still a genuinely profitable strategy, would grow it by about 16%. Both figures are before operating costs, and real years vary widely around them, including losing years.
 
-### Returns on the demo account
+### Returns on the practice account
 
-Demo results are usually better than real-money results would be, because there's no emotional pressure and fills can be more generous. When you estimate what a strategy might return, use your demo statistics as an upper bound, and assume real results would be somewhat lower until proven otherwise (Book 54).
+Practice results are usually better than real-money results would be, because there's no emotional pressure and fills can be more generous. When you estimate what a strategy might return, use your practice statistics as an upper bound, and assume real results would be somewhat lower until proven otherwise (Book 54).
 
 ### Why extreme claims are unrealistic
 
@@ -194,7 +194,7 @@ A business plan doesn't need to be long. One or two pages that you actually read
 
 Review the business plan once a year, as part of your annual review (Book 53). Update the goals, costs and development plans, and check that the purpose still fits your life.
 
-> **Example:** A part-time trader's plan states: purpose, "build a consistent swing-trading skill alongside my job"; capital, "demo account, with no real money until the conditions below are met"; goals, "discipline above 90%, 100 demo trades, expectancy within the tested range"; stop condition, "if trading affects my work or sleep for more than two weeks, I pause for a month". The plan is short, but every decision has a reference point.
+> **Example:** A part-time trader's plan states: purpose, "build a consistent swing-trading skill alongside my job"; capital, "practice account, with no real money until the conditions below are met"; goals, "discipline above 90%, 100 practice trades, expectancy within the tested range"; stop condition, "if trading affects my work or sleep for more than two weeks, I pause for a month". The plan is short, but every decision has a reference point.
 
 > **Practice:** Write a one-page trading business plan using the sections in the table.
 
@@ -215,7 +215,7 @@ In many countries, profits from trading are taxable, and losses may also need to
 
 ### Monthly reconciliation
 
-Once a month, check that your journal matches your account statements: the same trades, the same fees, the same balance. Small mismatches, such as a missing trade or an unrecorded funding payment, add up over a year and make your statistics unreliable (Book 54). On the demo account, this is good practice for the habit; with real money, it's essential.
+Once a month, check that your journal matches your account statements: the same trades, the same fees, the same balance. Small mismatches, such as a missing trade or an unrecorded funding payment, add up over a year and make your statistics unreliable (Book 54). On the practice account, this is good practice for the habit; with real money, it's essential.
 
 ### Compliance
 
@@ -248,7 +248,7 @@ Before even considering trading as a main income, a careful trader would want:
 | Condition | Why |
 |---|---|
 | Several years of consistent, recorded results | Evidence across market conditions (Book 54) |
-| A long track record with real money, not just demo | Execution under real pressure |
+| A long track record with real money, not just practice trading | Execution under real pressure |
 | An account large enough that realistic returns cover living costs | Removes the need for excessive risk |
 | A separate cash reserve covering at least a year or two of living costs | Survives losing years |
 | A plan to return to other work if needed | Limits the damage if it doesn't work |
@@ -276,7 +276,7 @@ Scaling means growing the business: more capital, more strategies, more markets 
 | Change | How to scale safely |
 |---|---|
 | More capital | Increase gradually, keeping the same risk percentage (Book 41) |
-| More strategies | Add one at a time, each tested and demo traded (Book 40) |
+| More strategies | Add one at a time, each tested and then traded in practice (Book 40) |
 | More markets | Test the strategy on each new market first |
 | More time | Make sure extra hours improve results, not just activity |
 

@@ -42,7 +42,7 @@ Learning to see these signs directly helps you avoid false divergences caused by
 
 > **Key idea:** Divergence is a warning that momentum has changed, not a signal that price will reverse. Price structure has to confirm it.
 
-> **Practice:** Open a demo chart with RSI (14). Find one example of each of the four types in the table. Write down what happened over the following 20 candles for each.
+> **Practice:** Open a practice chart with RSI (14). Find one example of each of the four types in the table. Write down what happened over the following 20 candles for each.
 
 ## Regular Divergence
 
@@ -78,7 +78,7 @@ Most divergence errors come from drawing it badly. Follow these rules:
 | Using swings that are too close together | Noise, not a momentum change |
 | Drawing on a timeframe different from your trade | Divergence that doesn't apply to your setup |
 
-> **Practice:** Mark the last ten major swing highs and lows on a 4H demo chart. For each consecutive pair, record whether regular divergence was present according to the four rules.
+> **Practice:** Mark the last ten major swing highs and lows on a 4H practice chart. For each consecutive pair, record whether regular divergence was present according to the four rules.
 
 ## Hidden Divergence
 
@@ -110,7 +110,7 @@ In a downtrend, price makes a **lower high**, but the oscillator makes a **highe
 
 Because it signals continuation, hidden divergence lets you trade with the trend, which is usually the higher-probability direction (Book 20). It fits naturally into the pullback entries covered in Books 13 to 16.
 
-> **Practice:** On a demo chart with a clear uptrend, check each pullback low against the previous one. Record every hidden bullish divergence and whether the trend resumed afterwards.
+> **Practice:** On a practice chart with a clear uptrend, check each pullback low against the previous one. Record every hidden bullish divergence and whether the trend resumed afterwards.
 
 ## Which Oscillator to Use
 
@@ -158,7 +158,7 @@ Shorter oscillator settings, such as RSI 7, react strongly to every swing and pr
 
 Pick one momentum oscillator and, if you like, one volume measure. Using RSI, MACD and Stochastic together usually shows the same divergence three times, which isn't three times the evidence.
 
-> **Practice:** On the same 4H demo chart, mark divergences using RSI only, then using the MACD histogram only. Compare how many each produced and how many were followed by a meaningful move.
+> **Practice:** On the same 4H practice chart, mark divergences using RSI only, then using the MACD histogram only. Compare how many each produced and how many were followed by a meaningful move.
 
 ## Grading Divergence Quality
 
@@ -194,7 +194,7 @@ Give one point for each "stronger" factor present. A score of four or more is a 
 
 Divergence on the daily or weekly chart carries more weight than divergence on the 5m chart, for the same reasons as with any other signal (Book 20). A 15m divergence against a strong daily trend is unlikely to produce more than a small pullback.
 
-> **Practice:** Score the last ten divergences you've marked on the demo chart. Separate them into high-scoring (4+) and low-scoring (0–3), and compare what price did after each group.
+> **Practice:** Score the last ten divergences you've marked on the practice chart. Separate them into high-scoring (4+) and low-scoring (0–3), and compare what price did after each group.
 
 ## Divergence Needs a Trigger
 
@@ -300,7 +300,7 @@ Hidden divergence trades combine several things that each improve the odds: the 
 - The pullback has broken the protected low (Book 21).
 - The pullback is reaching no meaningful level.
 
-> **Practice:** Find ten hidden divergences in established trends on the demo chart's history. Apply the setup and record the results. Compare them with the regular divergence results from the previous chapter.
+> **Practice:** Find ten hidden divergences in established trends on the practice chart's history. Apply the setup and record the results. Compare them with the regular divergence results from the previous chapter.
 
 ## When Divergence Fails
 
@@ -367,7 +367,7 @@ Divergence can be a valuable tool once you stop treating it as a prediction.
 
 1. **Week 1:** mark every regular and hidden divergence on your trading timeframe using the drawing rules. Don't trade them.
 2. **Week 2:** score every divergence using the quality factors and track what happened after high- and low-scoring ones.
-3. **Week 3:** trade hidden divergence pullbacks in established trends on the demo account, with triggers.
+3. **Week 3:** trade hidden divergence pullbacks in established trends on the practice account, with triggers.
 4. **Week 4:** add high-scoring regular divergence reversals with triggers, and compare results by type.
 
 > **Key idea:** Divergence is a change in momentum, not a change in direction. Use regular divergence to manage risk and prepare for possible reversals, use hidden divergence to join trends, and let price structure confirm every trade.

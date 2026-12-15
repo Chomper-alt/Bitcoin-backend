@@ -24,14 +24,14 @@ How shorting works behind the scenes depends on the market. On a stock exchange 
 
 Markets fall as well as rise, and they often fall faster. A trader who can only buy must sit and wait through every downtrend. A trader who understands both directions can take opportunities either way, or simply stay out when the picture is unclear.
 
-That said, many beginners find shorting harder emotionally, because they are betting "against" something. It is worth practising both directions on the demo account until each feels equally natural.
+That said, many beginners find shorting harder emotionally, because they are betting "against" something. It is worth practising both directions on the Futures side of practice trading, which lets you go long or short, until each feels equally natural.
 
-### "Buy" and "Sell" on this platform
+### Long and short in practice trading
 
-On both the demo and the live trading screens:
+Practice trading has the same two sides as a real exchange:
 
-- **Buy** means you expect the price to be *higher* when the trade closes.
-- **Sell** means you expect the price to be *lower* when the trade closes.
+- **Spot:** you **buy** a coin with your practice balance and **sell** it later. You can only sell what you own, so a spot trade profits only when the price rises.
+- **Futures:** **long** means you expect the price to be *higher* when you close; **short** means you expect it to be *lower*.
 
 Your profit or loss is proportional to how far the price moves in your favour or against you, as you will see in the profit-and-loss chapter.
 
@@ -40,7 +40,7 @@ Your profit or loss is proportional to how far the price moves in your favour or
 | Price will rise | Buy (long) | Rises | Falls |
 | Price will fall | Sell (short) | Falls | Rises |
 
-> **Practice:** Place one small demo trade in each direction on BTC/USDT with the same amount and duration. Before each one, write one sentence explaining why you chose that direction. Afterwards, check whether your reason was right, and whether you won or lost anyway. They are not always the same thing.
+> **Practice:** On the Futures side of practice trading, place one small trade in each direction on BTC/USDT, a long and a short, with the same margin and 1× leverage, and close each after the same amount of time. Before each one, write one sentence explaining why you chose that direction. Afterwards, check whether your reason was right, and whether you won or lost anyway. They are not always the same thing.
 
 ## Order Types in Practice
 
@@ -92,11 +92,9 @@ A well-planned trade often uses three orders at once:
 
 Once all three are placed, the trade runs itself. You don't need to stare at the screen, and you can't panic-click.
 
-### Fixed-duration trades
+### Orders in practice trading
 
-The trading screens on this platform use a simpler model: you choose an amount, a direction and a **duration** (for example 1, 5 or 15 minutes). The trade opens at the current market price and closes automatically when the time is up, at the market price at that moment. You can also close it early.
-
-Duration acts as a time-based exit rather than a price-based one. The skills are the same: decide in advance why you are entering, how much you are willing to risk, and when you will leave.
+Practice trading works the same way. You choose a **market** order (fills now) or a **limit** order (waits for your price), and you can add a **stop-loss** and a **take-profit**. The server watches them every few seconds, even with the page closed, and closes the position when one is reached. Before you place the order, the ticket shows your buy price, the fee, your break-even price after fees, the loss at your stop, the profit at your target and the risk-to-reward ratio.
 
 > **Key idea:** Decide your exit before your entry. Professionals know where they will get out if wrong, and roughly where they will take profit if right, *before* they press Buy.
 
@@ -148,7 +146,7 @@ A stop-loss is usually a **stop-market** order: when price touches your stop, it
 
 > **Key idea:** The price on your screen is not a promise. It's the last trade. What you actually get depends on the order book at the moment your order arrives.
 
-> **Practice:** Find a quiet period and a busy period on the demo chart. Imagine placing a large market order in each. Which would you expect to fill closer to the screen price, and why? Write down your answer in terms of liquidity and the order book.
+> **Practice:** Find a quiet period and a busy period on the practice chart. Imagine placing a large market order in each. Which would you expect to fill closer to the screen price, and why? Write down your answer in terms of liquidity and the order book.
 
 ## Position Size and Exposure
 
@@ -185,7 +183,7 @@ Beginners often ask "how much should I put in?". The professional question is "h
 
 Many crypto assets tend to move together. If you buy BTC, ETH and SOL at the same time, you haven't spread your risk; you have tripled your bet on "crypto goes up". When Bitcoin falls sharply, the others usually do too. The same applies in other markets: several tech stocks, or several dollar pairs, often move as one.
 
-> **Practice:** On the demo account, set yourself a pretend balance of 1,000 USDT, even though the demo shows more. Place three trades of 50 USDT each and note how small the profit and loss feel. Then try one trade of 500 USDT and notice how differently you watch it. That feeling is what risk control is designed to manage.
+> **Practice:** On the practice account, set yourself a pretend balance of 1,000 USDT, even though your practice balance is larger. Place three trades of 50 USDT each and note how small the profit and loss feel. Then try one trade of 500 USDT and notice how differently you watch it. That feeling is what risk control is designed to manage.
 
 ## Fees, Spreads and Hidden Costs
 
@@ -296,9 +294,9 @@ Perpetual futures have no expiry date, so exchanges use **funding** to keep thei
 - The longer you hold, the more likely you are to experience large news events or weekend moves.
 - For options (covered in a later book), the passage of time directly reduces the value of a bought option.
 
-### Fixed-duration trades
+### Costs in practice trading
 
-The trades on this platform's live and demo screens have a fixed duration: you choose 1, 5 or 15 minutes (or a few other options in the demo). There's no funding or overnight charge, but time still matters: your trade is closed at whatever the price is when the time runs out, even if it would have recovered a minute later. Choose a duration that fits how long your idea normally needs to play out, based on your journal, rather than the shortest one available.
+Practice trading charges what a real exchange does, so your results include costs. Every spot fill pays 0.1% of its value and every futures fill pays 0.05% of the position size, and each crosses a small spread. On futures, longs pay shorts funding of 0.01% of the position value every 8 hours, so the example above works the same way there. A position has no time limit: it stays open until you close it, or until it reaches your stop-loss, your take-profit or, on futures, its liquidation price. Check the break-even price on the order ticket before you enter: the price has to clear both fees before the trade is in profit.
 
 ### Including holding costs in your plan
 
@@ -334,7 +332,7 @@ profit = amount × (percentage price change in your favour)
 
 > **Example:** You buy with 1,000 USDT, and the price rises from 60,000 to 60,600, which is +1%. Profit = 1,000 × 1% = **10 USDT**. If it had fallen 1%, you would lose 10 USDT.
 
-This is exactly how trades on this platform settle: your result is your amount multiplied by the percentage move between the open and close price, in your favour for a gain or against you for a loss. A small move gives a small result. That's normal, honest trading.
+This is how practice trades settle too, before costs: your result is your amount multiplied by the percentage move between your entry and exit, in your favour for a gain or against you for a loss, and then the fees come off. A small move gives a small result, and a very small one can be wiped out by fees. That's normal, honest trading.
 
 ### Thinking in "R"
 
@@ -360,7 +358,7 @@ This is one of the most important facts in trading:
 
 Losses are much harder to recover than they are to suffer. This single table explains why risk control matters more than finding winners.
 
-> **Practice:** Take your last five demo trades and calculate each one's result by hand using the percentage method. Check your answers against the platform's history. Then express each one in R, using whatever you *meant* to risk as 1R.
+> **Practice:** Take your last five practice trades and calculate each one's result by hand using the percentage method. Check your answers against the platform's history. Then express each one in R, using whatever you *meant* to risk as 1R.
 
 ## Common Mistakes When Placing Trades
 
@@ -404,7 +402,7 @@ Before you press the button, take five seconds to check:
 
 > **Example:** A trader intends to buy 500 USDT of SOL. In a hurry, they type 500 into the quantity field, which is measured in SOL, not USDT. At 73 USDT per SOL, the order is for about 36,500 USDT. Their account doesn't allow it, so the order is rejected and nothing happens. On a platform with leverage enabled, the same mistake could have opened a position more than 70 times the intended size.
 
-> **Practice:** Write your own version of the pre-submit checklist and keep it next to your screen. Use it for every demo trade for two weeks, until checking each line becomes automatic.
+> **Practice:** Write your own version of the pre-submit checklist and keep it next to your screen. Use it for every practice trade for two weeks, until checking each line becomes automatic.
 
 ## The Life Cycle of a Trade
 
@@ -464,4 +462,4 @@ Afterwards, you record:
 | Result | Target hit, +2R |
 | Followed plan? | Yes, but I nearly closed early during a dip. Note for next time. |
 
-> **Practice:** For your next five demo trades, fill in a trade card like the one above *before* entering and complete the review afterwards. Keep these cards: they are the beginning of your trading journal.
+> **Practice:** For your next five practice trades, fill in a trade card like the one above *before* entering and complete the review afterwards. Keep these cards: they are the beginning of your trading journal.

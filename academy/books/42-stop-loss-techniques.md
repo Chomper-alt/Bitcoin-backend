@@ -39,7 +39,7 @@ A trade without a stop has unlimited risk in principle, and in crypto, where pri
 
 > **Key idea:** Place the stop where the trade idea is wrong, then size the position so that being wrong costs a small, fixed amount.
 
-> **Practice:** For your last ten demo trades, write down where the stop was and why. Classify each reason as "the trade idea was wrong there" or "another reason", such as a round percentage.
+> **Practice:** For your last ten practice trades, write down where the stop was and why. Classify each reason as "the trade idea was wrong there" or "another reason", such as a round percentage.
 
 ## Stop Order Types and How They Execute
 
@@ -81,7 +81,7 @@ If you close a position by hand, check that its stop and target orders were canc
 
 Most stops sit on the exchange's servers and trigger even if you're offline. Some platforms offer "mental" stops or stops held by the trading app; these don't protect you if the app or your connection fails. Use exchange-held stops for protection.
 
-> **Practice:** On your demo platform, find the options for stop orders: stop-market, stop-limit, the trigger price types and reduce-only. Write down which you'll use and why.
+> **Practice:** Practice trading's stop-loss works like a stop-market order: when the price reaches it, the position closes at the next available price, which can be worse than your level in a fast market. Look up the stop order types a major exchange offers, such as stop-market, stop-limit, the trigger price types and reduce-only. Write down which you'll use and why.
 
 ## Structure Stops
 
@@ -119,7 +119,7 @@ There's often more than one structure point: the most recent small swing low, or
 
 Sometimes the meaningful structure point is so far from entry that the reward-to-risk is poor, for example a 1:1 trade when your rules need 2:1. Don't move the stop closer to an arbitrary point to fix the numbers. Either skip the trade or wait for a better entry nearer the structure.
 
-> **Practice:** For five trade setups on your demo chart, mark the structure that invalidates each idea and place a stop a quarter of the ATR beyond it. Calculate the reward-to-risk to the first target.
+> **Practice:** For five trade setups on your practice chart, mark the structure that invalidates each idea and place a stop a quarter of the ATR beyond it. Calculate the reward-to-risk to the first target.
 
 ## Volatility Stops
 
@@ -175,7 +175,7 @@ The most robust stops usually use both: structure decides **where**, and volatil
 > **Example:** SOL is bought at 152 after a pullback in an uptrend. The pullback low is 149.50, and the daily ATR is 6.
 > - Structure alone puts the stop at about 149, just 3 below entry, half an ATR. Normal daily noise could easily hit it.
 > - The trader's minimum distance rule is 1 ATR, so the stop goes to 146, which also sits below the previous day's low at 147.
-> - Risk: 6 per SOL. On a $10,000 demo account at 1% risk, the size is $100 ÷ 6 = 16.7 SOL.
+> - Risk: 6 per SOL. On a $10,000 practice account at 1% risk, the size is $100 ÷ 6 = 16.7 SOL.
 
 ### Matching the stop to the timeframe
 
@@ -189,7 +189,7 @@ The stop and the target should come from the same analysis. A long trade with it
 
 Whatever combination you choose, write it as a rule in your trading plan, and use it consistently. Different stop methods produce different win rates and average wins, so your test results only apply to the method you tested (Book 40).
 
-> **Practice:** Write a stop rule that combines structure and volatility, including a minimum and maximum distance. Apply it to your next ten demo trade setups.
+> **Practice:** Write a stop rule that combines structure and volatility, including a minimum and maximum distance. Apply it to your next ten practice trade setups.
 
 ## Time Stops
 
@@ -339,7 +339,7 @@ Record the planned stop and the actual fill for every stopped-out trade. After 2
 ### A four-week practice plan
 
 1. **Week 1:** write a stop rule combining structure and volatility, and apply it to 20 historical setups.
-2. **Week 2:** use it on every demo trade, with exchange-held stop-market orders.
+2. **Week 2:** use it on every practice trade, with exchange-held stop-market orders.
 3. **Week 3:** test a time stop and a breakeven rule on your trade log.
 4. **Week 4:** test two trailing methods, record your slippage, and update your trading plan.
 

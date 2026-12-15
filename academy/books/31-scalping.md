@@ -1,6 +1,6 @@
 # Scalping
 
-Scalping is the shortest-term form of trading: positions held for seconds to minutes, targeting small moves, repeated many times a day. It's often marketed as the fastest way to make money from trading. In reality, it's the most demanding style there is. Costs that barely matter to a swing trader can consume most of a scalper's profit, decisions must be made in seconds, and the mental strain of hundreds of decisions a day is real. Some professionals scalp successfully, usually with low costs, fast execution and years of screen time. Most beginners who try it lose money. This book explains how scalping works, the maths of its costs, the markets and conditions it needs, three basic setups, the strict risk rules it requires, and how to find out honestly, on the demo account, whether it suits you.
+Scalping is the shortest-term form of trading: positions held for seconds to minutes, targeting small moves, repeated many times a day. It's often marketed as the fastest way to make money from trading. In reality, it's the most demanding style there is. Costs that barely matter to a swing trader can consume most of a scalper's profit, decisions must be made in seconds, and the mental strain of hundreds of decisions a day is real. Some professionals scalp successfully, usually with low costs, fast execution and years of screen time. Most beginners who try it lose money. This book explains how scalping works, the maths of its costs, the markets and conditions it needs, three basic setups, the strict risk rules it requires, and how to find out honestly, on the practice account, whether it suits you.
 
 ## What Scalping Is
 
@@ -28,7 +28,7 @@ Scalping isn't the same as trading a small account, and it isn't a shortcut. A s
 
 > **Key idea:** Scalping replaces a few larger decisions with many small ones. Every one of them pays costs, so the edge per trade has to be larger than those costs, every time.
 
-> **Practice:** Open a 1m BTC demo chart for 30 minutes. Without trading, count how many moves of at least 0.1% happened in each direction, and how long each took.
+> **Practice:** Open a 1m BTC practice chart for 30 minutes. Without trading, count how many moves of at least 0.1% happened in each direction, and how long each took.
 
 ## The Cost Problem
 
@@ -68,7 +68,7 @@ Fee levels vary between exchanges, account tiers and products. The figures below
 
 The same fee that's a rounding error for a swing trader takes two-thirds of a scalper's target.
 
-> **Practice:** Look up the maker and taker fees on your demo platform. Calculate the break-even win rate for a scalp with a 0.15% target and a 0.1% stop using market orders, and again using limit orders.
+> **Practice:** Look up the maker and taker fees on your practice terminal. Calculate the break-even win rate for a scalp with a 0.15% target and a 0.1% stop using market orders, and again using limit orders.
 
 ## Is Scalping Right for You?
 
@@ -94,7 +94,7 @@ Before you spend time on scalping, consider honestly whether it suits your situa
 
 ### A sensible order of learning
 
-Most traders are better served by learning swing trading and day trading first. Higher timeframes give you time to think, costs matter less, and the skills of reading structure, levels and risk transfer to scalping later. Scalping on the demo account can be an interesting exercise, but treat it as a test of whether you have an edge, not as a way to make money quickly.
+Most traders are better served by learning swing trading and day trading first. Higher timeframes give you time to think, costs matter less, and the skills of reading structure, levels and risk transfer to scalping later. Scalping on the practice account can be an interesting exercise, but treat it as a test of whether you have an edge, not as a way to make money quickly.
 
 > **Practice:** Write down how many uninterrupted hours you could realistically trade each day, and when. Compare that with the session times in Book 25. Decide whether scalping is practical for you before practising it.
 
@@ -173,7 +173,7 @@ The **time and sales** list, or tape, shows each trade as it happens: price, siz
 
 Order flow tools are complex and take a long time to learn. They're optional. Many scalpers trade successfully with price, VWAP and session levels alone. If you use order flow, add one tool at a time, and record whether it actually improves your results.
 
-> **Practice:** Watch the BTC order book and time and sales on the demo platform for 20 minutes during an active session. Note three moments when aggressive buying or selling appeared just before a short-term move.
+> **Practice:** Watch the BTC order book and time and sales on any major exchange's public market page for 20 minutes during an active session. Note three moments when aggressive buying or selling appeared just before a short-term move.
 
 ## Three Scalping Setups
 
@@ -227,7 +227,7 @@ The setups below are simple, built from tools covered earlier in the Academy. Ea
 | Session level fade | Range days | A trend day breaks the level |
 | Opening range micro-breakout | Active session opens | Fakeouts in the first minutes |
 
-> **Practice:** Choose one setup. Take 50 trades on the demo account and record each result in points, both before and after the fees your platform charges.
+> **Practice:** Choose one setup. Take 50 trades on the practice account and record each result in points, both before and after the fees your platform charges.
 
 ## Execution: Orders and Platforms
 
@@ -253,7 +253,7 @@ A stop-limit order can fail to fill if price jumps past the limit, leaving you i
 - Use the platform's position-size settings or templates so each trade uses the correct size automatically.
 - A slow or unstable internet connection can cost more than the fees. Know how you'd close a position if your connection dropped.
 
-> **Practice:** On the demo account, practise placing, moving and cancelling each order type until you can do it quickly and without errors. Then practise closing a position as fast as possible.
+> **Practice:** On the practice account, practise placing, moving and cancelling each order type until you can do it quickly and without errors. Then practise closing a position as fast as possible.
 
 ## Risk Rules
 
@@ -276,13 +276,13 @@ Small targets tempt scalpers to use high leverage. Leverage doesn't change the p
 
 ### A worked sizing example
 
-> **Example:** A demo account holds $5,000 and the scalper risks 0.25% per trade: $12.50. Using Setup 2, the stop on the BTC short is 80 points. The position size is $12.50 ÷ 80 = about 0.156 BTC, worth about $9,570 at 61,260. That's nearly twice the account, so it needs some leverage, but the planned loss at the stop is still only $12.50 plus costs. Example taker fees of 0.05% each side on that position add about $9.60 per round trip, which is more than three-quarters of the planned risk. The cost problem is visible even at this size.
+> **Example:** A practice account holds $5,000 and the scalper risks 0.25% per trade: $12.50. Using Setup 2, the stop on the BTC short is 80 points. The position size is $12.50 ÷ 80 = about 0.156 BTC, worth about $9,570 at 61,260. That's nearly twice the account, so it needs some leverage, but the planned loss at the stop is still only $12.50 plus costs. Example taker fees of 0.05% each side on that position add about $9.60 per round trip, which is more than three-quarters of the planned risk. The cost problem is visible even at this size.
 
 ### Costs belong in the risk
 
 Because costs are so large relative to scalping stops, include them in your planned risk. If a stop-out costs $12.50 at the stop plus $9.60 in fees, the real loss is about $22, nearly double the plan. Either reduce the position size so the total is within your risk, or accept that your real risk per trade is higher than the stop alone suggests.
 
-> **Practice:** Write your scalping risk rules on a card before your next demo session. Calculate the real cost of one stop-out, including fees, at your normal position size.
+> **Practice:** Write your scalping risk rules on a card before your next practice session. Calculate the real cost of one stop-out, including fees, at your normal position size.
 
 ## Psychology and Fatigue
 
@@ -300,7 +300,7 @@ The quality of decisions falls after a long period of intense focus. Many scalpe
 
 After each session, record the number of trades, the win rate, the result before and after costs, rule breaks and your emotional state. Over a few weeks, the data will show whether you have an edge, and when and how you lose it.
 
-> **Example:** A trader's demo journal over four weeks shows 400 scalps with a 54% win rate. Before costs, the result is +38R. After fees, it's −6R. Most of the losses came after the first 75 minutes of each session and after two or more consecutive losses. Two changes, stopping after 75 minutes and after three losses, would have removed 120 trades and turned the result positive after costs. Without detailed records, the trader would only have known they were losing.
+> **Example:** A trader's practice journal over four weeks shows 400 scalps with a 54% win rate. Before costs, the result is +38R. After fees, it's −6R. Most of the losses came after the first 75 minutes of each session and after two or more consecutive losses. Two changes, stopping after 75 minutes and after three losses, would have removed 120 trades and turned the result positive after costs. Without detailed records, the trader would only have known they were losing.
 
 ### The pull of the screen
 
@@ -308,9 +308,9 @@ Fast charts are designed to hold attention. Every tick looks like an opportunity
 
 ### Comparing scalping fairly
 
-When you assess your scalping, compare it with what the same time and effort would produce with a slower style. If two hours of scalping a day produce a small after-cost profit on the demo account, while one swing trade a week following Books 27 and 28 produces a similar result with far less stress, the slower style is the better use of your time.
+When you assess your scalping, compare it with what the same time and effort would produce with a slower style. If two hours of scalping a day produce a small after-cost profit on the practice account, while one swing trade a week following Books 27 and 28 produces a similar result with far less stress, the slower style is the better use of your time.
 
-> **Practice:** After your next three demo scalping sessions, record whether you broke any of your rules, how you felt in the last fifteen minutes compared with the first, and your result after costs.
+> **Practice:** After your next three practice scalping sessions, record whether you broke any of your rules, how you felt in the last fifteen minutes compared with the first, and your result after costs.
 
 ## Common Mistakes and a Practice Plan
 
@@ -340,10 +340,10 @@ When you assess your scalping, compare it with what the same time and effort wou
 ### A four-week practice plan
 
 1. **Week 1:** calculate your break-even win rate with your platform's real fees. Watch the 1m charts and order book during active sessions without trading.
-2. **Week 2:** practise order entry and exit on the demo account until it's fast and error-free.
-3. **Week 3:** trade one setup on the demo account for short, fixed sessions with strict risk rules. Record every trade before and after costs.
+2. **Week 2:** practise order entry and exit on the practice account until it's fast and error-free.
+3. **Week 3:** trade one setup on the practice account for short, fixed sessions with strict risk rules. Record every trade before and after costs.
 4. **Week 4:** review at least 100 trades. If the result after costs isn't clearly positive, return to higher timeframes. If it is, keep testing for several more months before drawing conclusions.
 
-> **Key idea:** Scalping is a high-cost, high-intensity style. A small edge per trade can only survive if costs are low, execution is precise and risk rules are strict. Your after-cost results on the demo account, over hundreds of trades, are the only honest test of whether it works for you.
+> **Key idea:** Scalping is a high-cost, high-intensity style. A small edge per trade can only survive if costs are low, execution is precise and risk rules are strict. Your after-cost results on the practice account, over hundreds of trades, are the only honest test of whether it works for you.
 
 > **Practice:** At the end of the four weeks, write down your break-even win rate, your actual after-cost win rate and expectancy, and your decision about whether to continue practising scalping or focus on longer timeframes.

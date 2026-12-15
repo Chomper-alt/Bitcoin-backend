@@ -50,7 +50,7 @@ There is no length that avoids this trade-off. Choosing an average is choosing w
 
 > **Key idea:** A moving average doesn't predict. It summarises recent price so you can see the trend more clearly, and it always lags.
 
-> **Practice:** Calculate a 5-period SMA by hand for ten consecutive candles on the demo chart. Plot your values and compare how quickly they turn against how quickly price turns.
+> **Practice:** Calculate a 5-period SMA by hand for ten consecutive candles on the practice chart. Plot your values and compare how quickly they turn against how quickly price turns.
 
 ## The Main Types of Moving Average
 
@@ -99,7 +99,7 @@ The WMA weights candles in a straight line: the newest gets weight n, the next n
 
 None is best in all conditions. EMAs are popular for short-term trading because they react faster; SMAs are widely watched on higher timeframes, especially the 50 and 200 daily. The difference between an SMA and EMA of the same length is usually smaller than the difference between two lengths.
 
-> **Practice:** Plot an SMA 20 and an EMA 20 on the same demo chart. Find three turning points and note how many candles each average took to change direction.
+> **Practice:** Plot an SMA 20 and an EMA 20 on the same practice chart. Find three turning points and note how many candles each average took to change direction.
 
 ## Choosing Lengths
 
@@ -174,7 +174,7 @@ Many traders use one average to define what kinds of trades they take:
 | Price below a falling 50 | Look for shorts only |
 | Average flat, or price crossing it repeatedly | Range tools or no trade |
 
-> **Practice:** Apply the three-state filter to the last three months of a demo chart. Label each period, then check how your past demo trades performed in each state.
+> **Practice:** Apply the three-state filter to the last three months of a practice chart. Label each period, then check how your past practice trades performed in each state.
 
 ## Moving Averages as Dynamic Support and Resistance
 
@@ -211,7 +211,7 @@ Watch which average the current trend has respected on its last two or three pul
 
 As with every level, moving averages are stronger when they coincide with other evidence: a horizontal flip zone, a Fibonacci retracement, or a trendline. A pullback to the EMA 20 that also lands on the 50% retracement and a former resistance zone is a far better setup than the EMA alone.
 
-> **Practice:** On the demo chart, find a trend and identify which average it respected. Record the next five pullbacks to that average and the result of the entry plan above, in R.
+> **Practice:** On the practice chart, find a trend and identify which average it respected. Record the next five pullbacks to that average and the result of the entry plan above, in R.
 
 ## Crossover Systems
 
@@ -261,7 +261,7 @@ Each filter cuts some losing trades but also delays or removes some winners. Tes
 
 These are popular in the news, but on their own they're slow signals. By the time a 50 crosses a 200, the trend has often been running for weeks. They're better used as context (the long-term trend state) than as entry signals.
 
-> **Practice:** Mark every EMA 20/50 crossover on six months of a demo chart's history. Record the result of each in R using a fixed stop. Calculate the win rate, average win, average loss and expectancy.
+> **Practice:** Mark every EMA 20/50 crossover on six months of a practice chart's history. Record the result of each in R using a fixed stop. Calculate the win rate, average win, average loss and expectancy.
 
 ## Ribbons and Multiple Averages
 
@@ -298,7 +298,7 @@ An average from a higher timeframe can be shown on a lower one. A daily EMA 20 p
 
 When averages squeeze together, volatility has contracted. Contractions are often followed by expansion, but the direction isn't known in advance. Use compression as a signal to watch for a breakout, not as a reason to guess which way it will go.
 
-> **Practice:** Add a 20/50/200 set to the demo chart. For the last three months, label each period as "in order up", "in order down" or "mixed". Compare your demo trade results across the three states.
+> **Practice:** Add a 20/50/200 set to the practice chart. For the last three months, label each period as "in order up", "in order down" or "mixed". Compare your practice trade results across the three states.
 
 ## Envelopes and Mean Reversion
 
@@ -336,7 +336,7 @@ Selling every upper-band touch in a strong uptrend is a common and costly mistak
 3. A reversal candle forms back inside it.
 4. Stop beyond the extreme; target the average.
 
-> **Practice:** On a ranging period in the demo chart, test the mean-reversion setup on ten band touches. Then test the same setup during a trending period, and compare the results.
+> **Practice:** On a ranging period in the practice chart, test the mean-reversion setup on ten band touches. Then test the same setup during a trending period, and compare the results.
 
 ## Building and Testing an MA System
 
@@ -389,11 +389,11 @@ Shorter averages keep more of the profit but exit on smaller pullbacks; longer a
 
 ### From testing to practice
 
-After testing on history, trade the system on the demo account in real time for at least a month. Real-time trading reveals problems that testing hides: hesitation, missed signals, and the temptation to override the rules after a few losses.
+After testing on history, trade the system on the practice account in real time for at least a month. Real-time trading reveals problems that testing hides: hesitation, missed signals, and the temptation to override the rules after a few losses.
 
 > **Warning:** Past results, even good ones, don't guarantee future results. Markets change, and a system that worked well in one period can stop working. Keep tracking its results and be ready to stop using it.
 
-> **Practice:** Build the example system above, or your own version, and test it on 50 historical signals in the demo chart. Calculate all six statistics listed in step 5.
+> **Practice:** Build the example system above, or your own version, and test it on 50 historical signals in the practice chart. Calculate all six statistics listed in step 5.
 
 ## Common Mistakes and a Practice Plan
 
@@ -423,7 +423,7 @@ Moving averages are simple to plot and easy to misuse. These are the mistakes tr
 
 ### A four-week practice plan
 
-1. **Week 1:** plot your three chosen averages on the demo chart every day. Label the trend state each day without trading it.
+1. **Week 1:** plot your three chosen averages on the practice chart every day. Label the trend state each day without trading it.
 2. **Week 2:** trade only pullbacks to the respected average in the direction of the trend state, with confirmation.
 3. **Week 3:** test one crossover system on history, recording at least 30 signals.
 4. **Week 4:** review your journal. Compare results by trend state, by average and by setup type, and decide which approach to keep.

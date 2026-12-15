@@ -36,7 +36,7 @@ A breakout to the downside is often called a **breakdown**: price closing below 
 
 > **Key idea:** A breakout is a change from balance to imbalance. The question is always whether new participants will keep the imbalance going.
 
-> **Practice:** On a daily demo chart, mark ten breakouts from clear ranges over the past two years. For each, note whether price was still beyond the boundary ten candles later.
+> **Practice:** On a daily practice chart, mark ten breakouts from clear ranges over the past two years. For each, note whether price was still beyond the boundary ten candles later.
 
 ## Which Breakouts Are Worth Trading
 
@@ -127,7 +127,7 @@ Decide in advance which timeframe's close confirms a breakout, and stick to it. 
 
 Each layer of confirmation means a later and worse entry. Waiting for a close, then volume, then acceptance can mean entering well above the level. That's the trade-off; the next chapter shows three ways to manage it.
 
-> **Practice:** For your next fifteen breakouts on demo charts, record whether each candle closed beyond the level, its relative volume, and whether price was accepted for three candles afterwards. Compare the outcomes.
+> **Practice:** For your next fifteen breakouts on practice charts, record whether each candle closed beyond the level, its relative volume, and whether price was accepted for three candles afterwards. Compare the outcomes.
 
 ## Three Entry Methods
 
@@ -361,8 +361,8 @@ Breakout trading works best when you're selective. The market offers many breako
 ### A four-week practice plan
 
 1. **Week 1:** find and score breakouts on historical charts. Don't trade.
-2. **Week 2:** watch live compression on demo charts and write plans for both directions before each breakout.
-3. **Week 3:** trade breakouts scoring five or more on the demo account, using the retest method, with a time stop.
+2. **Week 2:** watch live compression on practice charts and write plans for both directions before each breakout.
+3. **Week 3:** trade breakouts scoring five or more on the practice account, using the retest method, with a time stop.
 4. **Week 4:** add failed-breakout trades, and compare the results of both setups in R.
 
 > **Key idea:** Breakouts are where trends begin and where traps are set. Trade the breakouts that come out of compression, with volume, in the direction of the larger trend and with room to move, and treat a quick return inside the range as a signal to get out or to trade the other way.

@@ -43,7 +43,7 @@ So `BTC/USDT = 60,000` means one bitcoin costs 60,000 USDT. USDT (Tether) is a "
 
 A market is not a machine with a correct answer. It is a crowd of people with different information, goals and time horizons, all acting at once. That is why nobody, however experienced, can predict prices with certainty. What good traders do instead is find situations where the odds lean slightly in their favour, and manage their risk so that being wrong is affordable. That idea will come back again and again.
 
-> **Practice:** Open the demo trading screen and watch the price of BTC/USDT for five minutes without trading. Notice how it never stands still. Each tick is a new agreement between a buyer and a seller.
+> **Practice:** Open the practice trading screen and watch the price of BTC/USDT for five minutes without trading. Notice how it never stands still. Each tick is a new agreement between a buyer and a seller.
 
 ## What Trading Is (and What It Isn't)
 
@@ -93,9 +93,9 @@ Here are some honest truths that most trading adverts leave out.
 - Most people who try short-term trading lose money, especially in their first year. The main reasons are no plan, poor risk control and emotional decisions, all of which you can learn to avoid.
 - Even skilled traders commonly win only 40–60% of their trades. They make money because their average win is larger than their average loss.
 - Losing streaks of five, eight or more trades in a row are normal for any strategy. Your risk rules must allow you to survive them.
-- Skill takes months of deliberate practice to build. That is exactly why the demo account exists.
+- Skill takes months of deliberate practice to build. That is exactly why the practice account exists.
 
-> **Key idea:** The goal of your first months is not to make money. It is to learn the process and prove, on the demo account, that you can follow rules consistently.
+> **Key idea:** The goal of your first months is not to make money. It is to learn the process and prove, on the practice account, that you can follow rules consistently.
 
 ## The Markets You Can Trade
 
@@ -147,7 +147,7 @@ The Academy uses crypto examples because that is what this platform offers and b
 
 *These ranges are rough guides; every market has calm periods and wild ones.*
 
-> **Practice:** On the demo screen, switch between BTC/USDT, ETH/USDT, BNB/USDT and SOL/USDT on the 1H chart. Compare how far each moves in a typical hour, in percentage terms. Smaller assets usually move further, which affects how much you should risk on them.
+> **Practice:** On the practice screen, switch between BTC/USDT, ETH/USDT, BNB/USDT and SOL/USDT on the 1H chart. Compare how far each moves in a typical hour, in percentage terms. Smaller assets usually move further, which affects how much you should risk on them.
 
 ## How Prices Are Made
 
@@ -251,7 +251,7 @@ Platforms usually offer several types of account:
 | Margin | The asset with borrowed money | Losses magnified; forced closure |
 | Derivatives | Contracts that track a price (futures, perpetuals, options) | Leverage, funding costs, liquidation |
 
-Beginners should start with spot trading, or with demo accounts, until the material in Book 7 on risk management is second nature.
+Beginners should start with spot trading, or with practice accounts, until the material in Book 7 on risk management is second nature.
 
 > **Practice:** Write down every platform where you hold money today, and next to each one note: who holds the funds, which regulator (if any) covers it, and how much you keep there. If you can't answer the first two questions for a platform, that's worth investigating before you trade there.
 
@@ -298,7 +298,7 @@ Markets alternate between quiet periods and busy ones. A calm, narrow range ofte
 
 You don't need formulas yet. A practical way to sense volatility is to look at the size of recent candles on your chart. If the last 20 candles are much larger than the 20 before them, volatility has increased. In Book 6 you will meet the Average True Range (ATR), an indicator that measures this for you.
 
-> **Practice:** On the demo chart, switch to the 15m timeframe. Find a quiet period where candles are small and overlapping, and a busy period where candles are long. Notice what happened just after each quiet period. Did a bigger move often follow?
+> **Practice:** On the practice chart, switch to the 15m timeframe. Find a quiet period where candles are small and overlapping, and a busy period where candles are long. Notice what happened just after each quiet period. Did a bigger move often follow?
 
 > **Key idea:** Trade smaller when volatility is high and the market is thin. Many beginners do the opposite, because big moves look exciting.
 
@@ -346,7 +346,7 @@ Every timeframe has its own cycle. A multi-year bull market contains months-long
 
 Crypto cycles have been influenced by a mix of factors, including Bitcoin's supply halvings, waves of new investors and media attention, the availability of cheap borrowing in the wider economy, regulatory news, and the collapse of over-leveraged firms. None of these guarantees a pattern will repeat, but they explain why crypto tends to move in larger, faster cycles than most traditional markets.
 
-> **Practice:** Open the demo chart's 1H view and scroll back as far as you can. Try to label the phases you see: where did price move sideways quietly, where did it trend, where did it stall, and where did it fall? Then ask yourself honestly: would you have recognised each phase while it was happening?
+> **Practice:** Open the practice chart's 1H view and scroll back as far as you can. Try to label the phases you see: where did price move sideways quietly, where did it trend, where did it stall, and where did it fall? Then ask yourself honestly: would you have recognised each phase while it was happening?
 
 ## Who Is on the Other Side of Your Trade
 
@@ -434,25 +434,25 @@ Treat any message urging you to buy *now* with suspicion, especially from strang
 - Judge the market's reaction rather than the headline.
 - Ignore tips, hype and urgency.
 
-> **Practice:** Next time a major crypto or economic headline appears, open the demo chart and note the price at the moment you see it. Check again one hour and one day later. Write down whether the move matched the headline's tone. Doing this a few times will quickly show you how often markets react unexpectedly.
+> **Practice:** Next time a major crypto or economic headline appears, open the practice chart and note the price at the moment you see it. Check again one hour and one day later. Write down whether the move matched the headline's tone. Doing this a few times will quickly show you how often markets react unexpectedly.
 
 ## Your First Steps
 
 You now understand what a market is, what trading involves, how prices form and who you are up against. Before moving on to Book 2, set up good habits that will carry you through the rest of the Academy.
 
-### Use the demo account properly
+### Use practice trading properly
 
-The demo account on this platform gives you a practice balance and a market to trade on. Treat it seriously.
+Practice trading on this platform gives you a practice balance at live market prices, with the rules of a real exchange: every fill pays a fee and crosses a spread, and you can set a stop-loss and take-profit. **Spot** lets you buy a coin and sell it later. **Futures** lets you go long or short with 1× to 10× leverage, from a separate practice balance. Treat it seriously.
 
 - **Use realistic sizes.** If you would really trade with 500 dollars, don't practise with 10,000-dollar positions. Unrealistic sizes teach you nothing about the emotions of real risk.
 - **Follow rules, not feelings.** Every practice trade should have a reason you could write down beforehand.
-- **Keep a log.** Write down what you traded, why, and what happened. You will build a full trading journal in Book 8.
+- **Keep a log.** Write down what you traded, why, and what happened. Each practice trade has a journal note for this, and you will build a full trading journal in Book 8.
 - **Judge yourself on process, not profit.** A well-planned trade that loses is a good trade. A random trade that happens to win is a bad one.
 
 ### A simple study routine
 
 1. Read one chapter.
-2. Do the chapter's practice task on the demo account.
+2. Do the chapter's practice task on the practice account.
 3. Note one thing you learned and one question you still have.
 4. Move on only when the chapter makes sense.
 

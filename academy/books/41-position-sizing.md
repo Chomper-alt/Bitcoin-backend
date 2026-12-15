@@ -46,7 +46,7 @@ Every sizing method in this book uses the same calculation in the end:
 
 ### Worked examples
 
-> **Example:** A $10,000 demo account risks 1% per trade: $100.
+> **Example:** A $10,000 practice account risks 1% per trade: $100.
 > - BTC long at 60,000 with a stop at 58,800. Risk per BTC: 1,200. Size: $100 ÷ 1,200 = 0.0833 BTC, worth $5,000.
 > - ETH long at 3,000 with a stop at 2,910. Risk per ETH: 90. Size: $100 ÷ 90 = 1.11 ETH, worth $3,333.
 > - SOL short at 150 with a stop at 156. Risk per SOL: 6. Size: $100 ÷ 6 = 16.7 SOL, worth $2,500.
@@ -77,7 +77,7 @@ Some pairs are priced in something other than dollars, such as ETH priced in BTC
 
 Exchanges allow only certain minimum sizes and steps, such as 0.001 BTC. Always round the size **down** to the nearest allowed step, so the actual risk is a little below your limit rather than above it.
 
-> **Practice:** For three trades on your demo chart, mark the entry and stop, then calculate the position size and position value for a 1% risk on your demo account balance.
+> **Practice:** For three trades on your practice chart, mark the entry and stop, then calculate the position size and position value for a 1% risk on your practice account balance.
 
 ## Fixed Fractional Sizing
 
@@ -156,7 +156,7 @@ Some traders always use the same position value, such as $2,000 per trade. This 
 | Fixed units | Varies with the stop | No | Risk set by stop distance |
 | Fixed position value | Varies with the stop | No | Risk set by stop distance |
 
-> **Practice:** Look at your last ten demo trades. Calculate what each would have risked under fixed units of your usual size, and compare with a fixed 1% risk.
+> **Practice:** Look at your last ten practice trades. Calculate what each would have risked under fixed units of your usual size, and compare with a fixed 1% risk.
 
 ## Volatility-Based Sizing
 
@@ -166,7 +166,7 @@ Volatility-based sizing uses a measure of how much a market usually moves, such 
 
 The simplest version sets the stop at a multiple of the ATR and applies the core formula:
 
-> **Example:** A $10,000 demo account risks 1% ($100), with stops at two ATRs.
+> **Example:** A $10,000 practice account risks 1% ($100), with stops at two ATRs.
 > - BTC at 60,000, ATR 1,500. Stop distance: 3,000. Size: $100 ÷ 3,000 = 0.0333 BTC, worth $2,000.
 > - SOL at 150, ATR 7. Stop distance: 14. Size: $100 ÷ 14 = 7.14 SOL, worth $1,071.
 >
@@ -196,7 +196,7 @@ As volatility rises, ATR-based stops widen and positions shrink. As it falls, st
 
 Book 42 shows how to combine ATR distances with structure-based stops, so the stop is both a sensible distance and in a meaningful place.
 
-> **Practice:** Calculate the ATR-based size for BTC, ETH and one other market at two ATRs, using today's ATR values and your demo account. Then recalculate with the ATR values from a month ago and compare.
+> **Practice:** Calculate the ATR-based size for BTC, ETH and one other market at two ATRs, using today's ATR values and your practice account. Then recalculate with the ATR values from a month ago and compare.
 
 ## Sizing With Leverage and Futures
 
@@ -262,7 +262,7 @@ Stops aren't guaranteed. In fast markets, after news or across a weekend move, a
 
 Fixed fractional sizing limits each trade. A separate limit should cap all open trades together, for example 3% to 5% of the account, especially when the positions are correlated (Book 45). Five 1% positions in coins that tend to fall together are closer to one 5% position than to five separate risks.
 
-> **Practice:** Recalculate the size for your last three demo trades, including fees and a slippage estimate. Record how much the size changed.
+> **Practice:** Recalculate the size for your last three practice trades, including fees and a slippage estimate. Record how much the size changed.
 
 ## Scaling In and Scaling Out
 
@@ -286,7 +286,7 @@ Adding to a losing position without a planned stop and total risk is how small l
 
 Taking partial profits reduces the position as the trade moves in your favour (Book 43). Once part is closed and the stop has moved, the remaining risk is lower, which can free room under your total risk limit for a new trade.
 
-> **Practice:** Plan a three-part scaled entry for a trade on your demo chart. Calculate the size of each part so that the total risk is 1% if all three fill, and the risk if only the first or first two fill.
+> **Practice:** Plan a three-part scaled entry for a trade on your practice chart. Calculate the size of each part so that the total risk is 1% if all three fill, and the risk if only the first or first two fill.
 
 ## Adjusting Size: Drawdowns, Setups and Conditions
 
@@ -352,7 +352,7 @@ Many traders reduce size:
 ### A four-week practice plan
 
 1. **Week 1:** build a simple sizing calculator in a spreadsheet: account balance, risk percentage, entry, stop, fees and slippage in; size, position value and margin out.
-2. **Week 2:** use it for every demo trade, and record the planned and actual loss on every stopped-out trade.
+2. **Week 2:** use it for every practice trade, and record the planned and actual loss on every stopped-out trade.
 3. **Week 3:** add a total open risk limit and a drawdown rule, and follow both.
 4. **Week 4:** review the gap between planned and actual losses, and adjust your slippage estimate if needed.
 

@@ -359,7 +359,7 @@ Review the budget when your account size, strategy, edge estimate or experience 
 1. **Week 1:** define your ruin level and calculate streak probabilities for your win rate.
 2. **Week 2:** build a simulation from your trade log and test different risk levels.
 3. **Week 3:** rerun it with a lower win rate and higher costs, and choose your risk per trade.
-4. **Week 4:** write your complete survival budget and check every demo trade against it.
+4. **Week 4:** write your complete survival budget and check every practice trade against it.
 
 > **Key idea:** Survival comes first. Define the drawdown you can't accept, use probability and simulation to size so that reaching it is extremely unlikely even if your edge is smaller than you hope, and build layers of limits so that no single event or decision can end the game.
 

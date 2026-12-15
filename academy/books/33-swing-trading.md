@@ -34,7 +34,7 @@ On a daily chart, trends move in legs: a push, a pullback, another push. A swing
 
 > **Key idea:** Swing trading trades fewer, larger moves with calmer decisions. Its main challenges are handling what happens while you're away, and having the patience to leave trades alone.
 
-> **Practice:** On a daily demo chart of ETH, mark every swing of at least 10% over the past year. Note how many days each swing lasted and how deep the pullbacks between them were.
+> **Practice:** On a daily practice chart of ETH, mark every swing of at least 10% over the past year. Note how many days each swing lasted and how deep the pullbacks between them were.
 
 ## Designing Around Your Schedule
 
@@ -213,7 +213,7 @@ Every pending order needs a condition that cancels it. For example, cancel the S
 
 > **Example:** On Sunday evening, the trader places a buy limit for SOL at 144 with an attached stop at 138 and a target order for half the position at 164. On Tuesday night, while they're asleep, SOL dips to 143.2 and the order fills at 144. On Wednesday morning, the trader checks: SOL has closed the daily candle at 149. The stop and target are working. Nothing needs to be done.
 
-> **Practice:** For your next three demo swing trades, practise placing the entry, stop and target together. Write a cancel rule for each pending order.
+> **Practice:** For your next three practice swing trades, practise placing the entry, stop and target together. Write a cancel rule for each pending order.
 
 ## Stops, Targets and Overnight Risk
 
@@ -229,7 +229,7 @@ Swing trades are exposed to whatever happens while you're away. Stops and positi
 
 Daily stops are wide in price terms, so positions are smaller than in day trading. Size each trade from the stop distance and your risk per trade (Book 7).
 
-> **Example:** For the SOL trade, the risk is 6 per SOL. With a $10,000 demo account and 1% risk ($100), the position is $100 ÷ 6 = about 16.7 SOL, worth about $2,400 at 144.
+> **Example:** For the SOL trade, the risk is 6 per SOL. With a $10,000 practice account and 1% risk ($100), the position is $100 ÷ 6 = about 16.7 SOL, worth about $2,400 at 144.
 
 ### Overnight and weekend risk
 
@@ -245,7 +245,7 @@ Crypto doesn't close at weekends, so there are no weekend gaps in the traditiona
 - A measured move or Fibonacci extension gives a second target (Books 12 and 15).
 - Many swing traders take half the position at the first target and trail the rest.
 
-> **Practice:** For each open or planned demo swing trade, write down the resting stop, any close-based exit rule, the position size and the maximum loss if the stop fills with slippage.
+> **Practice:** For each open or planned practice swing trade, write down the resting stop, any close-based exit rule, the position size and the maximum loss if the stop fills with slippage.
 
 ## Managing Trades Over Days
 
@@ -284,7 +284,7 @@ There are a few good reasons to close a swing trade before its stop or target:
 
 The hardest part of swing trading is often doing nothing. Every check-in where you change nothing because the plan says so is a successful check-in. Many swing traders find it helps to close the chart as soon as the check-in tasks are done, and to keep trading apps off their phone's home screen during the working day, so that looking at prices becomes a deliberate act rather than a habit.
 
-> **Practice:** For your next five demo swing trades, write the management rules before entry. At each check-in, note whether any rule was triggered, and whether you were tempted to act when none was.
+> **Practice:** For your next five practice swing trades, write the management rules before entry. At each check-in, note whether any rule was triggered, and whether you were tempted to act when none was.
 
 ## Holding Costs and Practical Matters
 
@@ -310,7 +310,7 @@ Swing trades span days, so keep good records: entry and exit dates and prices, f
 
 Holding positions for weeks means trusting your exchange for that time. Use strong security, enable two-factor authentication, and avoid keeping more on an exchange than you need for trading (Book 10).
 
-> **Practice:** Look up the current funding rate for BTC and ETH perpetual futures on your demo platform or a public data source. Calculate the cost of holding a $5,000 long for two weeks at that rate.
+> **Practice:** Look up the current funding rate for BTC and ETH perpetual futures on your practice terminal or a public data source. Calculate the cost of holding a $5,000 long for two weeks at that rate.
 
 ## Common Mistakes and a Practice Plan
 
@@ -340,8 +340,8 @@ Holding positions for weeks means trusting your exchange for that time. Use stro
 ### A four-week practice plan
 
 1. **Week 1:** set your check-in times and do a full weekend preparation. Write plans for three markets without placing orders.
-2. **Week 2:** place demo orders from your weekly plan, with stops, targets and cancel rules.
-3. **Week 3:** manage open demo trades only at your check-in times, recording every decision and every temptation.
+2. **Week 2:** place practice orders from your weekly plan, with stops, targets and cancel rules.
+3. **Week 3:** manage open practice trades only at your check-in times, recording every decision and every temptation.
 4. **Week 4:** review all trades, including fees and funding, and compare your results with your plan.
 
 > **Key idea:** Swing trading rewards preparation and patience. Plan at the weekend, let orders execute the plan, protect every position with a resting stop, and manage at fixed times based on closes, not on every move in between.

@@ -80,7 +80,7 @@ Numbers calm doubts. When a losing streak makes you question your strategy, a te
 |---|---|---|
 | Historical test of 100+ trades | The strategy has an edge in the past | 40 |
 | Out-of-sample test | The edge isn't just fitted to one period | 40 |
-| Demo results of 30+ trades | You can execute it in real time | 40 |
+| Practice results of 30+ trades | You can execute it in real time | 40 |
 | Discipline score | You follow your rules | 49 |
 | Drawdown and streak simulations | What bad periods should look like | 44, 48 |
 | Rolling statistics | Whether execution is improving | 54 |
@@ -91,19 +91,19 @@ Your confidence should match the strength of your evidence. After 30 trades, a s
 
 ### How long it takes
 
-Expect evidence-based confidence to take months, not weeks. A swing trader taking a few trades a week might need six months or more to build a sample of 100 demo trades. That's not slow progress; it's the natural pace of gathering enough evidence to trust. Historical testing and replay practice can add to the sample while live trades accumulate.
+Expect evidence-based confidence to take months, not weeks. A swing trader taking a few trades a week might need six months or more to build a sample of 100 practice trades. That's not slow progress; it's the natural pace of gathering enough evidence to trust. Historical testing and replay practice can add to the sample while live trades accumulate.
 
 ### A confidence file
 
 Keep a short document of evidence that you can read whenever doubts arise:
 
 - your strategy's tested statistics and the range of expected drawdowns;
-- your live or demo statistics compared with the tests;
+- your live or practice statistics compared with the tests;
 - examples of difficult periods you handled well;
 - your discipline score trend;
 - a few of your best-executed trades, winners and losers.
 
-> **Example:** During an eight-trade losing streak, a trader starts doubting their strategy. They open their confidence file: their test of 240 trades showed losing streaks of up to eleven trades; their demo results over 90 trades have an expectancy within the test range; and their discipline score in the streak is 100%. They continue at their planned reduced size (Book 44). Three weeks later, the strategy is back at a new high.
+> **Example:** During an eight-trade losing streak, a trader starts doubting their strategy. They open their confidence file: their test of 240 trades showed losing streaks of up to eleven trades; their practice results over 90 trades have an expectancy within the test range; and their discipline score in the streak is 100%. They continue at their planned reduced size (Book 44). Three weeks later, the strategy is back at a new high.
 
 ### Update it regularly
 
@@ -156,8 +156,8 @@ Confidence grows best through gradual challenges, each slightly harder than the 
 |---|---|---|
 | 1. Study | Learn the strategy and rules | You can explain every rule and identify setups on past charts |
 | 2. Historical testing | Test by hand on past data | 100+ trades tested with positive results (Book 40) |
-| 3. Demo trading | Trade the plan in real time | 30+ trades with a high discipline score and results near the test |
-| 4. Small real size, if you ever trade real money elsewhere | Same rules, a fraction of normal risk | Results and discipline match demo over a meaningful sample |
+| 3. Practice trading | Trade the plan in real time | 30+ trades with a high discipline score and results near the test |
+| 4. Small real size, if you ever trade real money elsewhere | Same rules, a fraction of normal risk | Results and discipline match practice trading over a meaningful sample |
 | 5. Gradual increases | Step size up slowly | Each step is stable before the next |
 
 Each stage gives you mastery experiences at the right level. Skipping stages means facing pressure your confidence hasn't been built to handle.
@@ -168,7 +168,7 @@ Within each stage, set small, specific challenges: "follow the exit plan on ever
 
 ### Practise hard situations
 
-Some situations are harder than others: trading after a loss, holding a winner through a pullback, sitting out a news event. Practise them deliberately on the demo account, with if-then plans (Book 49), until handling them well feels normal.
+Some situations are harder than others: trading after a loss, holding a winner through a pullback, sitting out a news event. Practise them deliberately on the practice account, with if-then plans (Book 49), until handling them well feels normal.
 
 ### Practise under replay
 
@@ -264,7 +264,7 @@ Knowing the cause turns a general feeling of failure into a specific situation w
 
 ### Step 2: Step back down
 
-Return to an earlier stage: smaller size, fewer setups, more demo practice. Lower pressure lets you rebuild mastery experiences quickly.
+Return to an earlier stage: smaller size, fewer setups, more practice trading. Lower pressure lets you rebuild mastery experiences quickly.
 
 ### Step 3: Set small, achievable goals
 
@@ -347,7 +347,7 @@ Comparing your results with what others claim online damages confidence and enco
 | Part | Your version |
 |---|---|
 | Current stage | With criteria for the next |
-| Evidence base | Tests, demo results, statistics |
+| Evidence base | Tests, practice results, statistics |
 | Confidence file | Kept up to date |
 | Process goals | Daily and monthly |
 | Overconfidence plan | If-then plans and waiting periods |

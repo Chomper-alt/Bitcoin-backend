@@ -39,7 +39,7 @@ Most traders, left to their instincts, do both: they take profits quickly and le
 
 > **Key idea:** Your entry decides whether a trade has a chance. Your exit decides how much of that chance becomes profit.
 
-> **Practice:** For your last 20 demo trades, record the actual exit and the highest favourable price reached before the exit, in R.
+> **Practice:** For your last 20 practice trades, record the actual exit and the highest favourable price reached before the exit, in R.
 
 ## Plan the Exit Before Entry
 
@@ -72,7 +72,7 @@ Watching every tick of an open trade makes emotional exits much more likely. Ins
 
 Changing the plan during a trade is allowed only in one direction: reducing risk. Moving a stop closer, taking profit early for a written reason, or closing before an unexpected event are acceptable. Moving a stop further away, removing a target because "it could go further" without a trailing plan, or adding to a loser are not.
 
-> **Practice:** Before each of your next ten demo trades, fill in every row of the exit plan table. After each trade, note whether you followed it.
+> **Practice:** Before each of your next ten practice trades, fill in every row of the exit plan table. After each trade, note whether you followed it.
 
 ## Fixed Targets
 
@@ -341,7 +341,7 @@ The fairest way to choose an exit method is to apply several methods to the same
 
 ### A four-week practice plan
 
-1. **Week 1:** write a complete exit plan for every demo trade and place the orders.
+1. **Week 1:** write a complete exit plan for every practice trade and place the orders.
 2. **Week 2:** record MFE and MAE for every trade.
 3. **Week 3:** test two exit methods, such as a fixed target and a partial-plus-trail, on the same past entries.
 4. **Week 4:** review early exits, choose your exit method from the evidence, and update your trading plan.

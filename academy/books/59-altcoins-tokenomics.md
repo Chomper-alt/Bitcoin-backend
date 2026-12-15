@@ -383,7 +383,7 @@ Exchange listings, partnerships and upgrades can produce sharp moves, often foll
 1. **Week 1:** classify altcoins by category and calculate supply measures for several.
 2. **Week 2:** study unlock calendars and emission schedules for the tokens you follow.
 3. **Week 3:** assess value capture, distribution and liquidity for three tokens.
-4. **Week 4:** apply your altcoin filter to demo trades, with sizes based on volatility and liquidity.
+4. **Week 4:** apply your altcoin filter to practice trades, with sizes based on volatility and liquidity.
 
 > **Key idea:** Tokenomics shapes every altcoin's supply and demand. Check supply, unlocks, emissions, value capture, distribution and liquidity before trading, respect altcoins' volatility and their link to Bitcoin, and treat promises of easy gains as warnings.
 

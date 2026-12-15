@@ -27,7 +27,7 @@ Reference prices aren't magic. Price doesn't have to react at them, and on a str
 
 > **Key idea:** Reference prices work best as a map prepared before the session: where buyers and sellers are likely to pay attention, and where your plan changes if price gets there.
 
-> **Practice:** Open a 15m BTC demo chart. Before adding any indicators, mark yesterday's high, low and close by hand. Watch how price behaved the next time it reached each level.
+> **Practice:** Open a 15m BTC practice chart. Before adding any indicators, mark yesterday's high, low and close by hand. Watch how price behaved the next time it reached each level.
 
 ## VWAP: Calculation and Meaning
 
@@ -360,7 +360,7 @@ Reference prices are among the most practical tools in intraday trading, as long
 
 1. **Week 1:** prepare a daily map each morning and review it each evening. Don't trade.
 2. **Week 2:** classify every day as trend, range or reversal from its behaviour around VWAP, and note how early you could tell.
-3. **Week 3:** trade VWAP pullbacks on trend days and fades at range edges on range days, on the demo account, with triggers.
+3. **Week 3:** trade VWAP pullbacks on trend days and fades at range edges on range days, on the practice account, with triggers.
 4. **Week 4:** add opening range breakouts in the direction of the higher-timeframe trend, and compare results by setup in R.
 
 > **Key idea:** VWAP, pivots and session levels tell you where other traders are paying attention. Build a short map before the session, focus on clusters, and let price action at those levels decide your trades.

@@ -80,7 +80,7 @@ Results in R, the multiple of the amount risked, make trades with different size
 
 Valid setups you didn't take are part of your results. Record them in a separate section, with the reason and what they would have done. Over time, this shows whether fear or distraction is costing you good trades (Book 49).
 
-> **Practice:** Build a journal template in a spreadsheet with every core field, plus at least three of the extra fields. Use it for every demo trade from now on.
+> **Practice:** Build a journal template in a spreadsheet with every core field, plus at least three of the extra fields. Use it for every practice trade from now on.
 
 ## Recording Your State and Your Decisions
 
@@ -265,7 +265,7 @@ Filter or group your trades by category and compare the average result in R:
 
 ### A worked analysis
 
-> **Example:** A trader analyses 120 demo trades with a total of +14.1R.
+> **Example:** A trader analyses 120 practice trades with a total of +14.1R.
 >
 > By setup:
 > - Setup A: 45 trades, average +0.42R, total +18.9R.

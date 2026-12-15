@@ -30,7 +30,7 @@ In an uptrend, the **higher low that started the latest move up** is the level t
 
 > **Key idea:** Structure has layers. Decide which swings are major on your timeframe, and judge the trend only from those.
 
-> **Practice:** On a 4H demo chart, mark only the major swing highs and lows for the last two months using a fixed rule. Then mark the protected low or high for the current trend.
+> **Practice:** On a 4H practice chart, mark only the major swing highs and lows for the last two months using a fixed rule. Then mark the protected low or high for the current trend.
 
 ## Breaks of Structure and Changes of Character
 
@@ -64,7 +64,7 @@ Many changes of character are followed by a recovery instead, especially when th
 
 A change of character on the 15m chart is often just internal structure on the 4H chart. Before treating any structural event as important, check where it sits on the timeframe above (Book 20). The higher the timeframe on which the protected low or high breaks, the more significant the change. A useful habit is to label every structural event with its timeframe, for example "1H CHoCH" or "daily BOS", so you never confuse a small internal shift with a change in the larger trend.
 
-> **Practice:** Find five changes of character on the demo chart's history. For each, record whether a lower high (or higher low) followed and confirmed a reversal, or whether the original trend resumed.
+> **Practice:** Find five changes of character on the practice chart's history. For each, record whether a lower high (or higher low) followed and confirmed a reversal, or whether the original trend resumed.
 
 ## What Liquidity Means
 
@@ -93,7 +93,7 @@ When price reaches one of these clusters, many orders are triggered at once. Tha
 
 > **Key idea:** Clear highs and lows are not just lines on a chart. They're places where many orders rest, which is why price behaves differently when it reaches them.
 
-> **Practice:** On the demo chart, mark the three most obvious highs and three most obvious lows in the last month. For each, write down which traders would likely have stops or entry orders just beyond it.
+> **Practice:** On the practice chart, mark the three most obvious highs and three most obvious lows in the last month. For each, write down which traders would likely have stops or entry orders just beyond it.
 
 ## Where Stops Cluster
 
@@ -130,7 +130,7 @@ Sweeps usually extend only a short distance beyond the level, enough to trigger 
 
 If you can see a stop cluster, so can everyone else. Placing your stop in the same spot means it'll be triggered alongside everyone else's when the level is swept. Chapter 9 covers better placement.
 
-> **Practice:** On the current demo chart, rank the three most likely stop clusters above price and below price using the factors in the table. Note how far each is from current price in ATR.
+> **Practice:** On the current practice chart, rank the three most likely stop clusters above price and below price using the factors in the table. Note how far each is from current price in ATR.
 
 ## Liquidity Sweeps and Stop Runs
 
@@ -158,7 +158,7 @@ A sweep on the 1H chart might look like a single wick on the daily chart. When y
 
 > **Example:** After the equal lows at 58,000 form, price drops to 57,650 on relative volume of 2.6. The 4H candle closes at 58,250, back above the lows, with a long lower wick. The stops below 58,000 have been triggered, the shorts who sold the breakdown are now losing, and price is back inside the range.
 
-> **Practice:** Find five sweeps of equal highs or lows on the demo chart's history. For each, record how far beyond the level price went in ATR, the volume on the sweep candle, and what happened over the next ten candles.
+> **Practice:** Find five sweeps of equal highs or lows on the practice chart's history. For each, record how far beyond the level price went in ATR, the volume on the sweep candle, and what happened over the next ten candles.
 
 ## Sweep or Breakout?
 
@@ -187,7 +187,7 @@ The single most useful rule: **don't judge a break until the candle closes**. Ma
 
 No set of clues makes this certain. Some genuine breakouts close back inside once before continuing; some sweeps close beyond the level before reversing. That's why every trade needs a stop at a point where the idea is clearly wrong.
 
-> **Practice:** For the next ten breaks of obvious levels on the demo chart, write "breakout" or "sweep" after the break candle closes, using the table. Check your calls after ten more candles and record your accuracy.
+> **Practice:** For the next ten breaks of obvious levels on the practice chart, write "breakout" or "sweep" after the break candle closes, using the table. Check your calls after ten more candles and record your accuracy.
 
 ## Trading Sweep Reversals
 
@@ -220,7 +220,7 @@ If price returns and closes beyond the sweep's extreme, the move wasn't a sweep;
 
 A failed sweep reversal is itself useful information. When price breaks a level, closes back inside, then breaks it again and holds, the second break is often stronger than the first, because the traders who bought the apparent sweep are now trapped too. Some traders look for a breakout entry on the retest after such a failure, in the direction of the new move.
 
-> **Practice:** Apply the six-step setup to ten past sweeps on the demo chart. Record entry, stop, targets and results in R, including the ones that failed.
+> **Practice:** Apply the six-step setup to ten past sweeps on the practice chart. Record entry, stop, targets and results in R, including the ones that failed.
 
 ## Imbalances and Fair Value Gaps
 
@@ -256,7 +256,7 @@ Fair value gaps are popular online, and some sources claim price "must" return t
 | Gaps show where institutions entered | Gaps show where price moved fast; the reason is unknown |
 | Every gap is a trade | Only gaps with confluence and context are worth attention |
 
-> **Practice:** Mark ten fair value gaps on the demo chart's history. Record how many were revisited within 20 candles, and how price behaved in the ones that were.
+> **Practice:** Mark ten fair value gaps on the practice chart's history. Record how many were revisited within 20 candles, and how price behaved in the ones that were.
 
 ## Liquidations, Cascades and Protecting Your Stops
 
@@ -290,7 +290,7 @@ When many leveraged positions have liquidation prices in the same area, a move i
 
 > **Example:** Instead of a stop at 57,950, just under the equal lows at 58,000, a trader places it at 57,450, below the zone that a typical sweep reaches (about 0.5 ATR beyond the level) and reduces size to keep risk at $100. A sweep to 57,650 leaves the trade untouched.
 
-> **Practice:** Review the stops on your last 20 demo trades. Mark any that were placed just beyond obvious highs, lows or round numbers. Note how many of those were hit by a wick that then reversed.
+> **Practice:** Review the stops on your last 20 practice trades. Mark any that were placed just beyond obvious highs, lows or round numbers. Note how many of those were hit by a wick that then reversed.
 
 ## Common Mistakes and a Practice Plan
 
@@ -326,7 +326,7 @@ You'll find many sources describing markets as a battle between "smart money" an
 
 1. **Week 1:** mark external structure, protected lows/highs and the top three stop clusters on your chart every day.
 2. **Week 2:** classify every break of an obvious level as a breakout or sweep after the close, and track your accuracy.
-3. **Week 3:** trade only confirmed sweep reversals at range edges on the demo account.
+3. **Week 3:** trade only confirmed sweep reversals at range edges on the practice account.
 4. **Week 4:** review your stops and move them beyond clusters; compare how often you're stopped by wicks before and after.
 
 > **Key idea:** Obvious levels attract orders, and orders attract price. Use that knowledge to judge breaks more carefully, to trade confirmed sweeps, and above all to keep your own stops out of the crowd.

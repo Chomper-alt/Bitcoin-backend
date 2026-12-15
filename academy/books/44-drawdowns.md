@@ -10,7 +10,7 @@ A **drawdown** is the fall in your account from its highest point, the **peak**,
 
 **Drawdown % = (peak − trough) ÷ peak × 100**
 
-> **Example:** A $10,000 demo account grows to a peak of $12,000, then falls to $10,200 before recovering. The drawdown is (12,000 − 10,200) ÷ 12,000 = 15%. Even though the account is still above its starting balance, the trader is in a 15% drawdown, and needs a gain of about 17.6% to reach a new high.
+> **Example:** A $10,000 practice account grows to a peak of $12,000, then falls to $10,200 before recovering. The drawdown is (12,000 − 10,200) ÷ 12,000 = 15%. Even though the account is still above its starting balance, the trader is in a 15% drawdown, and needs a gain of about 17.6% to reach a new high.
 
 ### Three measures
 
@@ -43,7 +43,7 @@ An **underwater chart** plots only the drawdown: zero when the account is at a n
 
 > **Key idea:** A drawdown is measured from the highest point the account reached, not from where you started. It's the part of trading that tests whether you can keep following your plan.
 
-> **Practice:** Plot your demo account's equity curve from your trade log. Mark every drawdown, and record its depth, duration and recovery time.
+> **Practice:** Plot your practice account's equity curve from your trade log. Mark every drawdown, and record its depth, duration and recovery time.
 
 ## Why Drawdowns Are Inevitable
 
@@ -127,7 +127,7 @@ Drawdown limits are rules that reduce or stop trading when losses reach set leve
 | Less than 5% | Normal trading at normal risk |
 | 5%–10% | Halve risk per trade |
 | 10%–15% | Quarter risk; trade only the best setups |
-| More than 15% | Stop live or demo trading; full review |
+| More than 15% | Stop live or practice trading; full review |
 
 Your levels should come from your expected drawdown. If your shuffled tests show drawdowns of 12% are normal for your strategy, a pause at 10% will trigger on normal variance and stop you from benefiting from the recovery. Set the levels beyond what's normal, but well before what's dangerous.
 
@@ -181,7 +181,7 @@ Use your shuffled tests as the benchmark. If a drawdown is deeper than all but t
 
 If the rules were followed and the drawdown is unusual, compare the current market with your test period. If volatility has halved or the market has been in a range for months, a trend strategy's drawdown may reflect conditions rather than a broken edge. The response is to reduce or pause, not to rewrite the rules immediately.
 
-> **Practice:** Run the diagnostic checklist on your largest demo drawdown so far. Classify the cause and write down the response your plan would require.
+> **Practice:** Run the diagnostic checklist on your largest practice drawdown so far. Classify the cause and write down the response your plan would require.
 
 ## The Psychology of Drawdowns
 
@@ -229,7 +229,7 @@ Run the checklist from the diagnosing chapter. Identify the cause before changin
 
 ### Step 3: Fix what's fixable
 
-If the problem was execution, work on that first: smaller size, fewer trades, a stricter checklist, perhaps a few days of demo-only practice. If the problem was conditions, wait for them to change or trade a different strategy that suits them. If the edge seems lost, review the strategy as described in Book 40.
+If the problem was execution, work on that first: smaller size, fewer trades, a stricter checklist, perhaps a few days back in practice trading only. If the problem was conditions, wait for them to change or trade a different strategy that suits them. If the edge seems lost, review the strategy as described in Book 40.
 
 ### Step 4: Return at reduced size
 
@@ -359,7 +359,7 @@ The deepest drawdowns usually involve broken rules: a stop removed, a loser aver
 
 1. **Week 1:** plot your equity curve, measure every drawdown and shuffle your test trades.
 2. **Week 2:** write your limits, reduction table and recovery plan.
-3. **Week 3:** follow them on the demo account, recording every time a limit triggers.
+3. **Week 3:** follow them on the practice account, recording every time a limit triggers.
 4. **Week 4:** run the diagnostic checklist on your largest drawdown and review your emotional reactions.
 
 > **Key idea:** Drawdowns are certain; deep ones are optional. Know what to expect, set limits that cut size before damage spreads, diagnose before changing anything, and recover through process, not through bigger bets.

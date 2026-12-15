@@ -226,7 +226,7 @@ Momentum's biggest danger is the sudden reversal of the strongest markets. Risk 
 
 Momentum markets often have very different volatilities. Sizing each position from its own stop distance, set as a multiple of its ATR, gives each position the same risk in money terms. A volatile coin gets a smaller position; a steadier one gets a larger position.
 
-> **Example:** With a $10,000 demo account, a trader risks 0.75% ($75) per momentum position, with stops two ATRs below the entry. SOL at 152 with an ATR of 6 has a stop distance of 12, so the position is $75 ÷ 12 = 6.25 SOL, worth $950. Coin C at 4.00 with an ATR of 0.40 has a stop distance of 0.80, so the position is $75 ÷ 0.80 = about 94 coins, worth $375. The positions are very different in size, but each risks the same $75.
+> **Example:** With a $10,000 practice account, a trader risks 0.75% ($75) per momentum position, with stops two ATRs below the entry. SOL at 152 with an ATR of 6 has a stop distance of 12, so the position is $75 ÷ 12 = 6.25 SOL, worth $950. Coin C at 4.00 with an ATR of 0.40 has a stop distance of 0.80, so the position is $75 ÷ 0.80 = about 94 coins, worth $375. The positions are very different in size, but each risks the same $75.
 
 ### A worked crash
 
@@ -236,7 +236,7 @@ Momentum markets often have very different volatilities. Sizing each position fr
 
 ## A Complete Momentum Rotation Approach
 
-Here's a complete, simple momentum approach for crypto, combining the chapters so far. It's a template to test on historical data and the demo account, not a recommendation to trade with real money.
+Here's a complete, simple momentum approach for crypto, combining the chapters so far. It's a template to test on historical data and the practice account, not a recommendation to trade with real money.
 
 ### The rules
 
@@ -332,7 +332,7 @@ Used this way, momentum works as a filter that tells you where to look, while yo
 
 1. **Week 1:** define your universe and liquidity filter, and calculate rankings for the past eight weeks.
 2. **Week 2:** apply the rotation rules by hand to that history, including fees.
-3. **Week 3:** run the ranking live each Sunday and place demo trades with volatility-based sizing.
+3. **Week 3:** run the ranking live each Sunday and place practice trades with volatility-based sizing.
 4. **Week 4:** review the results, the largest drawdown and every exit, and compare momentum trades with your other strategies.
 
 > **Key idea:** Momentum trading joins the strongest markets and leaves before they fade. It rewards a simple, scheduled process and punishes chasing, illiquid markets and oversized positions, especially when crowded winners suddenly reverse.
