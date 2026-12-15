@@ -5,6 +5,7 @@
 // balance: none of it can be withdrawn or traded.
 import AcademyInvoice from "../models/AcademyInvoice.js";
 import PracticeTrade from "../models/PracticeTrade.js";
+import PracticeOrder from "../models/PracticeOrder.js";
 import { academySettings } from "../config/academyConfig.js";
 import { practiceAccount, settleExpired } from "./practiceTrading.js";
 
@@ -31,14 +32,18 @@ async function practice(userId) {
   const account = await practiceAccount(userId);
   const since = account.resetAt || account.createdAt || new Date(0);
   const [open, closed, recent] = await Promise.all([
-    PracticeTrade.find({ user: userId, status: "open" }).select("pair direction capital openPrice expiresAt createdAt").lean(),
+    PracticeTrade.find({ user: userId, status: "open" }).select("pair direction capital entryFee openPrice expiresAt createdAt").lean(),
     PracticeTrade.find({ user: userId, status: "closed", closedAt: { $gte: since } }).select("profitLoss closedAt capital").sort({ closedAt: 1 }).lean(),
     PracticeTrade.find({ user: userId }).sort({ createdAt: -1 }).limit(8).select("pair direction capital profitLoss status result openPrice closePrice createdAt closedAt").lean(),
   ]);
   const wins = closed.filter((t) => t.profitLoss > 0).length;
   const losses = closed.filter((t) => t.profitLoss < 0).length;
   const pl = round(closed.reduce((s, t) => s + (t.profitLoss || 0), 0));
-  const inTrades = round(open.reduce((s, t) => s + (t.capital || 0), 0));
+  // At cost: what open positions cost, including their buy fee.
+  const inTrades = round(open.reduce((s, t) => s + (t.capital || 0) + (t.entryFee || 0), 0));
+  // Money set aside for pending limit orders still belongs to the member.
+  const orders = await PracticeOrder.find({ user: userId, status: "open" }).select("reserved").lean();
+  const inOrders = round(orders.reduce((s, o) => s + (o.reserved || 0), 0));
   // Balance after each day of the last 30, for the chart.
   const days = 30;
   const start = new Date(Date.now() - (days - 1) * DAY);
@@ -57,7 +62,8 @@ async function practice(userId) {
     size: account.size,
     balance: round(account.balance),
     inTrades,
-    equity: round(account.balance + inTrades),
+    inOrders,
+    equity: round(account.balance + inTrades + inOrders),
     profitLoss: pl,
     profitLossPct: account.size ? round((pl / account.size) * 100) : 0,
     trades: closed.length,
