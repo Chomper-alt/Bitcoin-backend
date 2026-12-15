@@ -329,7 +329,7 @@ export async function adminList() {
     events: await Promise.all(list.map(adminView)),
     issues: issues.flatMap((inv) =>
       inv.shopIssues
-        .filter((x) => !x.resolved && isPassItem(x.item))
+        .filter((x) => !x.resolved)
         .map((x) => ({ invoice: inv._id, receipt: inv.receiptNumber, paidAt: inv.paidAt, member: personName(users.find((u) => sameId(u._id, inv.user))), email: users.find((u) => sameId(u._id, inv.user))?.email, item: x.item, name: x.name, priceUsd: x.priceUsd, reason: x.reason }))
     ),
   };
@@ -396,6 +396,18 @@ export async function adminAttendees(id) {
       };
     }),
   };
+}
+
+/** After refunding a flagged cart item (a seat that sold out, or a removed collectible). */
+export async function adminResolveIssue(admin, invoiceId, item) {
+  if (!validId(invoiceId)) throw fail(404, "Not found");
+  const inv = await AcademyInvoice.findById(invoiceId);
+  if (!inv) throw fail(404, "Not found");
+  const issue = (inv.shopIssues || []).find((x) => x.item === item && !x.resolved);
+  if (!issue) throw fail(404, "Not found");
+  issue.resolved = true;
+  await inv.save();
+  return { ok: true };
 }
 
 /** After refunding a member's pass from the owners' wallet (cancelled event or an agreed refund). */

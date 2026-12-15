@@ -22,7 +22,6 @@ import academyRoutes from "./routes/academyRoutes.js";
 import mentorshipRoutes from "./routes/mentorshipRoutes.js";
 import practiceRoutes from "./routes/practiceRoutes.js";
 import shopRoutes from "./routes/shopRoutes.js";
-import catalogueRoutes from "./routes/catalogueRoutes.js";
 import eventRoutes, { eventAdminRoutes } from "./routes/eventRoutes.js";
 import overviewRoutes from "./routes/overviewRoutes.js";
 
@@ -146,7 +145,6 @@ app.use("/api/academy", academyRoutes);
 app.use("/api/mentorship", mentorshipRoutes);
 app.use("/api/practice", practiceRoutes);
 app.use("/api/shop", shopRoutes);
-app.use("/api/catalogue", catalogueRoutes);
 app.use("/api/events/admin", eventAdminRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/overview", overviewRoutes);
