@@ -29,7 +29,7 @@ import {
   MAX_LEVERAGE,
   STOP_REQUIRED_ABOVE,
 } from "../config/futuresConfig.js";
-import { DEFAULT_SIZE, PRACTICE_SIZES, fail, level, pairOf, quote, round, sides, statsOf, text } from "./practiceTrading.js";
+import { DEFAULT_SIZE, PRACTICE_SIZES, fail, level, pairOf, partOf, quote, round, sides, statsOf, text, trailOf } from "./practiceTrading.js";
 
 const roundQty = (v) => Math.round(v * 1e8) / 1e8;
 const FUNDING_MS = FUNDING_EVERY_HOURS * 3600 * 1000;
@@ -52,6 +52,16 @@ const isLiquidated = (p, price) => p.margin - (p.fundingPaid || 0) + movePnl(p, 
 
 /** The price a position closes at: longs sell at the bid, shorts buy back at the ask. */
 const exitSide = (p, q) => (p.side === "long" ? q.bid : q.ask);
+
+/**
+ * A trailing stop's level when the best exit price so far is `peak`: longs trail below it and
+ * shorts above it, and the stop only ever tightens.
+ */
+export const trailedStop = (p, stop, peak, pct) =>
+  p.side === "long" ? Math.max(stop ?? 0, peak * (1 - pct)) : Math.min(stop ?? Infinity, peak * (1 + pct));
+
+/** Whether `price` is a better exit than the trailing stop's peak so far. */
+const newPeak = (p, price) => (p.side === "long" ? price > (p.trailPeak || 0) : price < (p.trailPeak ?? Infinity));
 
 /** The most recent funding time (00:00, 08:00 or 16:00 UTC). */
 export const lastFundingTime = (now = Date.now()) => new Date(Math.floor(now / FUNDING_MS) * FUNDING_MS);
@@ -93,7 +103,7 @@ function checkLevels(p, { stopLoss, takeProfit }, ref) {
 }
 
 // ---------- Opening and closing ----------
-async function openPosition({ userId, symbol, side, leverage, margin, price, stopLoss, takeProfit, note, order = null, source }) {
+async function openPosition({ userId, symbol, side, leverage, margin, price, stopLoss, takeProfit, note, order = null, source, trailPct = null, trailPeak = null }) {
   const account = await futuresAccount(userId);
   const size = margin * leverage;
   return FuturesPosition.create({
@@ -109,6 +119,8 @@ async function openPosition({ userId, symbol, side, leverage, margin, price, sto
     entryFee: round(size * FUTURES_FEE),
     stopLoss,
     takeProfit,
+    trailPct,
+    trailPeak,
     note,
     order,
     status: "open",
@@ -124,15 +136,52 @@ async function closePosition(p, q, reason) {
   const exitPrice = liquidated ? liquidationPrice(p) : exitSide(p, q);
   const exitFee = liquidated ? 0 : round(p.quantity * exitPrice * FUTURES_FEE);
   const returned = liquidated ? 0 : Math.max(0, round(p.margin - (p.fundingPaid || 0) + movePnl(p, exitPrice) - exitFee));
-  const profitLoss = round(returned - p.margin - (p.entryFee || 0));
+  const profitLoss = round((p.realizedPnl || 0) + returned - p.margin - (p.entryFee || 0));
   const closed = await FuturesPosition.findOneAndUpdate(
     { _id: p._id, status: "open" },
-    { $set: { status: "closed", exitPrice, exitSource: q.source, exitFee, profitLoss, closeReason: reason, closedAt: new Date() } },
+    { $inc: { exitFee }, $set: { status: "closed", exitPrice, exitSource: q.source, profitLoss, closeReason: reason, closedAt: new Date() } },
     { new: true }
   );
   if (!closed) return null;
   if (returned > 0) await FuturesAccount.updateOne({ user: p.user }, { $inc: { balance: returned } });
   return closed;
+}
+
+/**
+ * Close part of a position at the exit-side price. The part takes its share of the margin, opening
+ * fee and funding with it, so the rest keeps the same leverage and liquidation price.
+ */
+async function closePart(p, q, fraction) {
+  const part = roundQty(p.quantity * fraction);
+  const ratio = part / p.quantity;
+  const marginShare = round(p.margin * ratio);
+  if (marginShare < FUTURES_MIN_MARGIN || p.margin - marginShare < FUTURES_MIN_MARGIN)
+    throw fail(400, `Both the part you close and the part left open need at least $${FUTURES_MIN_MARGIN} of margin`);
+  const price = exitSide(p, q);
+  const fee = round(part * price * FUTURES_FEE);
+  const entryFeeShare = round((p.entryFee || 0) * ratio);
+  const fundingShare = round((p.fundingPaid || 0) * ratio);
+  const returned = Math.max(0, round(marginShare - fundingShare + movePnl({ ...p, quantity: part }, price) - fee));
+  const profitLoss = round(returned - marginShare - entryFeeShare);
+  const updated = await FuturesPosition.findOneAndUpdate(
+    { _id: p._id, status: "open", quantity: p.quantity },
+    {
+      $set: {
+        quantity: roundQty(p.quantity - part),
+        margin: round(p.margin - marginShare),
+        entryFee: round((p.entryFee || 0) - entryFeeShare),
+        fundingPaid: round((p.fundingPaid || 0) - fundingShare),
+        initialQuantity: p.initialQuantity ?? p.quantity,
+        initialMargin: p.initialMargin ?? p.margin,
+      },
+      $inc: { realizedPnl: profitLoss, exitFee: fee },
+      $push: { partials: { quantity: part, price, fee, entryFeeShare, fundingShare, profitLoss, at: new Date() } },
+    },
+    { new: true }
+  );
+  if (!updated) throw fail(409, "This position changed: refresh and try again");
+  if (returned > 0) await FuturesAccount.updateOne({ user: p.user }, { $inc: { balance: returned } });
+  return updated;
 }
 
 /**
@@ -150,6 +199,7 @@ export async function placeFuturesOrder(userId, body = {}) {
   if (!Number.isFinite(margin) || margin < FUTURES_MIN_MARGIN) throw fail(400, `The smallest margin is $${FUTURES_MIN_MARGIN}`);
   const stopLoss = level(body.stopLoss, "stop-loss");
   const takeProfit = level(body.takeProfit, "take-profit");
+  const trailPct = trailOf(body.trailPct);
   const note = text(body.note, 1000);
   if ((await openCount(userId)) >= FUTURES_MAX_OPEN) throw fail(409, `You can have up to ${FUTURES_MAX_OPEN} open positions and orders. Close or cancel one first.`);
 
@@ -163,17 +213,20 @@ export async function placeFuturesOrder(userId, body = {}) {
     if (side === "long" && price >= q.ask) throw fail(400, "A long limit at or above the market price fills straight away: use a market order");
     if (side === "short" && price <= q.bid) throw fail(400, "A short limit at or below the market price fills straight away: use a market order");
   }
-  checkLevels({ side, leverage, margin, quantity: (margin * leverage) / price, entryPrice: price, fundingPaid: 0 }, { stopLoss, takeProfit }, price);
+  const draft = { side, leverage, margin, quantity: (margin * leverage) / price, entryPrice: price, fundingPaid: 0 };
+  // A trailing stop starts its distance from the price the position opens at.
+  const stop = trailPct ? trailedStop(draft, stopLoss, price, trailPct) : stopLoss;
+  checkLevels(draft, { stopLoss: stop, takeProfit }, price);
 
   const account = await futuresAccount(userId);
   const updated = await FuturesAccount.findOneAndUpdate({ _id: account._id, balance: { $gte: cost } }, { $inc: { balance: -cost } }, { new: true });
   if (!updated) throw fail(400, "That's more than your futures balance (including the 0.05% fee)");
   try {
     if (type === "market") {
-      const position = await openPosition({ userId, symbol, side, leverage, margin, price, stopLoss, takeProfit, note, source: q.source });
+      const position = await openPosition({ userId, symbol, side, leverage, margin, price, stopLoss: stop, takeProfit, note, source: q.source, trailPct, trailPeak: trailPct ? price : null });
       return { position, balance: round(updated.balance) };
     }
-    const order = await FuturesOrder.create({ user: userId, pair: symbol, side, leverage, limitPrice: price, margin, reserved: cost, stopLoss, takeProfit, note, status: "open" });
+    const order = await FuturesOrder.create({ user: userId, pair: symbol, side, leverage, limitPrice: price, margin, reserved: cost, stopLoss, takeProfit, trailPct, note, status: "open" });
     return { order, balance: round(updated.balance) };
   } catch (err) {
     await FuturesAccount.updateOne({ _id: account._id }, { $inc: { balance: cost } });
@@ -204,8 +257,10 @@ async function fillOrder(order, q) {
     leverage: order.leverage,
     margin: order.margin,
     price,
-    stopLoss: order.stopLoss,
+    stopLoss: order.trailPct ? trailedStop(order, order.stopLoss, price, order.trailPct) : order.stopLoss,
     takeProfit: order.takeProfit,
+    trailPct: order.trailPct || null,
+    trailPeak: order.trailPct ? price : null,
     note: order.note,
     order: order._id,
     source: q.source,
@@ -221,10 +276,10 @@ export function triggerOf(p, q) {
   if (isLiquidated(p, q.price)) return "liquidation";
   const exit = exitSide(p, q);
   if (p.side === "long") {
-    if (p.stopLoss != null && exit <= p.stopLoss) return "stop-loss";
+    if (p.stopLoss != null && exit <= p.stopLoss) return p.trailPct ? "trailing-stop" : "stop-loss";
     if (p.takeProfit != null && exit >= p.takeProfit) return "take-profit";
   } else {
-    if (p.stopLoss != null && exit >= p.stopLoss) return "stop-loss";
+    if (p.stopLoss != null && exit >= p.stopLoss) return p.trailPct ? "trailing-stop" : "stop-loss";
     if (p.takeProfit != null && exit <= p.takeProfit) return "take-profit";
   }
   return null;
@@ -242,6 +297,12 @@ export async function checkFuturesTriggers() {
     const live = prices[p.pair];
     if (!live) continue;
     const q = { ...sides(p.pair, live.price), source: live.source };
+    const exit = exitSide(p, q);
+    if (p.trailPct && newPeak(p, exit)) {
+      const stopLoss = trailedStop(p, p.stopLoss, exit, p.trailPct);
+      await FuturesPosition.updateOne({ _id: p._id, status: "open" }, { $set: { trailPeak: exit, stopLoss } });
+      Object.assign(p, { trailPeak: exit, stopLoss });
+    }
     const reason = triggerOf(p, q);
     if (reason && (await closePosition(p, q, reason))) reason === "liquidation" ? liquidated++ : closed++;
   }
@@ -324,13 +385,18 @@ export async function myFuturesOrders(userId) {
   return { orders: await FuturesOrder.find({ user: userId }).sort({ createdAt: -1 }).limit(100) };
 }
 
-export async function closeFuturesPosition(userId, id) {
+/** Close a position, or with `percent` (1-99) only that share of it. */
+export async function closeFuturesPosition(userId, id, { percent } = {}) {
   if (!isId(id)) throw fail(404, "Position not found");
   const p = await FuturesPosition.findOne({ _id: id, user: userId }).lean();
   if (!p) throw fail(404, "Position not found");
+  const fraction = percent === undefined || percent === null || percent === "" || Number(percent) === 100 ? null : partOf(percent);
+  if (fraction && p.status !== "open") throw fail(409, "Only open positions can be partly closed");
   if (p.status === "open") {
     const q = await quote(p.pair);
-    await closePosition(p, q, isLiquidated(p, q.price) ? "liquidation" : "manual");
+    if (isLiquidated(p, q.price)) await closePosition(p, q, "liquidation");
+    else if (fraction) await closePart(p, q, fraction);
+    else await closePosition(p, q, "manual");
   }
   const account = await futuresAccount(userId);
   return { position: withLiquidation(await FuturesPosition.findById(p._id).lean()), balance: round(account.balance) };
@@ -344,11 +410,17 @@ export async function updateFuturesPosition(userId, id, body = {}) {
   const set = {};
   if (body.note !== undefined) set.note = text(body.note, 1000);
   if (body.review !== undefined) set.review = text(body.review, 1000);
-  if (body.stopLoss !== undefined || body.takeProfit !== undefined) {
+  if (body.stopLoss !== undefined || body.takeProfit !== undefined || body.trailPct !== undefined) {
     if (p.status !== "open") throw fail(409, "Only open positions have a stop-loss and take-profit");
     const q = await quote(p.pair);
-    const stopLoss = body.stopLoss !== undefined ? level(body.stopLoss, "stop-loss") : p.stopLoss;
+    let stopLoss = body.stopLoss !== undefined ? level(body.stopLoss, "stop-loss") : p.stopLoss;
     const takeProfit = body.takeProfit !== undefined ? level(body.takeProfit, "take-profit") : p.takeProfit;
+    if (body.trailPct !== undefined) {
+      const trailPct = trailOf(body.trailPct);
+      set.trailPct = trailPct;
+      set.trailPeak = trailPct ? exitSide(p, q) : null;
+      if (trailPct) stopLoss = trailedStop(p, stopLoss, exitSide(p, q), trailPct);
+    }
     checkLevels(p, { stopLoss, takeProfit }, exitSide(p, q));
     set.stopLoss = stopLoss;
     set.takeProfit = takeProfit;
@@ -379,7 +451,7 @@ export async function futuresStats(userId) {
     stats: {
       ...statsOf(closed, account.size),
       liquidations: closed.filter((p) => p.closeReason === "liquidation").length,
-      fundingPaid: round(closed.reduce((s, p) => s + (p.fundingPaid || 0), 0)),
+      fundingPaid: round(closed.reduce((s, p) => s + (p.fundingPaid || 0) + (p.partials || []).reduce((a, x) => a + (x.fundingShare || 0), 0), 0)),
       longs: closed.filter((p) => p.side === "long").length,
       shorts: closed.filter((p) => p.side === "short").length,
     },

@@ -5,6 +5,20 @@
 // and the opening fee. A liquidated position loses its whole margin.
 import mongoose from "mongoose";
 
+// One partial close: part of a position sold or closed while the rest stays open.
+const partialSchema = new mongoose.Schema(
+  {
+    quantity: Number,
+    price: Number,
+    fee: Number, // closing fee on this part
+    entryFeeShare: Number, // this part's share of the opening fee
+    fundingShare: Number, // futures: this part's share of the funding paid
+    profitLoss: Number, // this part's result after fees
+    at: Date,
+  },
+  { _id: false }
+);
+
 const futuresPositionSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
@@ -26,7 +40,16 @@ const futuresPositionSchema = new mongoose.Schema(
     exitPrice: { type: Number },
     exitSource: { type: String },
     profitLoss: { type: Number, default: 0 },
-    closeReason: { type: String, enum: ["manual", "stop-loss", "take-profit", "liquidation", null], default: null },
+    closeReason: { type: String, enum: ["manual", "stop-loss", "trailing-stop", "take-profit", "liquidation", null], default: null },
+    // Trailing stop: follows the best close price by `trailPct` (longs: up only; shorts: down only).
+    trailPct: { type: Number, default: null },
+    trailPeak: { type: Number, default: null },
+    // Partial closes: margin, quantity, entryFee and fundingPaid are what's still open;
+    // profitLoss at the final close includes realizedPnl from the parts closed before.
+    partials: { type: [partialSchema], default: [] },
+    realizedPnl: { type: Number, default: 0 },
+    initialQuantity: { type: Number },
+    initialMargin: { type: Number },
     closedAt: { type: Date },
     order: { type: mongoose.Schema.Types.ObjectId, ref: "FuturesOrder" },
     note: { type: String, maxlength: 1000, default: "" },

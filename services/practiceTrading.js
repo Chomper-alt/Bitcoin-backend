@@ -16,7 +16,7 @@ import FuturesPosition from "../models/FuturesPosition.js";
 import MentorshipEnrolment from "../models/MentorshipEnrolment.js";
 import HpdmProgram from "../models/HpdmProgram.js";
 import { getLivePrice, getLivePrices, isSupportedPair, normalizeSymbol } from "../utils/marketPrice.js";
-import { MAX_OPEN, MIN_ORDER_USD, PRACTICE_FEE, PRACTICE_PAIRS } from "../config/practiceConfig.js";
+import { MAX_OPEN, MIN_ORDER_USD, PRACTICE_FEE, PRACTICE_PAIRS, TRAIL_MAX, TRAIL_MIN } from "../config/practiceConfig.js";
 
 export const PRACTICE_SIZES = [1000, 10000, 100000, 500000];
 export const DEFAULT_SIZE = 10000;
@@ -99,6 +99,21 @@ function checkLevels({ stopLoss, takeProfit }, entry) {
   if (takeProfit != null && !(takeProfit > entry)) throw fail(400, "Your take-profit must be above the buy price");
 }
 
+/** Trailing-stop distance from the member, in percent (2 = 2%); returns a fraction or null. */
+export const trailOf = (v) => {
+  if (v === undefined || v === null || v === "") return null;
+  const n = Number(v) / 100;
+  if (!Number.isFinite(n) || n < TRAIL_MIN || n > TRAIL_MAX) throw fail(400, `Choose a trailing distance from ${TRAIL_MIN * 100}% to ${TRAIL_MAX * 100}%`);
+  return n;
+};
+
+/** Share of a position to close, from a percentage (1-99); returns a fraction. */
+export const partOf = (v) => {
+  const n = Number(v);
+  if (!Number.isFinite(n) || n <= 0 || n >= 100) throw fail(400, "Choose a part to close between 1% and 99%, or close the whole position");
+  return n / 100;
+};
+
 export const level = (v, label) => {
   if (v === undefined || v === null || v === "") return null;
   const n = Number(v);
@@ -106,7 +121,7 @@ export const level = (v, label) => {
   return n;
 };
 
-async function openPosition({ userId, symbol, amountUsd, price, stopLoss, takeProfit, note, order = null, source }) {
+async function openPosition({ userId, symbol, amountUsd, price, stopLoss, takeProfit, note, order = null, source, trailPct = null, trailPeak = null }) {
   const account = await practiceAccount(userId);
   const quantity = roundQty(amountUsd / price);
   const entryFee = round(amountUsd * PRACTICE_FEE);
@@ -123,25 +138,30 @@ async function openPosition({ userId, symbol, amountUsd, price, stopLoss, takePr
     entryFee,
     stopLoss,
     takeProfit,
+    trailPct,
+    trailPeak,
     note,
     order,
     status: "open",
   });
 }
 
+/** A trailing stop's level at this sell price: the given distance below it, never below `stop`. */
+const trailedStop = (stop, bid, pct) => Math.max(stop ?? 0, bid * (1 - pct)) || null;
+
 /** Sell a spot position at the sell price; returns the closed trade, or null if it was already closed. */
 async function closePosition(trade, q, reason) {
   const value = trade.quantity * q.bid;
   const exitFee = round(value * PRACTICE_FEE);
-  const profitLoss = round(value - exitFee - trade.capital - (trade.entryFee || 0));
+  const profitLoss = round((trade.realizedPnl || 0) + value - exitFee - trade.capital - (trade.entryFee || 0));
   const closed = await PracticeTrade.findOneAndUpdate(
     { _id: trade._id, status: "open" },
     {
+      $inc: { exitFee },
       $set: {
         status: "closed",
         closePrice: q.bid,
         closePriceSource: q.source,
-        exitFee,
         profitLoss,
         result: profitLoss > 0 ? "WIN" : "LOSS",
         closeReason: reason,
@@ -153,6 +173,39 @@ async function closePosition(trade, q, reason) {
   if (!closed) return null;
   await PracticeAccount.updateOne({ user: trade.user }, { $inc: { balance: round(value - exitFee) } });
   return closed;
+}
+
+/**
+ * Sell part of a spot position at the sell price. The rest stays open with its stop and target;
+ * the part's result is kept on the trade and added to its final result.
+ */
+async function closePart(trade, q, fraction) {
+  const part = roundQty(trade.quantity * fraction);
+  const ratio = part / trade.quantity;
+  const value = part * q.bid;
+  const costShare = round(trade.capital * ratio);
+  if (value < MIN_ORDER_USD || (trade.quantity - part) * q.bid < MIN_ORDER_USD) throw fail(400, `Both the part you close and the part left open must be worth at least $${MIN_ORDER_USD}`);
+  const fee = round(value * PRACTICE_FEE);
+  const entryFeeShare = round((trade.entryFee || 0) * ratio);
+  const profitLoss = round(value - fee - costShare - entryFeeShare);
+  const updated = await PracticeTrade.findOneAndUpdate(
+    { _id: trade._id, status: "open", quantity: trade.quantity },
+    {
+      $set: {
+        quantity: roundQty(trade.quantity - part),
+        capital: round(trade.capital - costShare),
+        entryFee: round((trade.entryFee || 0) - entryFeeShare),
+        initialQuantity: trade.initialQuantity ?? trade.quantity,
+        initialCapital: trade.initialCapital ?? trade.capital,
+      },
+      $inc: { realizedPnl: profitLoss, exitFee: fee },
+      $push: { partials: { quantity: part, price: q.bid, fee, entryFeeShare, profitLoss, at: new Date() } },
+    },
+    { new: true }
+  );
+  if (!updated) throw fail(409, "This position changed: refresh and try again");
+  await PracticeAccount.updateOne({ user: trade.user }, { $inc: { balance: round(value - fee) } });
+  return updated;
 }
 
 // ---------- Orders ----------
@@ -167,6 +220,7 @@ export async function placeOrder(userId, body = {}) {
   if (!Number.isFinite(amountUsd) || amountUsd < MIN_ORDER_USD) throw fail(400, `The smallest order is $${MIN_ORDER_USD}`);
   const stopLoss = level(body.stopLoss, "stop-loss");
   const takeProfit = level(body.takeProfit, "take-profit");
+  const trailPct = trailOf(body.trailPct);
   const note = text(body.note, 1000);
   await settleExpired(userId);
   if ((await openCount(userId)) >= MAX_OPEN) throw fail(409, `You can have up to ${MAX_OPEN} open positions and orders. Close or cancel one first.`);
@@ -176,11 +230,12 @@ export async function placeOrder(userId, body = {}) {
   const cost = round(amount + amount * PRACTICE_FEE);
 
   if (type === "market") {
-    checkLevels({ stopLoss, takeProfit }, q.ask);
+    const stop = trailPct ? trailedStop(stopLoss, q.bid, trailPct) : stopLoss;
+    checkLevels({ stopLoss: stop, takeProfit }, q.ask);
     const updated = await PracticeAccount.findOneAndUpdate({ user: userId, balance: { $gte: cost } }, { $inc: { balance: -cost } }, { new: true });
     if (!updated) throw fail(400, "That's more than your practice balance (including the 0.1% fee)");
     try {
-      const trade = await openPosition({ userId, symbol, amountUsd: amount, price: q.ask, stopLoss, takeProfit, note, source: q.source });
+      const trade = await openPosition({ userId, symbol, amountUsd: amount, price: q.ask, stopLoss: stop, takeProfit, note, source: q.source, trailPct, trailPeak: trailPct ? q.bid : null });
       return { trade, balance: round(updated.balance) };
     } catch (err) {
       await PracticeAccount.updateOne({ user: userId }, { $inc: { balance: cost } });
@@ -195,7 +250,7 @@ export async function placeOrder(userId, body = {}) {
   const updated = await PracticeAccount.findOneAndUpdate({ user: userId, balance: { $gte: cost } }, { $inc: { balance: -cost } }, { new: true });
   if (!updated) throw fail(400, "That's more than your practice balance (including the 0.1% fee)");
   try {
-    const order = await PracticeOrder.create({ user: userId, pair: symbol, limitPrice, amountUsd: amount, reserved: cost, stopLoss, takeProfit, note, status: "open" });
+    const order = await PracticeOrder.create({ user: userId, pair: symbol, limitPrice, amountUsd: amount, reserved: cost, stopLoss, takeProfit, trailPct, note, status: "open" });
     return { order, balance: round(updated.balance) };
   } catch (err) {
     await PracticeAccount.updateOne({ user: userId }, { $inc: { balance: cost } });
@@ -218,6 +273,7 @@ export async function cancelOrder(userId, orderId, reason = "Cancelled") {
 /** Fill a limit order at its limit price or better. Returns the new position, or null if it was no longer open. */
 async function fillOrder(order, q) {
   const price = Math.min(q.ask, order.limitPrice);
+  const bidAtFill = price * (q.bid / q.ask);
   const claimed = await PracticeOrder.findOneAndUpdate({ _id: order._id, status: "open" }, { $set: { status: "filled", filledAt: new Date() } }, { new: true });
   if (!claimed) return null;
   const trade = await openPosition({
@@ -225,8 +281,10 @@ async function fillOrder(order, q) {
     symbol: order.pair,
     amountUsd: order.amountUsd,
     price,
-    stopLoss: order.stopLoss,
+    stopLoss: order.trailPct ? trailedStop(order.stopLoss, bidAtFill, order.trailPct) : order.stopLoss,
     takeProfit: order.takeProfit,
+    trailPct: order.trailPct || null,
+    trailPeak: order.trailPct ? bidAtFill : null,
     note: order.note,
     order: order._id,
     source: q.source,
@@ -256,7 +314,13 @@ export async function checkTriggers() {
     const live = prices[p.pair];
     if (!live) continue;
     const q = { ...sides(p.pair, live.price), source: live.source };
-    const reason = p.stopLoss != null && q.bid <= p.stopLoss ? "stop-loss" : p.takeProfit != null && q.bid >= p.takeProfit ? "take-profit" : null;
+    if (p.trailPct && q.bid > (p.trailPeak || 0)) {
+      const stopLoss = trailedStop(p.stopLoss, q.bid, p.trailPct);
+      await PracticeTrade.updateOne({ _id: p._id, status: "open" }, { $set: { trailPeak: q.bid, stopLoss } });
+      Object.assign(p, { trailPeak: q.bid, stopLoss });
+    }
+    const stopped = p.stopLoss != null && q.bid <= p.stopLoss;
+    const reason = stopped ? (p.trailPct ? "trailing-stop" : "stop-loss") : p.takeProfit != null && q.bid >= p.takeProfit ? "take-profit" : null;
     if (reason && (await closePosition(p, q, reason))) closed++;
   }
   for (const o of orders) {
@@ -329,11 +393,15 @@ export async function startTrade() {
   throw fail(410, "Practice trading has been upgraded. Refresh the page, or update the app, to use the new terminal.");
 }
 
-export async function closeTrade(userId, tradeId) {
+/** Sell a position, or with `percent` (1-99) only that share of it. */
+export async function closeTrade(userId, tradeId, { percent } = {}) {
   const trade = await PracticeTrade.findOne({ _id: tradeId, user: userId });
   if (!trade) throw fail(404, "Trade not found");
+  const fraction = percent === undefined || percent === null || percent === "" || Number(percent) === 100 ? null : partOf(percent);
+  if (fraction && (trade.status !== "open" || trade.kind !== "spot")) throw fail(409, "Only open positions can be partly closed");
   if (trade.status === "open") {
-    if (trade.kind === "spot") await closePosition(trade, await quote(trade.pair), "manual");
+    if (fraction) await closePart(trade, await quote(trade.pair), fraction);
+    else if (trade.kind === "spot") await closePosition(trade, await quote(trade.pair), "manual");
     else await settleTimed(trade, await getLivePrice(trade.pair));
   }
   const account = await practiceAccount(userId);
@@ -348,11 +416,17 @@ export async function updateTrade(userId, tradeId, body = {}) {
   const set = {};
   if (body.note !== undefined) set.note = text(body.note, 1000);
   if (body.review !== undefined) set.review = text(body.review, 1000);
-  if (body.stopLoss !== undefined || body.takeProfit !== undefined) {
+  if (body.stopLoss !== undefined || body.takeProfit !== undefined || body.trailPct !== undefined) {
     if (trade.status !== "open" || trade.kind !== "spot") throw fail(409, "Only open positions have a stop-loss and take-profit");
     const q = await quote(trade.pair);
-    const stopLoss = body.stopLoss !== undefined ? level(body.stopLoss, "stop-loss") : trade.stopLoss;
+    let stopLoss = body.stopLoss !== undefined ? level(body.stopLoss, "stop-loss") : trade.stopLoss;
     const takeProfit = body.takeProfit !== undefined ? level(body.takeProfit, "take-profit") : trade.takeProfit;
+    if (body.trailPct !== undefined) {
+      const trailPct = trailOf(body.trailPct);
+      set.trailPct = trailPct;
+      set.trailPeak = trailPct ? q.bid : null;
+      if (trailPct) stopLoss = trailedStop(stopLoss, q.bid, trailPct);
+    }
     if (stopLoss != null && !(stopLoss < q.bid)) throw fail(400, "Your stop-loss must be below the current sell price");
     if (takeProfit != null && !(takeProfit > q.bid)) throw fail(400, "Your take-profit must be above the current sell price");
     set.stopLoss = stopLoss;
@@ -391,7 +465,7 @@ export function statsOf(closed, startBalance) {
     expectancy: closed.length ? round(sum(closed) / closed.length) : null,
     profitFactor: grossLoss ? Math.round((grossWin / grossLoss) * 100) / 100 : null,
     netProfit: round(sum(closed)),
-    feesPaid: round(closed.reduce((s, t) => s + (t.entryFee || 0) + (t.exitFee || 0), 0)),
+    feesPaid: round(closed.reduce((s, t) => s + (t.entryFee || 0) + (t.exitFee || 0) + (t.partials || []).reduce((a, x) => a + (x.entryFeeShare || 0), 0), 0)),
     maxDrawdownPct: Math.round(maxDrawdown * 1000) / 10,
     best: closed.length ? round(Math.max(...closed.map((t) => t.profitLoss || 0))) : null,
     worst: closed.length ? round(Math.min(...closed.map((t) => t.profitLoss || 0))) : null,

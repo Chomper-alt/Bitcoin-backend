@@ -24,3 +24,7 @@ export const PRACTICE_PAIRS = {
   DOTUSDT: { label: "DOT/USDT", name: "Polkadot", spread: 0.0005 },
   LTCUSDT: { label: "LTC/USDT", name: "Litecoin", spread: 0.0004 },
 };
+
+// Trailing stops: the distance the stop follows the price by, as a share of the price.
+export const TRAIL_MIN = 0.001; // 0.1%
+export const TRAIL_MAX = 0.2; // 20%
