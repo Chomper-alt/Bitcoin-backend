@@ -7,6 +7,20 @@
 //     ended. They stay in members' history and still count towards mentorship and VIP.
 import mongoose from "mongoose";
 
+// One partial close: part of a position sold or closed while the rest stays open.
+const partialSchema = new mongoose.Schema(
+  {
+    quantity: Number,
+    price: Number,
+    fee: Number, // closing fee on this part
+    entryFeeShare: Number, // this part's share of the opening fee
+    fundingShare: Number, // futures: this part's share of the funding paid
+    profitLoss: Number, // this part's result after fees
+    at: Date,
+  },
+  { _id: false }
+);
+
 const practiceTradeSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
@@ -30,7 +44,16 @@ const practiceTradeSchema = new mongoose.Schema(
     exitFee: { type: Number, default: 0 },
     stopLoss: { type: Number, default: null },
     takeProfit: { type: Number, default: null },
-    closeReason: { type: String, enum: ["manual", "stop-loss", "take-profit", null], default: null },
+    closeReason: { type: String, enum: ["manual", "stop-loss", "trailing-stop", "take-profit", null], default: null },
+    // Trailing stop: the stop follows the best sell price by `trailPct` (0.02 = 2%), only upwards.
+    trailPct: { type: Number, default: null },
+    trailPeak: { type: Number, default: null },
+    // Partial closes: quantity, capital and entryFee are what's still open; profitLoss at the
+    // final close includes realizedPnl from the parts closed before.
+    partials: { type: [partialSchema], default: [] },
+    realizedPnl: { type: Number, default: 0 },
+    initialQuantity: { type: Number },
+    initialCapital: { type: Number },
     order: { type: mongoose.Schema.Types.ObjectId, ref: "PracticeOrder" }, // the limit order it came from
     note: { type: String, maxlength: 1000, default: "" }, // journal: why I took this trade
     review: { type: String, maxlength: 1000, default: "" }, // journal: what happened, what I learned

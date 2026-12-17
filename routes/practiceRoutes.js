@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 import { protect } from "../middleware/authMiddleware.js";
 import * as p from "../services/practiceTrading.js";
 import * as f from "../services/futuresTrading.js";
+import { getCandles } from "../utils/candles.js";
 
 const router = express.Router();
 router.use(protect);
@@ -25,6 +26,7 @@ const checkId = (id) => {
 router.get("/account", handle((req) => p.accountView(req.user._id)));
 router.post("/account/reset", handle((req) => p.resetAccount(req.user._id, req.body?.size)));
 router.get("/quotes", handle((req) => p.quotes(req.query.pairs)));
+router.get("/candles", handle((req) => getCandles(req.query.pair, req.query.interval)));
 router.get("/stats", handle((req) => p.practiceStats(req.user._id)));
 router.get("/summary", handle((req) => p.practiceSummary(req.user._id)));
 
@@ -35,7 +37,7 @@ router.put(
   "/trades/:id/close",
   handle((req) => {
     checkId(req.params.id);
-    return p.closeTrade(req.user._id, req.params.id);
+    return p.closeTrade(req.user._id, req.params.id, { percent: req.body?.percent });
   })
 );
 
@@ -49,7 +51,7 @@ router.post("/futures/account/reset", handle((req) => f.resetFuturesAccount(req.
 router.get("/futures/stats", handle((req) => f.futuresStats(req.user._id)));
 router.get("/futures/positions", handle((req) => f.myPositions(req.user._id)));
 router.put("/futures/positions/:id", handle((req) => f.updateFuturesPosition(req.user._id, req.params.id, req.body)));
-router.put("/futures/positions/:id/close", handle((req) => f.closeFuturesPosition(req.user._id, req.params.id)));
+router.put("/futures/positions/:id/close", handle((req) => f.closeFuturesPosition(req.user._id, req.params.id, { percent: req.body?.percent })));
 router.get("/futures/orders", handle((req) => f.myFuturesOrders(req.user._id)));
 router.post("/futures/orders", handle((req) => f.placeFuturesOrder(req.user._id, req.body)));
 router.post("/futures/orders/:id/cancel", handle((req) => f.cancelFuturesOrder(req.user._id, req.params.id)));

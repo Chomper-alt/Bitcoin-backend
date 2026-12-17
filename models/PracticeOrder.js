@@ -14,6 +14,7 @@ const practiceOrderSchema = new mongoose.Schema(
     reserved: { type: Number, required: true }, // set aside from the balance: amount + fee
     stopLoss: { type: Number, default: null },
     takeProfit: { type: Number, default: null },
+    trailPct: { type: Number, default: null }, // trailing stop once filled
     note: { type: String, maxlength: 1000, default: "" },
     status: { type: String, enum: ["open", "filled", "cancelled"], default: "open" },
     trade: { type: mongoose.Schema.Types.ObjectId, ref: "PracticeTrade" },

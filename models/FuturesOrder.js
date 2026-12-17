@@ -14,6 +14,7 @@ const futuresOrderSchema = new mongoose.Schema(
     reserved: { type: Number, required: true }, // margin + opening fee at the limit price
     stopLoss: { type: Number, default: null },
     takeProfit: { type: Number, default: null },
+    trailPct: { type: Number, default: null }, // trailing stop once filled
     note: { type: String, maxlength: 1000, default: "" },
     status: { type: String, enum: ["open", "filled", "cancelled"], default: "open" },
     position: { type: mongoose.Schema.Types.ObjectId, ref: "FuturesPosition" },
