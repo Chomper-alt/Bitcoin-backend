@@ -7,7 +7,7 @@
 import axios from "axios";
 import mongoose from "mongoose";
 import ReplaySession from "../models/ReplaySession.js";
-import { ownedItems } from "./shop.js";
+import { ownsItem } from "./shop.js";
 import { SHOP_ITEMS } from "../config/shopConfig.js";
 import { PRACTICE_PAIRS } from "../config/practiceConfig.js";
 import { FUTURES_FEE, MAX_LEVERAGE } from "../config/futuresConfig.js";
@@ -20,10 +20,7 @@ const DAY = 86400000;
 const TIMEOUT_MS = 8000;
 
 /** Whether this member can use Market Replay: they bought it, or they're an admin. */
-export async function ownsReplay(user) {
-  if (user?.role === "admin") return true;
-  return Boolean((await ownedItems(user._id))[REPLAY_ITEM]);
-}
+export const ownsReplay = (user) => ownsItem(user, REPLAY_ITEM);
 
 async function requireReplay(user) {
   if (!(await ownsReplay(user))) throw fail(403, "Market Replay is a Shop tool. Buy it in the Shop to replay past market days.");

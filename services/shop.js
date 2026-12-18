@@ -49,6 +49,11 @@ export async function ownedItems(userId) {
   return out;
 }
 
+/** Whether this member can use a Shop tool: they bought it, or they're an admin. */
+export async function ownsItem(user, itemId) {
+  return user?.role === "admin" || Boolean((await ownedItems(user._id))[itemId]);
+}
+
 /** When the member's EXP boost started, or null. */
 export async function xpBoostSince(userId) {
   return (await ownedItems(userId))["xp-boost"] || null;
