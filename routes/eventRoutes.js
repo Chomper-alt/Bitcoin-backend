@@ -19,6 +19,7 @@ const handle = (fn) => async (req, res) => {
 
 router.get("/", handle((req) => ev.listEvents(req.user, { kind: req.query.kind })));
 router.get("/:slug", handle((req) => ev.getEvent(req.user, req.params.slug)));
+router.post("/:slug/join", handle((req) => ev.joinClass(req.user, req.params.slug, req.body)));
 router.put("/passes/:id/travel", handle((req) => ev.saveTravel(req.user, req.params.id, req.body)));
 
 // Mounted at /api/events/admin (before /api/events, so "admin" isn't read as an event slug).

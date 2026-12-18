@@ -1,5 +1,6 @@
 // services/shop.js
-// The shop: an EXP boost and app themes, paid with a Bitcoin invoice and owned once paid.
+// The shop: an EXP boost, app themes and weekend class tickets, paid with a Bitcoin invoice.
+// Boosts and themes are owned once paid; tickets are kept until used to join a class.
 // What a member owns is worked out from their paid shop invoices on the current network, so
 // nothing can be granted by hand and test-network purchases don't carry over to the live site.
 import AcademyInvoice from "../models/AcademyInvoice.js";
@@ -7,6 +8,7 @@ import { academySettings } from "../config/academyConfig.js";
 import { SHOP_ITEMS, SHOP_TERMS, XP_BOOST_MULTIPLIER } from "../config/shopConfig.js";
 import { canCheckout, createInvoice, currentInvoice, onInvoicePaid } from "./academyPayments.js";
 import { deliverPasses, isPassItem, priceCartPasses } from "./events.js";
+import { MAX_TICKETS, isTicketItem, priceCartTickets, ticketBalance, ticketCatalog } from "./classTickets.js";
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
@@ -67,6 +69,7 @@ export async function shopHome(user) {
     terms: SHOP_TERMS,
     payments: { open: settings.enabled && canCheckout(user, settings), testMode: settings.testMode },
     invoice: await currentInvoice(user._id, { product: "shop" }),
+    tickets: { types: ticketCatalog(), balance: await ticketBalance(user._id), maxPerOrder: MAX_TICKETS },
   };
 }
 
@@ -77,14 +80,14 @@ export async function buy(user, body = {}) {
   const ids = Array.isArray(body.items) ? body.items : body.item ? [body.item] : [];
   if (!ids.length) throw fail(400, "Your cart is empty");
   if (ids.length > MAX_CART || new Set(ids).size !== ids.length) throw fail(400, "Each item can be in your cart once");
-  const shopIds = ids.filter((id) => !isNftItem(id) && !isPassItem(id));
+  const shopIds = ids.filter((id) => !isNftItem(id) && !isPassItem(id) && !isTicketItem(id));
   const items = shopIds.map((id) => SHOP_ITEMS[id]);
   if (items.some((i) => !i)) throw fail(400, "Choose items from the shop");
   const owned = await ownedItems(user._id);
   const already = items.filter((i) => owned[i.id]);
   if (already.length) throw fail(409, `You already own the ${already.map((i) => i.label).join(", ")}`);
   if (ids.some(isNftItem)) throw fail(400, "Collectibles are no longer sold. Remove them from your cart.");
-  const collectibles = await priceCartPasses(user, ids.filter(isPassItem));
+  const collectibles = [...(await priceCartPasses(user, ids.filter(isPassItem))), ...priceCartTickets(ids.filter(isTicketItem))];
   // Same order every time, so the same cart finds the same unpaid invoice.
   const sorted = [...Object.keys(SHOP_ITEMS).filter((id) => shopIds.includes(id)), ...collectibles.map((c) => c.id).sort()];
   const list = [...Object.keys(SHOP_ITEMS).filter((id) => shopIds.includes(id)).map((id) => SHOP_ITEMS[id]), ...collectibles.sort((a, b) => (a.id < b.id ? -1 : 1))];

@@ -11,6 +11,8 @@ const passSchema = new mongoose.Schema(
     invoice: { type: mongoose.Schema.Types.ObjectId, ref: "AcademyInvoice" },
     priceUsd: { type: Number },
     status: { type: String, enum: ["active", "refunded"], default: "active" },
+    // Weekend classes: made by using a class ticket when joining (no invoice of its own).
+    viaTicket: { type: Boolean, default: false },
     // Travel packs: what the owners need to book flights and the hotel. No passport numbers.
     travel: {
       fullName: { type: String, maxlength: 120 },
