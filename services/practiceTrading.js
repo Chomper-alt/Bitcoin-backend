@@ -503,7 +503,8 @@ export async function studentJournal(mentor, studentId) {
   if (!validId(studentId)) throw fail(404, "Student not found");
   const teaches =
     (await MentorshipEnrolment.exists({ mentor: mentor._id, student: studentId, status: { $in: ["planning", "proposed", "awaiting-payment", "active", "ended"] } })) ||
-    (await HpdmProgram.exists({ "review.mentor": mentor._id, student: studentId }));
+    (await HpdmProgram.exists({ "review.mentor": mentor._id, student: studentId })) ||
+    (await (await import("./family.js")).mentorTeachesMember(mentor._id, studentId));
   if (!teaches) throw fail(404, "Student not found");
   const { futuresStats } = await import("./futuresTrading.js");
   const [{ stats, since, size }, futures, trades, positions] = await Promise.all([

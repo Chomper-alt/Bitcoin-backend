@@ -82,6 +82,9 @@ export async function myMentorship(user) {
     recordLevel: recordLevel(user.mentorship),
     rulesPending: Boolean(user.mentorship?.rulesPending),
     suspended: Boolean(user.mentorship?.suspended),
+    // Business sign-ups are mentor applicants: they must connect a read-only exchange key.
+    business: user.accountType === "business",
+    keyRequired: user.accountType === "business",
     application: application ? applicantView(application) : null,
     rules: MENTORSHIP_RULES,
     markets: MENTOR_MARKETS,
@@ -272,9 +275,10 @@ export async function listApplications({ status } = {}) {
   const q = status ? { status: String(status) } : { status: { $in: OPEN } };
   const apps = await MentorApplication.find(q).sort({ createdAt: 1 }).limit(200).lean();
   const users = await User.find({ _id: { $in: apps.map((a) => a.user) } })
-    .select("username firstName lastName email country createdAt")
+    .select("username firstName lastName email country createdAt accountType")
     .lean();
   return apps.map((a) => ({
+    business: users.find((u) => sameId(u._id, a.user))?.accountType === "business",
     id: a._id,
     status: a.status,
     submittedAt: a.createdAt,
@@ -333,6 +337,10 @@ export async function verifyIdentity(admin, id, { note } = {}) {
 export async function appoint(admin, id, { reason, override } = {}) {
   const a = await openApplication(id, admin);
   if (!a.identity?.verified) throw fail(400, "Verify the applicant's identity before appointing them");
+  const applicant = await User.findById(a.user).select("accountType").lean();
+  if (applicant?.accountType === "business" && !a.record?.connectedAt) {
+    throw fail(400, "Business sign-ups must connect a read-only exchange key before they can be appointed");
+  }
   const passed = Boolean(a.record?.passed);
   const reviewed = reviewActive(a.review);
   const unchecked = !passed && !reviewed;

@@ -28,6 +28,8 @@ const enrolmentSchema = new mongoose.Schema(
   {
     student: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
     mentor: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
+    // Set when the student hosts a family: the family shares this mentor place.
+    family: { type: mongoose.Schema.Types.ObjectId, ref: "Family", index: true },
     status: {
       type: String,
       enum: [...OPEN_ENROLMENT, "declined", "cancelled", "ended"],

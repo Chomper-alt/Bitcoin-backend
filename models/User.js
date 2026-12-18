@@ -17,6 +17,10 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true },
 
     role: { type: String, enum: ["user", "admin"], default: "user" },
+    // Chosen at sign-up. Personal: one learner. Business: a mentor applicant (no fee; the owners
+    // still review them and they connect a read-only exchange key). Family: a host who starts a
+    // family and pays for it. Members of a family keep their own personal accounts.
+    accountType: { type: String, enum: ["personal", "business", "family"], default: "personal" },
 
     profileImage: {
       type: String,

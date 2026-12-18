@@ -9,6 +9,7 @@ const mentorshipLogSchema = new mongoose.Schema({
   application: { type: mongoose.Schema.Types.ObjectId, ref: "MentorApplication" },
   enrolment: { type: mongoose.Schema.Types.ObjectId, ref: "MentorshipEnrolment" },
   hpdm: { type: mongoose.Schema.Types.ObjectId, ref: "HpdmProgram" },
+  family: { type: mongoose.Schema.Types.ObjectId, ref: "Family" },
   action: {
     type: String,
     enum: [
@@ -21,6 +22,8 @@ const mentorshipLogSchema = new mongoose.Schema({
       "hpdm-plan-proposed", "hpdm-plan-changes", "hpdm-plan-agreed", "hpdm-signed", "hpdm-month-paid",
       "hpdm-withdrawn", "hpdm-cancelled", "hpdm-ended", "hpdm-notes",
       "chat-opened", "chat-flag-reviewed", "chat-moderator-message",
+      "family-started", "family-tier", "family-invite", "family-invite-cancelled", "family-joined", "family-declined",
+      "family-left", "family-removed", "family-closed", "family-paid",
     ],
     required: true,
   },

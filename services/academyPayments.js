@@ -16,6 +16,7 @@ import { ACADEMY_PLANS, ACADEMY_TERMS, academySettings } from "../config/academy
 import { MENTORSHIP_PLANS, STUDENT_TERMS } from "../config/mentorshipConfig.js";
 import { HPDM_TERMS } from "../config/hpdmConfig.js";
 import { SHOP_ITEMS, SHOP_TERMS } from "../config/shopConfig.js";
+import { FAMILY_PLANS, FAMILY_TERMS } from "../config/familyConfig.js";
 import { deriveReceiveAddress } from "../utils/btcAddress.js";
 import { getLivePrice } from "../utils/marketPrice.js";
 import { discounted, referralDiscount } from "./referrals.js";
@@ -34,6 +35,8 @@ const PRODUCTS = {
   hpdm: { plans: {}, termsVersion: () => HPDM_TERMS.version },
   // Shop items are owned once paid: nothing else happens when the invoice is paid (see services/shop.js).
   shop: { plans: SHOP_ITEMS, termsVersion: () => SHOP_TERMS.version },
+  // Family plans are monthly and priced without the referral discount (see services/family.js).
+  family: { plans: FAMILY_PLANS, termsVersion: () => FAMILY_TERMS.version },
 };
 const paidHandlers = {};
 export const onInvoicePaid = (product, handler) => {
@@ -164,12 +167,12 @@ export const canCheckout = (user, settings = academySettings()) =>
 
 // `custom` prices an invoice that isn't on a plan list: { id, label, priceUsd, listPriceUsd, discountPct }.
 // Its price is final (any discount already applied by the caller).
-export async function createInvoice(user, planId, { acceptTerms, client = chainClient, product = "academy", enrolment = null, hpdm = null, custom = null, shopItems = null } = {}) {
+export async function createInvoice(user, planId, { acceptTerms, client = chainClient, product = "academy", enrolment = null, hpdm = null, family = null, custom = null, shopItems = null } = {}) {
   const settings = academySettings();
   const kind = PRODUCTS[product];
   if (!kind) throw httpError(400, "Unknown product");
   if (!settings.enabled) throw httpError(503, "Payments are not available right now.");
-  if (!canCheckout(user, settings)) throw httpError(403, { academy: "Academy plans aren't available yet.", shop: "The shop isn't open yet." }[product] || "Mentorship plans aren't available yet.");
+  if (!canCheckout(user, settings)) throw httpError(403, { academy: "Academy plans aren't available yet.", shop: "The shop isn't open yet.", family: "Family plans aren't available yet." }[product] || "Mentorship plans aren't available yet.");
   const userId = user._id;
   const plan = custom ? { id: custom.id, label: custom.label, priceUsd: custom.listPriceUsd ?? custom.priceUsd } : kind.plans[planId];
   if (!plan) throw httpError(400, "Unknown plan");
@@ -188,6 +191,7 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
     ...productQuery(product),
     ...(enrolment ? { enrolment } : {}),
     ...(hpdm ? { hpdm } : {}),
+    ...(family ? { family } : {}),
   }).sort({ createdAt: -1 });
   if (open) {
     // Same plan and price: show the same invoice. A bigger discount since then gets a fresh one.
@@ -215,6 +219,7 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
     product,
     ...(enrolment ? { enrolment } : {}),
     ...(hpdm ? { hpdm } : {}),
+    ...(family ? { family } : {}),
     ...(custom ? { planLabel: custom.label } : {}),
     ...(shopItems ? { shopItems } : {}),
     priceUsd,
@@ -234,7 +239,7 @@ export async function createInvoice(user, planId, { acceptTerms, client = chainC
   return publicInvoice(invoice, settings);
 }
 
-export async function currentInvoice(userId, { product = "academy", enrolment = null, hpdm = null, plan = null } = {}) {
+export async function currentInvoice(userId, { product = "academy", enrolment = null, hpdm = null, family = null, plan = null } = {}) {
   const settings = academySettings();
   const inv = await AcademyInvoice.findOne({
     user: userId,
@@ -242,6 +247,7 @@ export async function currentInvoice(userId, { product = "academy", enrolment = 
     ...productQuery(product),
     ...(enrolment ? { enrolment } : {}),
     ...(hpdm ? { hpdm } : {}),
+    ...(family ? { family } : {}),
     ...(plan ? { plan } : {}),
     $or: [{ status: "pending" }, { status: "expired", watchUntil: { $gt: new Date() }, "payments.0": { $exists: true } }],
   }).sort({ createdAt: -1 });

@@ -24,7 +24,9 @@ export const register = async (req, res) => {
       email,
       password,
       referredBy,
+      accountType,
     } = req.body;
+    const type = ["personal", "business", "family"].includes(accountType) ? accountType : "personal";
 
     if (!username || !firstName || !lastName || !phone || !country || !email || !password) {
       return res.status(400).json({ message: "All fields are required" });
@@ -62,6 +64,7 @@ export const register = async (req, res) => {
       password,
       referralCode,
       referredBy: referredBy || null,
+      accountType: type,
       // Never take the role from the request: anyone could sign up as an admin.
       // Admins are promoted afterwards through the admin-only role endpoint.
       role: "user",
@@ -88,6 +91,7 @@ export const register = async (req, res) => {
         role: newUser.role,
         referralCode: newUser.referralCode,
         referredBy: newUser.referredBy,
+        accountType: newUser.accountType,
       },
     });
   } catch (err) {
@@ -151,6 +155,8 @@ export const login = async (req, res) => {
 
         role: user.role,
         isAdmin: user.role === "admin",
+        accountType: user.accountType || "personal",
+        mentor: user.mentorship?.role === "mentor",
       },
     });
   } catch (err) {
