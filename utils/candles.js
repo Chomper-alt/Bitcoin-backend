@@ -66,3 +66,39 @@ export async function getCandles(pair, interval = "15m") {
   if (hit) return { pair: symbol, interval, candles: hit.candles, source: hit.source };
   throw fail(503, "Chart prices are unavailable right now. Please try again shortly.");
 }
+
+// ---------- The highest and lowest price in a period ----------
+const RANGE_STEPS = { binance: [["1m", 60], ["5m", 300], ["15m", 900], ["1h", 3600], ["4h", 14400], ["1d", 86400]], coinbase: [[60, 60], [300, 300], [900, 900], [3600, 3600], [21600, 21600], [86400, 86400]] };
+const stepFor = (kind, from, to, max) => RANGE_STEPS[kind].find(([, s]) => (to - from) / (s * 1000) <= max - 1) || RANGE_STEPS[kind].at(-1);
+
+/**
+ * { high, low } from the whole candles inside [from, to] (ms), using the smallest candle that
+ * covers it in one request. Both are null when the period is too short to hold a whole candle.
+ */
+export async function getPriceRange(pair, from, to) {
+  const meta = LIVE_PAIRS[normalizeSymbol(pair)];
+  if (!meta) throw fail(400, "Choose one of the practice pairs");
+  const [interval, seconds] = stepFor("binance", from, to, 1000);
+  const [granularity, cbSeconds] = stepFor("coinbase", from, to, 300);
+  const binance = (host) => async () => {
+    const { data } = await axios.get(`https://${host}/api/v3/klines`, { params: { symbol: meta.binance, interval, startTime: from, endTime: to, limit: 1000 }, timeout: TIMEOUT_MS });
+    return { rows: fromBinance(data), seconds };
+  };
+  const tries = [binance("api.binance.com"), binance("api.binance.us")];
+  if (meta.coinbase)
+    tries.push(async () => {
+      const { data } = await axios.get(`https://api.exchange.coinbase.com/products/${meta.coinbase}/candles`, { params: { granularity, start: new Date(from).toISOString(), end: new Date(to).toISOString() }, timeout: TIMEOUT_MS });
+      return { rows: fromCoinbase(data, 0), seconds: cbSeconds };
+    });
+  for (const get of tries) {
+    try {
+      const { rows, seconds: size } = await get();
+      const inside = rows.filter((c) => c.low > 0 && c.time * 1000 >= from && (c.time + size) * 1000 <= to);
+      if (inside.length) return { high: Math.max(...inside.map((c) => c.high)), low: Math.min(...inside.map((c) => c.low)) };
+      if (to - from < 2 * size * 1000) return { high: null, low: null };
+    } catch {
+      /* next source */
+    }
+  }
+  throw fail(503, "Past prices are unavailable right now");
+}

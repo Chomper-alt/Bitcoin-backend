@@ -24,6 +24,7 @@ import familyRoutes from "./routes/familyRoutes.js";
 import practiceRoutes from "./routes/practiceRoutes.js";
 import shopRoutes from "./routes/shopRoutes.js";
 import replayRoutes from "./routes/replayRoutes.js";
+import analyticsRoutes from "./routes/analyticsRoutes.js";
 import eventRoutes, { eventAdminRoutes } from "./routes/eventRoutes.js";
 import overviewRoutes from "./routes/overviewRoutes.js";
 
@@ -150,6 +151,7 @@ app.use("/api/family", familyRoutes);
 app.use("/api/practice", practiceRoutes);
 app.use("/api/shop", shopRoutes);
 app.use("/api/replay", replayRoutes);
+app.use("/api/analytics", analyticsRoutes);
 app.use("/api/events/admin", eventAdminRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/overview", overviewRoutes);

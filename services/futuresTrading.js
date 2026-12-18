@@ -29,7 +29,7 @@ import {
   MAX_LEVERAGE,
   STOP_REQUIRED_ABOVE,
 } from "../config/futuresConfig.js";
-import { DEFAULT_SIZE, PRACTICE_SIZES, fail, level, pairOf, partOf, quote, round, sides, statsOf, text, trailOf } from "./practiceTrading.js";
+import { DEFAULT_SIZE, PRACTICE_SIZES, fail, firstStop, level, pairOf, partOf, quote, round, sides, statsOf, text, trailOf } from "./practiceTrading.js";
 
 const roundQty = (v) => Math.round(v * 1e8) / 1e8;
 const FUNDING_MS = FUNDING_EVERY_HOURS * 3600 * 1000;
@@ -118,6 +118,7 @@ async function openPosition({ userId, symbol, side, leverage, margin, price, sto
     accountSize: account.size,
     entryFee: round(size * FUTURES_FEE),
     stopLoss,
+    initialStop: stopLoss ?? null,
     takeProfit,
     trailPct,
     trailPeak,
@@ -423,6 +424,8 @@ export async function updateFuturesPosition(userId, id, body = {}) {
     }
     checkLevels(p, { stopLoss, takeProfit }, exitSide(p, q));
     set.stopLoss = stopLoss;
+    const first = firstStop(p.side, p.entryPrice, p, stopLoss);
+    if (first != null) set.initialStop = first;
     set.takeProfit = takeProfit;
   }
   await FuturesPosition.updateOne({ _id: p._id }, { $set: set });

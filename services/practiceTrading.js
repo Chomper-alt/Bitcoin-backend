@@ -121,6 +121,17 @@ export const level = (v, label) => {
   return n;
 };
 
+/**
+ * The first stop-loss to keep for a position opened without one (R is measured from it): the stop
+ * it already has, or the new one, if that limits the loss. Null when one is already kept, or when
+ * an older position's stop has been trailing, so its first level isn't known.
+ */
+export function firstStop(side, entry, trade, stopLoss) {
+  if (trade.initialStop != null || trade.trailPct) return null;
+  const limitsLoss = (s) => s != null && (side === "long" ? s < entry : s > entry);
+  return [trade.stopLoss, stopLoss].find(limitsLoss) ?? null;
+}
+
 async function openPosition({ userId, symbol, amountUsd, price, stopLoss, takeProfit, note, order = null, source, trailPct = null, trailPeak = null }) {
   const account = await practiceAccount(userId);
   const quantity = roundQty(amountUsd / price);
@@ -137,6 +148,7 @@ async function openPosition({ userId, symbol, amountUsd, price, stopLoss, takePr
     openPriceSource: source,
     entryFee,
     stopLoss,
+    initialStop: stopLoss ?? null,
     takeProfit,
     trailPct,
     trailPeak,
@@ -430,6 +442,8 @@ export async function updateTrade(userId, tradeId, body = {}) {
     if (stopLoss != null && !(stopLoss < q.bid)) throw fail(400, "Your stop-loss must be below the current sell price");
     if (takeProfit != null && !(takeProfit > q.bid)) throw fail(400, "Your take-profit must be above the current sell price");
     set.stopLoss = stopLoss;
+    const first = firstStop("long", trade.openPrice, trade, stopLoss);
+    if (first != null) set.initialStop = first;
     set.takeProfit = takeProfit;
   }
   await PracticeTrade.updateOne({ _id: trade._id }, { $set: set });

@@ -54,6 +54,11 @@ const futuresPositionSchema = new mongoose.Schema(
     order: { type: mongoose.Schema.Types.ObjectId, ref: "FuturesOrder" },
     note: { type: String, maxlength: 1000, default: "" },
     review: { type: String, maxlength: 1000, default: "" },
+    // Advanced Analytics: setup tags, the first stop-loss (R is measured from it), and the
+    // highest and lowest market price while the trade was open.
+    tags: { type: [String], default: undefined },
+    initialStop: { type: Number, default: null },
+    excursion: { high: Number, low: Number },
   },
   { timestamps: true }
 );
