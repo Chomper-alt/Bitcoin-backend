@@ -24,10 +24,11 @@ export const SHOP_ITEMS = {
 export const SHOP_THEMES = Object.values(SHOP_ITEMS).filter((i) => i.kind === "theme").map((i) => i.theme);
 
 export const SHOP_TERMS = {
-  version: "2026-12-14",
+  version: "2026-12-18",
   points: [
     "Shop items are paid in Bitcoin through this website. The item is yours once the payment has the required confirmations.",
     "Each item is bought once and stays on your account. Themes change how the app looks; the EXP boost triples the XP you earn from then on.",
+    "Weekend class tickets stay on your account until you join a class; joining uses one ticket. They don't expire. A ticket used on a class that's cancelled comes back.",
     "Shop items have no cash value. They can't be sold, transferred, withdrawn or exchanged, and they unlock no trading, deposits or financial features.",
     "Purchases are non-refundable once the item is on your account.",
     "Send the exact amount shown to the address shown, before the invoice expires. Payments sent elsewhere or to an old invoice may be lost.",

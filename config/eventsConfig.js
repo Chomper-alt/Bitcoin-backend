@@ -12,8 +12,10 @@ export const PASSES = {
   },
   class: {
     // Weekend classes: members with an active mentorship plan get everything without a pass.
-    text: { label: "Weekend class: text pass", priceUsd: 100, rank: 1, gives: ["text"] },
-    video: { label: "Weekend class: video pass", priceUsd: 150, rank: 2, gives: ["text", "stream", "recording"] },
+    // Sold as tickets in the shop (services/classTickets.js), not per class: a ticket is kept
+    // until the member joins a class, which turns one ticket into a pass for that class.
+    text: { label: "Weekend class: text ticket", priceUsd: 100, rank: 1, gives: ["text"], ticket: true },
+    video: { label: "Weekend class: video ticket", priceUsd: 150, rank: 2, gives: ["text", "stream", "recording"], ticket: true },
     // No longer sold; kept so tickets bought before December 2026 still open the live class.
     support: { label: "Weekend class ticket: live class", priceUsd: 100, rank: 1, gives: ["text", "stream"], retired: true },
   },
@@ -30,8 +32,9 @@ export const PASSES = {
 };
 
 export const EVENTS_TERMS = [
-  "Each pass is for the one event or class it names. It isn't a subscription and has no cash value.",
+  "Each event or seminar pass is for the one event it names. It isn't a subscription and has no cash value.",
+  "Weekend class tickets are kept on your account until you use one: joining a class uses one ticket and gives you that class. Tickets don't expire and have no cash value.",
   "Seminar access tiers include everything in the tiers below them. In-person seats are limited; if the last seat goes before your payment confirms, your payment for it is refunded in Bitcoin.",
-  "If MetaTrader X cancels an event or class, passes for it are refunded in Bitcoin. Travel packs follow the refund terms shown on their event.",
+  "If MetaTrader X cancels an event, passes for it are refunded in Bitcoin. If a class you joined is cancelled, your ticket comes back. Travel packs follow the refund terms shown on their event.",
   "Links to streams, podcasts and recordings are for you alone. Sharing them can end your access.",
 ];

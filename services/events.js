@@ -1,8 +1,10 @@
 // services/events.js
 // Live events, the quarterly crypto seminar and weekend classes (the Lecture Theater).
-// Members buy a pass for one event or class through the catalogue cart ("pass:<event>:<tier>"
-// items). Content is links and text the owners add; only pass holders see it. Weekend classes
-// are also open to members with an active mentorship plan (general or HPDM).
+// Members buy a pass for one event through the catalogue cart ("pass:<event>:<tier>" items).
+// Weekend classes use tickets instead: bought in the shop at any time and kept, then one is
+// used when the member joins a class that's open (services/classTickets.js). Content is links
+// and text the owners add; only pass holders see it. Weekend classes are also open to members
+// with an active mentorship plan (general or HPDM), without a ticket.
 import mongoose from "mongoose";
 import Event from "../models/Event.js";
 import EventPass from "../models/EventPass.js";
@@ -12,6 +14,7 @@ import HpdmProgram from "../models/HpdmProgram.js";
 import User from "../models/User.js";
 import { academySettings } from "../config/academyConfig.js";
 import { EVENT_KINDS, EVENTS_TERMS, PASSES } from "../config/eventsConfig.js";
+import { JOIN_EARLY_MINUTES, TICKETS, ticketBalance } from "./classTickets.js";
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const sameId = (a, b) => String(a) === String(b);
@@ -31,10 +34,11 @@ const now = () => new Date();
 const isOver = (e) => new Date(e.endsAt || new Date(new Date(e.startsAt).getTime() + 6 * 3600 * 1000)) < now();
 const seatTiers = (kind) => Object.entries(PASSES[kind] || {}).filter(([, t]) => t.seat).map(([k]) => k);
 
-/** The passes on sale for an event: seat tiers need a venue; travel packs need the owners' refund terms. */
+/** The passes on sale for an event: seat tiers need a venue; travel packs need the owners' refund terms.
+ *  Class tickets aren't sold per class: they're bought in the shop and used when joining. */
 function tiersOf(e) {
   const all = PASSES[e.kind] || {};
-  const chosen = (e.tiers?.length ? e.tiers.filter((t) => all[t]) : Object.keys(all)).filter((t) => !all[t].retired);
+  const chosen = (e.tiers?.length ? e.tiers.filter((t) => all[t]) : Object.keys(all)).filter((t) => !all[t].retired && !all[t].ticket);
   return chosen.filter((t) => (!all[t].seat || e.venue) && (!all[t].travel || (e.venue && e.travelTerms)));
 }
 
@@ -109,6 +113,7 @@ async function memberView(user, e, { full = false } = {}) {
     };
   });
   const travelPass = passes.find((p) => PASSES[e.kind]?.[p.tier]?.travel);
+  const join = e.kind === "class" ? await joinState(user, e, { gives, via, over }) : null;
   return {
     id: e._id,
     slug: e.slug,
@@ -126,6 +131,7 @@ async function memberView(user, e, { full = false } = {}) {
     status: e.status,
     over,
     tiers,
+    ...(join ? { join } : {}),
     access: { via, gives: [...gives], passes: passes.map((p) => ({ id: p._id, tier: p.tier, label: PASSES[e.kind]?.[p.tier]?.label || p.tier })) },
     ...(full
       ? {
@@ -135,6 +141,58 @@ async function memberView(user, e, { full = false } = {}) {
         }
       : {}),
   };
+}
+
+// ---------- Joining a class ----------
+const opensAt = (e) => new Date(new Date(e.startsAt).getTime() - JOIN_EARLY_MINUTES * 60000);
+const hasFull = (gives) => gives.has("stream") && gives.has("recording");
+
+/** What the class page's Join button can do for this member right now. */
+async function joinState(user, e, { gives, via, over }) {
+  const tickets = await ticketBalance(user._id);
+  const open = e.status === "published" && !over && opensAt(e) <= now();
+  const joined = gives.has("text");
+  return {
+    opensAt: opensAt(e),
+    open,
+    joined,
+    // Mentorship plans (and admins) include every class: joining uses no ticket.
+    free: via === "mentorship" || via === "pass+mentorship" || via === "admin",
+    // A member who joined with a text ticket can still upgrade with a video ticket.
+    canUpgrade: joined && !hasFull(gives),
+    tickets: Object.fromEntries(Object.entries(tickets).map(([tier, t]) => [tier, t.left])),
+    ticketTypes: Object.values(TICKETS).map((t) => ({ tier: t.tier, label: t.label, priceUsd: t.priceUsd, gives: t.gives })),
+  };
+}
+
+/** Join a class that's open: uses one ticket of the chosen kind (none with a mentorship plan). */
+export async function joinClass(user, slug, body = {}) {
+  const e = await Event.findOne(validId(slug) ? { _id: slug } : { slug: String(slug) }).lean();
+  if (!e || e.kind !== "class" || e.status === "draft") throw fail(404, "Class not found");
+  if (e.status !== "published") throw fail(409, "This class was cancelled");
+  if (isOver(e)) throw fail(409, "This class has finished");
+  if (opensAt(e) > now()) throw fail(409, `The class opens ${JOIN_EARLY_MINUTES} minutes before it starts`);
+  const { gives, via } = await accessFor(user, e);
+  if (hasFull(gives) || via === "mentorship" || via === "admin") return getEvent(user, e._id); // nothing to use
+  const tier = TICKETS[body.tier] ? body.tier : null;
+  if (!tier) throw fail(400, "Choose which ticket to use");
+  if (gives.has("text") && TICKETS[tier].rank <= 1) throw fail(409, "You've already joined this class with a text ticket");
+  const before = (await ticketBalance(user._id))[tier];
+  if (before.left < 1) throw fail(409, `You have no ${TICKETS[tier].label.replace("Weekend class: ", "")}s left. Buy more in the shop.`);
+  let pass;
+  try {
+    pass = await EventPass.create({ event: e._id, user: user._id, tier, viaTicket: true, priceUsd: TICKETS[tier].priceUsd });
+  } catch (err) {
+    if (err.code === 11000) return getEvent(user, e._id); // already joined with this kind (double tap)
+    throw err;
+  }
+  // Two joins at once on different classes could use a ticket that isn't there: undo this one.
+  const after = await ticketBalance(user._id);
+  if (after[tier].bought - after[tier].used < 0) {
+    await EventPass.deleteOne({ _id: pass._id });
+    throw fail(409, "You have no tickets of that kind left");
+  }
+  return getEvent(user, e._id);
 }
 
 // ---------- Members ----------
@@ -147,6 +205,8 @@ export async function listEvents(user, { kind } = {}) {
     upcoming: views.filter((v) => !v.over && v.status === "published"),
     past: views.filter((v) => v.over || v.status === "cancelled").reverse().slice(0, 30),
     mentorship,
+    // Weekend class tickets left, for the Lecture Theater banner.
+    ...(kinds.includes("class") ? { tickets: Object.fromEntries(Object.entries(await ticketBalance(user._id)).map(([tier, t]) => [tier, t.left])) } : {}),
     terms: EVENTS_TERMS,
   };
 }
@@ -388,7 +448,7 @@ export async function adminAttendees(id) {
         member: personName(u),
         email: u?.email,
         tier: p.tier,
-        label: t?.label || p.tier,
+        label: p.viaTicket ? `${t?.label || p.tier} (used a ticket)` : t?.label || p.tier,
         priceUsd: p.priceUsd,
         status: p.status,
         at: p.createdAt,
