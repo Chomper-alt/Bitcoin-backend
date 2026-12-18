@@ -94,7 +94,7 @@ Once all three are placed, the trade runs itself. You don't need to stare at the
 
 ### Orders in practice trading
 
-Practice trading works the same way. You choose a **market** order (fills now) or a **limit** order (waits for your price), and you can add a **stop-loss** and a **take-profit**. The server watches them every few seconds, even with the page closed, and closes the position when one is reached. Before you place the order, the ticket shows your buy price, the fee, your break-even price after fees, the loss at your stop, the profit at your target and the risk-to-reward ratio.
+Practice trading works the same way. You choose a **market** order (fills now) or a **limit** order (waits for your price), and you can add a **stop-loss**, a **take-profit** and a **trailing stop** (Book 42). The server watches them every few seconds, even with the page closed, and closes the position when one is reached. Your entry, stop and target are drawn on the chart, and you can drag the stop and target lines to move them. Before you place the order, the ticket shows your buy price, the fee, your break-even price after fees, the loss at your stop, the profit at your target and the risk-to-reward ratio.
 
 > **Key idea:** Decide your exit before your entry. Professionals know where they will get out if wrong, and roughly where they will take profit if right, *before* they press Buy.
 

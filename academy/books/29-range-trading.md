@@ -245,7 +245,7 @@ Range trades should move away from the edge reasonably quickly. If price lingers
 
 > **Example:** The BTC long from the floor (entry 62,500, stop 61,600) reaches the midpoint at 64,000 four days later. Half is closed for 1.7R and the stop moves to 62,500. Price reaches 65,300, then stalls below the ceiling. The trader closes the rest at 65,400, just short of target 2, after a bearish rejection candle, for about 3.2R. The whole trade made about 2.4R.
 
-> **Practice:** For your next ten range trades on the practice account, write the management plan before entry: partial profit, breakeven, time stop and the exit before the opposite edge.
+> **Practice:** For your next ten range trades on the practice account, write the management plan before entry: partial profit, breakeven, time stop and the exit before the opposite edge. Use the terminal's partial close for the midpoint exit and drag the stop line to break-even.
 
 ## When the Range Ends
 

@@ -251,7 +251,7 @@ If a counter-trend trade works very well, it's tempting to keep holding for a fu
 
 > **Example:** The ETH swing-failure short (entry 3,565, stop 3,690) reaches 3,450 the next day. Half is closed for about 0.9R on that half, and the stop moves to 3,565. ETH bounces to 3,520, then falls to 3,340. The trader closes the rest at 3,345, just above the target, for about 1.8R on that half. The whole trade made about 1.3R.
 
-> **Practice:** For your next five practice counter-trend trades, write the partial-profit, breakeven, time-stop and reclaim rules before entry, and record whether each one was used.
+> **Practice:** For your next five practice counter-trend trades, write the partial-profit, breakeven, time-stop and reclaim rules before entry, carry them out with the terminal's partial close and stop line, and record whether each one was used.
 
 ## Positioning and Sentiment in Crypto
 

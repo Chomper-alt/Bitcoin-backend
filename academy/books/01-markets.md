@@ -442,7 +442,7 @@ You now understand what a market is, what trading involves, how prices form and 
 
 ### Use practice trading properly
 
-Practice trading on this platform gives you a practice balance at live market prices, with the rules of a real exchange: every fill pays a fee and crosses a spread, and you can set a stop-loss and take-profit. **Spot** lets you buy a coin and sell it later. **Futures** lets you go long or short with 1× to 10× leverage, from a separate practice balance. Treat it seriously.
+Practice trading on this platform gives you a practice balance at live market prices, with the rules of a real exchange: every fill pays a fee and crosses a spread, you can set a stop-loss, take-profit or trailing stop, and you can close all or part of a position. **Spot** lets you buy a coin and sell it later. **Futures** lets you go long or short with 1× to 10× leverage, from a separate practice balance. Treat it seriously.
 
 - **Use realistic sizes.** If you would really trade with 500 dollars, don't practise with 10,000-dollar positions. Unrealistic sizes teach you nothing about the emotions of real risk.
 - **Follow rules, not feelings.** Every practice trade should have a reason you could write down beforehand.

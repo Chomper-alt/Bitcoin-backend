@@ -286,7 +286,7 @@ Everything in this book applies to downtrends, upside down. In a downtrend, a pu
 
 The same setups work on any timeframe, but their character changes. On the daily chart, a pullback can take a week to develop and the trade can last a month. On the 15m chart, it can form and finish within an hour, with costs and noise taking a much larger share of each trade. Whatever timeframe you trade, check the next timeframe up: a 1H pullback long is far more reliable when the 4H trend is also up and the 4H chart isn't sitting just below major resistance.
 
-> **Practice:** For your next ten practice pullback trades, write the management plan before entry: where you'll take partial profit, when you'll move to breakeven and how you'll trail.
+> **Practice:** For your next ten practice pullback trades, write the management plan before entry: where you'll take partial profit, when you'll move to breakeven and how you'll trail. Carry it out with the terminal's partial close, the stop line on the chart and the trailing stop.
 
 ## When Pullbacks Become Reversals
 
