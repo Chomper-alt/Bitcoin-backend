@@ -146,7 +146,7 @@ The only way to know is to test both on your own trades (Book 40).
 
 Each partial exit is a separate trade with its own fee. For short-term strategies with small targets, several partials can add noticeably to costs.
 
-> **Practice:** Using your trade log, recalculate your results with half closed at +1R and the stop moved to breakeven. Compare with your actual results.
+> **Practice:** Using your trade log, recalculate your results with half closed at +1R and the stop moved to breakeven. Compare with your actual results. Then try the plan live on your next ten practice trades: at +1R, choose **Close** and **50%**, and drag the stop line to your entry.
 
 ## Trailing Exits and Letting Winners Run
 

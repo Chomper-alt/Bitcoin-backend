@@ -251,7 +251,9 @@ A tight trail keeps more of each move's profit but exits more often during pullb
 
 > **Example:** A trader holds BTC from 62,000, trailing below each 4H higher low once the trade reaches +1R. The trade's swing lows form at 63,100, 64,800 and 66,200. Price then falls through 66,200, and the trader exits at 66,100, about 1.5R on the original 2,800 risk. A chandelier stop at 3 ATR on the daily chart would have stayed in longer, exiting later at 64,300 after the pullback deepened, for about 0.8R, but would have held through if the trend had resumed. Neither is "right"; each suits a different strategy.
 
-> **Practice:** Apply two trailing methods to the same five historical trades. Record the exit and result of each, and note which suited the strategy better.
+Practice trading's trailing stop uses the percentage method: you choose a distance such as 2%, and the stop follows the best price by that much and never moves back. To practise the other methods, move the stop line on the chart by hand to each new swing low, moving average or chandelier level, and only ever in the trade's favour.
+
+> **Practice:** Apply two trailing methods to the same five historical trades. Record the exit and result of each, and note which suited the strategy better. Then trail your next five practice trades with one of them, and record the results in your journal.
 
 ## Breakeven Stops
 

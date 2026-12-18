@@ -224,7 +224,7 @@ Moving the stop to break-even feels safe, but done too early it often gets you s
 
 ### Managing trades in practice trading
 
-In practice trading you can move a position's stop-loss and take-profit at any time from the Positions tab, for example to break-even once the trade reaches +1R. A position closes in full, so to practise taking part of a trade off, split it into two smaller positions with different targets. Write your management rule down and follow it every time, so your results are measurable.
+Practice trading has the tools to carry out a management plan. Your stop-loss and take-profit appear as lines on the chart: drag one to move it, for example to break-even once the trade reaches +1R, or change it from the Positions tab. **Close** (or **Sell** on spot) lets you take off part of a position, such as half at +1R, and keeps the rest open with the same stop and target. A **trailing stop** follows the price by a set percentage and never moves back. Write your management rule down and follow it every time, so your results are measurable.
 
 > **Key idea:** Choose one management method, test it on historical examples (Book 9), and use it consistently. Changing management rules from trade to trade makes your results impossible to evaluate.
 
