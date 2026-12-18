@@ -18,7 +18,8 @@ import { practiceSummary } from "./practiceTrading.js";
 import { academySettings } from "../config/academyConfig.js";
 import { MENTORSHIP_PLANS, MENTORSHIP_RULES, STUDENT_REQUIREMENTS, STUDENT_TERMS } from "../config/mentorshipConfig.js";
 import { canCheckout, createInvoice, currentInvoice, onInvoicePaid } from "./academyPayments.js";
-import { referralDiscount, withDiscount } from "./referrals.js";
+import { discounted, referralDiscount, withDiscount } from "./referrals.js";
+import { familyEligibility, familyMembersFor, familyMentorshipDiscount, hostedFamily } from "./family.js";
 
 const DAY = 86400000;
 const LAPSE_DAYS = 30;
@@ -139,7 +140,17 @@ function enrolmentView(e, { student, mentor, forMentor = false } = {}) {
     // Students see their mentor's first name and last initial; mentors see their student's name.
     mentor: mentor && { id: mentor._id, name: `${mentor.firstName || ""} ${(mentor.lastName || "").slice(0, 1)}.`.trim(), verified: Boolean(mentor.mentorship?.verified), recordLevel: recordLevel(mentor.mentorship), photo: mentorPhoto(mentor) },
     student: forMentor && student ? { id: student._id, name: personName(student) } : undefined,
+    // A family shares one mentor place; mentors see it in the Family group of their panel.
+    group: e.family ? "family" : "single",
   };
+}
+
+// The host's referral discount plus, for a paid Premium family, 5% off mentorship plans.
+// Family members' referrals never count towards it.
+async function mentorshipDiscount(user) {
+  const referral = await referralDiscount(user);
+  const family = await familyMentorshipDiscount(user._id);
+  return { pct: referral.pct + family, referralPct: referral.pct, familyPct: family };
 }
 
 // A paid invoice whose activation didn't finish (for example the server stopped) is applied
@@ -187,12 +198,18 @@ async function currentEnrolment(userId) {
 export async function studentHome(user) {
   const e = (await currentEnrolment(user._id)) || (await MentorshipEnrolment.findOne({ student: user._id }).sort({ updatedAt: -1 }));
   const mentor = e ? await User.findById(e.mentor).select("firstName lastName mentorship profileImage") : null;
-  const discount = await referralDiscount(user);
+  const discount = await mentorshipDiscount(user);
+  const family = await hostedFamily(user._id);
+  const own = await eligibility(user);
+  const fam = family ? await familyEligibility(family) : null;
   return {
-    eligibility: await eligibility(user),
+    // A family qualifies when any one of its people meets the requirements.
+    eligibility: fam ? { ...own, eligible: own.eligible || fam.eligible, family: { eligible: fam.eligible, people: fam.people.map((p) => ({ username: p.username, eligible: p.eligible })) } } : own,
+    family: family ? { id: family._id, tier: family.tier, discountPct: discount.familyPct } : null,
     enrolment: e ? enrolmentView(e, { mentor }) : null,
     invoice: e && ["awaiting-payment", "active"].includes(e.status) ? await currentInvoice(user._id, { product: "mentorship", enrolment: e._id }) : null,
-    referralDiscount: discount.pct,
+    referralDiscount: discount.referralPct,
+    discountPct: discount.pct,
     plans: withDiscount(Object.values(MENTORSHIP_PLANS), discount.pct),
     payments: { open: canCheckout(user), testMode: academySettings().testMode },
     terms: STUDENT_TERMS,
@@ -214,8 +231,9 @@ async function mentorWithSeat(mentorId) {
 
 export async function requestMentor(user, body = {}) {
   if (user.mentorship?.role === "mentor") throw fail(409, "Mentors can't join as students");
-  const elig = await eligibility(user);
-  if (!elig.eligible) throw fail(403, "Finish the student requirements first");
+  const family = await hostedFamily(user._id);
+  const elig = family ? await familyEligibility(family) : await eligibility(user);
+  if (!elig.eligible) throw fail(403, family ? "Someone in your family needs to finish the student requirements first" : "Finish the student requirements first");
   if (await MentorshipEnrolment.exists({ student: user._id, status: { $in: OPEN_ENROLMENT } })) {
     throw fail(409, "You already have a mentorship in progress");
   }
@@ -228,6 +246,7 @@ export async function requestMentor(user, body = {}) {
   const e = await MentorshipEnrolment.create({
     student: user._id,
     mentor: mentor._id,
+    ...(family ? { family: family._id } : {}),
     planId: body.planId,
     availability,
     studentNote: text(body.note, 1000),
@@ -276,7 +295,12 @@ export async function payInvoice(user, id, body = {}) {
     e.planId = planId;
     await e.save();
   }
-  return createInvoice(user, planId, { acceptTerms: body.acceptTerms === true, product: "mentorship", enrolment: e._id });
+  const discount = await mentorshipDiscount(user);
+  const plan = MENTORSHIP_PLANS[planId];
+  const custom = discount.familyPct
+    ? { id: planId, label: plan.label, priceUsd: discounted(plan.priceUsd, discount.pct), listPriceUsd: plan.priceUsd, discountPct: discount.pct }
+    : null;
+  return createInvoice(user, planId, { acceptTerms: body.acceptTerms === true, product: "mentorship", enrolment: e._id, custom });
 }
 
 export async function cancelRequest(user, id) {
@@ -305,7 +329,12 @@ export async function teachingHome(user) {
   return {
     settings: { accepting: user.mentorship.accepting !== false, capacity: user.mentorship.capacity || 5, suspended: Boolean(user.mentorship.suspended) },
     seatsTaken: list.filter((e) => OPEN_ENROLMENT.includes(e.status)).length,
-    enrolments: list.map((e) => enrolmentView(e, { student: students.find((s) => sameId(s._id, e.student)), forMentor: true })),
+    enrolments: await Promise.all(
+      list.map(async (e) => ({
+        ...enrolmentView(e, { student: students.find((s) => sameId(s._id, e.student)), forMentor: true }),
+        ...(e.family ? { familyMembers: await familyMembersFor(e) } : {}),
+      }))
+    ),
   };
 }
 
@@ -313,7 +342,9 @@ export async function teachingEnrolment(user, id) {
   const e = await reconcile(await ownEnrolment(user, id, "mentor"));
   const { student, practice } = await studentDetails(e);
   const elig = await eligibility({ _id: e.student, role: "user" });
-  return { enrolment: enrolmentView(e, { student, forMentor: true }), practice, books: elig.books };
+  const members = e.family ? await familyMembersFor(e) : [];
+  const memberPractice = await Promise.all(members.map(async (m) => ({ ...m, practice: await practiceSummary(m.id) })));
+  return { enrolment: enrolmentView(e, { student, forMentor: true }), practice, books: elig.books, familyMembers: memberPractice };
 }
 
 export async function mentorSettings(user, body = {}) {

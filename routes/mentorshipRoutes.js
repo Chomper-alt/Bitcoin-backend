@@ -7,6 +7,7 @@ import * as m from "../services/mentorship.js";
 import * as st from "../services/mentorshipStudents.js";
 import * as hp from "../services/hpdm.js";
 import * as chat from "../services/mentorshipChat.js";
+import * as fam from "../services/family.js";
 import { MENTOR_STANDARDS } from "../services/traderStats.js";
 import { EXCHANGES } from "../services/exchangeRecords.js";
 import { canStoreSecrets } from "../utils/secretBox.js";
@@ -111,6 +112,7 @@ admin.get("/chat/:id", handle((req) => chat.moderateChat(req.user, req.params.id
 admin.post("/chat/:id", handle((req) => chat.moderatorMessage(req.user, req.params.id, req.body)));
 admin.post("/chat-messages/:id/review", handle((req) => chat.reviewMessage(req.user, req.params.id, req.body)));
 admin.get("/exchange-check", handle(() => checkExchangeAccess()));
+admin.get("/families", handle(() => fam.adminFamilies()));
 admin.get("/log", handle(async (req) => ({ log: await m.decisionLog({ limit: req.query.limit }) })));
 router.use("/admin", admin);
 

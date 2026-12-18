@@ -28,6 +28,8 @@ export const getMe = async (req, res) => {
       country: user.country,
       role: user.role,
       isAdmin: user.role === "admin",
+      accountType: user.accountType || "personal",
+      mentor: user.mentorship?.role === "mentor",
 
       vipLevel: vip.level,
       vipLevelNumber: vip.level,
